@@ -887,7 +887,7 @@ Research activities from TaDiRAH 2.0.3, the Taxonomy of Digital Research Activit
 
 ### <a id="constructs"></a>Constructs
 
-Defined in the HuMeta Instrument Library's [`constructs.json`](https://github.com/JLib271/humeta-library/blob/main/constructs.json).
+Defined in the HuMeta Instrument Library's [`constructs.json`](https://github.com/stemedplus/humeta-library/blob/main/constructs.json).
 
 | Code | Label | Definition | ERIC descriptors |
 |---|---|---|---|
