@@ -9,6 +9,7 @@ shared helpers in ``oem/app/common.py``; Streamlit-free logic in ``oem/``.
 from __future__ import annotations
 import streamlit as st
 import json
+from oem import feedback
 from oem.app.common import (ABOUT, PARTS, scroll_to_top_on_new_module, auth_is_configured, render_feedback_box, current_project, empty_project, navigate_to_module, parse_project_file, render_project_download, render_value_card, researcher_display_name, STUDY_PATH, researcher_is_signed_in, use_published_library, value_propositions)
 from oem.app.pages import (
     analytics,
@@ -105,18 +106,19 @@ with st.sidebar:
         )
         if st.button("Sign in with Google", use_container_width=True, type="primary"):
             st.login()
-    st.caption("[Privacy policy](https://jlib271.github.io/HuMeta/privacy/) · "
-               "[Terms of service](https://jlib271.github.io/HuMeta/terms/)")
+    st.caption("[Privacy policy](https://stemedplus.github.io/HuMeta/privacy/) · "
+               "[Terms of service](https://stemedplus.github.io/HuMeta/terms/)")
 
     st.divider()
-    st.caption("💬 Trying the app? Use **Send feedback about this page** at the bottom of any page. "
-               "No GitHub account needed.")
+    st.caption("💬 Trying the app? Use **Send feedback about this page** at the bottom of any page, or share an "
+               "idea about HuMeta as a whole here. No GitHub account needed.")
+    render_feedback_box(feedback.OVERALL, title="💡 Suggest an idea for HuMeta", divider=False, kind="idea")
 
     # AGPL-3.0 section 13: offer users of the hosted app its source code.
     st.divider()
     st.caption(
         "Free software under the [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html). "
-        "[Source code](https://github.com/JLib271/HuMeta)"
+        "[Source code](https://github.com/stemedplus/HuMeta)"
     )
 
 st.title("🔬 HuMeta Portal")

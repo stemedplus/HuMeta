@@ -59,4 +59,4 @@ here.
   type (exact, close, related); HuMeta labels are its own.
 
 The HuMeta Portal, which implements this profile, also bundles the DDI-Codebook 2.5.1 XML Schema for its tests; see its own
-[THIRD_PARTY_NOTICES.md](https://github.com/JLib271/HuMeta/blob/main/THIRD_PARTY_NOTICES.md).
+[THIRD_PARTY_NOTICES.md](https://github.com/stemedplus/HuMeta/blob/main/THIRD_PARTY_NOTICES.md).

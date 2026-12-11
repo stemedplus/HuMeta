@@ -24,8 +24,8 @@ from oem import profile
 from oem import evidence as EV
 from oem import recommend as R
 from oem.vocab import library_page_url
-from oem import credit
-from oem.app.common import (APP_DIR, render_credit_fields, context_search_terms, current_project,
+from oem import credit, notify
+from oem.app.common import (APP_DIR, render_credit_fields, render_notify_field, notify_token, context_search_terms, current_project,
                             load_published_summaries, open_review_pull_request, public_submission_warning,
                             navigate_to_module, render_project_download, safe_slug)
 from oem.app.profile_form import current_record, library, store_record
@@ -946,15 +946,16 @@ def _share(lib, plan: dict, book, publish_disabled: bool, publish_hint: str | No
 def _submission_notice() -> None:
     public_submission_warning()
     st.caption("Your name from sign-in appears on the submission. Theory, instrument, and correction recommendations "
-               "open as pull requests in the [HuMeta Instrument Library](https://github.com/JLib271/humeta-library), "
-               "and analysis recommendations in the [portal's repository](https://github.com/JLib271/HuMeta). A "
+               "open as pull requests in the [HuMeta Instrument Library](https://github.com/stemedplus/humeta-library), "
+               "and analysis recommendations in the [portal's repository](https://github.com/stemedplus/HuMeta). A "
                "maintainer checks the source before adding anything.")
 
 
-def _send(rec: dict, issues: list[str], given: dict | None = None) -> None:
+def _send(rec: dict, issues: list[str], given: dict | None = None, email: str = "") -> None:
     if given is not None:
         rec["credit"] = given
         issues = issues + credit.credit_problems(given)
+    issues = issues + notify.email_problems(email)
     if issues:
         for issue in issues:
             st.error(issue)
@@ -963,7 +964,7 @@ def _send(rec: dict, issues: list[str], given: dict | None = None) -> None:
     with st.spinner("Opening a pull request for maintainer review..."):
         message = open_review_pull_request(suggestion_type=f"{rec['recommendation'].capitalize()} recommendation",
                                            title_summary=R.title_for(rec), files={path: content},
-                                           description=R.pr_description(rec))
+                                           description=R.pr_description(rec) + notify.marker(notify_token(email)))
     (st.error if "❌" in message else st.success)(message)
 
 
@@ -995,6 +996,7 @@ def _recommend_framework(lib, publish_disabled: bool, publish_hint: str | None) 
                                 format_func=lambda f: f.replace("_", " ").capitalize())
         rationale = st.text_area("Why should it be in the list? (optional)")
         given = render_credit_fields("m2_framework")
+        email = render_notify_field("m2_framework")
         consent = st.checkbox("I confirm this recommendation contains no confidential information and may be published.")
         submitted = st.form_submit_button("Submit recommendation", type="primary", disabled=publish_disabled, help=publish_hint)
     if submitted:
@@ -1005,7 +1007,7 @@ def _recommend_framework(lib, publish_disabled: bool, publish_hint: str | None) 
         rec = R.framework_recommendation(name=name, kind=kind, description=description, citation=citation, doi=doi,
                                          fields=fields, constructs=rows, relationships=relationships, rationale=rationale)
         issues = R.framework_problems(rec, lib) + ([] if consent else ["Tick the confirmation box."])
-        _send(rec, issues, given)
+        _send(rec, issues, given, email)
 
 
 def _recommend_instrument(lib, publish_disabled: bool, publish_hint: str | None) -> None:
@@ -1060,6 +1062,7 @@ def _recommend_instrument(lib, publish_disabled: bool, publish_hint: str | None)
                                  "(a maintainer will contact you to confirm).")
         notes = st.text_area("Anything else (versions, translations, adaptations)?")
         given = render_credit_fields("m2_instrument")
+        email = render_notify_field("m2_instrument")
         consent = st.checkbox("I confirm this recommendation contains no item text I lack permission to share, and no "
                               "confidential information.")
         submitted = st.form_submit_button("Submit recommendation", type="primary", disabled=publish_disabled, help=publish_hint)
@@ -1076,7 +1079,7 @@ def _recommend_instrument(lib, publish_disabled: bool, publish_hint: str | None)
             relationship=relationship, item_text_permission=permission, construct=construct, notes=notes,
             development=development, theory=theory)
         issues = R.instrument_problems(rec, lib) + ([] if consent else ["Tick the confirmation box."])
-        _send(rec, issues, given)
+        _send(rec, issues, given, email)
 
 
 def _suggest_correction(lib, publish_disabled: bool, publish_hint: str | None) -> None:
@@ -1092,9 +1095,10 @@ def _suggest_correction(lib, publish_disabled: bool, publish_hint: str | None) -
         change = st.text_area("What should change, and why? *")
         source = st.text_input("Source that supports the change (citation or link)")
         given = render_credit_fields("m2_correction")
+        email = render_notify_field("m2_correction")
         consent = st.checkbox("I confirm this suggestion contains no confidential information and may be published.")
         submitted = st.form_submit_button("Submit correction", type="primary", disabled=publish_disabled, help=publish_hint)
     if submitted:
         kind, tid = targets[target]
         rec = R.correction(target_kind=kind, target_id=tid, change=change, source=source)
-        _send(rec, R.correction_problems(rec) + ([] if consent else ["Tick the confirmation box."]), given)
+        _send(rec, R.correction_problems(rec) + ([] if consent else ["Tick the confirmation box."]), given, email)

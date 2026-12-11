@@ -4,7 +4,7 @@
 
 The HuMeta Portal (https://humeta.streamlit.app/) helps researchers describe,
 plan, and share studies. It is an open-source project maintained by Julie C.
-Libarkin; its code is public at https://github.com/JLib271/HuMeta. This policy
+Libarkin; its code is public at https://github.com/stemedplus/HuMeta. This policy
 explains what information the portal handles and what happens to it.
 
 **In short:** you can use the portal without signing in, and we do not keep
@@ -53,10 +53,10 @@ repository for review:
 
 | You submit | It goes to |
 |---|---|
-| Recommendations of theories, instruments, or corrections | [humeta-library](https://github.com/JLib271/humeta-library) (pull request) |
-| Proposed changes to the HuMeta metadata profile | [humeta-profile](https://github.com/JLib271/humeta-profile) (issue) |
-| Analysis recommendations and study summaries | [HuMeta](https://github.com/JLib271/HuMeta) (pull request) |
-| Feedback from the "Send feedback" box | [HuMeta](https://github.com/JLib271/HuMeta) (issue) |
+| Recommendations of theories, instruments, or corrections | [humeta-library](https://github.com/stemedplus/humeta-library) (pull request) |
+| Proposed changes to the HuMeta metadata profile | [humeta-profile](https://github.com/stemedplus/humeta-profile) (issue) |
+| Analysis recommendations and study summaries | [HuMeta](https://github.com/stemedplus/HuMeta) (pull request) |
+| Feedback from the "Send feedback" box | [HuMeta](https://github.com/stemedplus/HuMeta) (issue) |
 
 A submission, with your name if you were signed in, is **public as soon as it
 is submitted** and stays in the repository's history. Maintainers can remove
@@ -70,6 +70,13 @@ website. If you say yes, the page shows the name you give, your ORCID iD if you 
 contributed (feedback is credited once it leads to a fix). If you say no, your submission keeps no
 name for credit. To be removed from the page later, open an issue or use the feedback box.
 
+**Email updates.** Recommendation forms and the feedback box can take an email address, if you want to
+hear back. The app encrypts the address before the submission reaches GitHub, so only
+an unreadable code appears with your public submission. An automated job decrypts it only to email you
+when a maintainer asks you a question and when your submission is decided (accepted, acted on, or not
+added). Replies to those emails go to the maintainers. The address is not used for anything else, not
+added to any list, and not stored anywhere but that code. Leave the box empty to get no email.
+
 ## Services we rely on
 
 The portal runs on services with their own privacy policies, which apply to
@@ -80,7 +87,8 @@ the information they handle:
   does. See [Streamlit's privacy page](https://streamlit.io/privacy), which points to the Snowflake Privacy Notice.
 * **Google** handles sign-in. See the [Google Privacy Policy](https://policies.google.com/privacy).
 * **GitHub** hosts submissions, the code, and the HuMeta Library website the
-  portal reads. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+  portal reads. If you ask for email updates, they are sent from the STEMEd+ email account through its
+  email provider. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Your choices
 
@@ -94,11 +102,11 @@ The portal is meant for researchers and is not directed to children.
 ## Contact
 
 Use GitHub's private reporting: go to the HuMeta repository's
-[Security tab](https://github.com/JLib271/HuMeta/security) and choose
+[Security tab](https://github.com/stemedplus/HuMeta/security) and choose
 **Report a vulnerability**. Please do not post sensitive details in a public
 issue.
 
 ## Changes
 
 We will post any changes to this policy here, with a new effective date.
-Earlier versions are in the [repository's history](https://github.com/JLib271/HuMeta/commits/main/PRIVACY.md).
+Earlier versions are in the [repository's history](https://github.com/stemedplus/HuMeta/commits/main/PRIVACY.md).
