@@ -6,7 +6,7 @@ records, the measure catalog, review pull requests, and module cards."""
 from __future__ import annotations
 import streamlit as st
 
-from oem import credit
+from oem import credit, notify
 import json
 import os
 import re
@@ -530,10 +530,36 @@ def render_credit_fields(key: str, *, for_feedback: bool = False) -> dict:
     return credit.credit_record(name, orcid, listed)
 
 
-def render_feedback_box(page: str) -> None:
-    """'Send feedback about this page': a short form that files a GitHub issue for the tester."""
-    st.markdown("---")
-    with st.expander("💬 Send feedback about this page", expanded=False):
+def notify_public_key() -> str | None:
+    """The deployment's own notification key (secret NOTIFY_PUBLIC_KEY), or None to use the built-in one."""
+    try:
+        return str(st.secrets.get("NOTIFY_PUBLIC_KEY", "")).strip() or None
+    except Exception:  # noqa: BLE001 - no secrets file
+        return None
+
+
+def render_notify_field(key: str) -> str:
+    """Optional 'Email me updates' box, inside a form. Returns the address as typed ('' if none, or if
+    updates are not set up); encrypt it with notify_token() when the form is sent."""
+    if not notify.available(notify_public_key()):
+        return ""
+    return st.text_input("Email me updates (optional)", key=f"{key}_notify_email", max_chars=notify.MAX_EMAIL,
+                         placeholder="you@university.edu", help=notify.NOTE)
+
+
+def notify_token(email: str) -> str:
+    """The typed address encrypted for GitHub ('' if none). Raises ValueError if it doesn't look like an address."""
+    return notify.encrypt(email, notify_public_key()) if (email or "").strip() else ""
+
+
+def render_feedback_box(page: str, *, title: str = "💬 Send feedback about this page", divider: bool = True,
+                        kind: str | None = None) -> None:
+    """'Send feedback about this page': a short form that files a GitHub issue for the tester.
+
+    The sidebar uses it with page=feedback.OVERALL for ideas about HuMeta as a whole."""
+    if divider:
+        st.markdown("---")
+    with st.expander(title, expanded=False):
         st.caption(
             "Tell us what is confusing, broken, missing for your field, or working well. No GitHub account is "
             "needed. Your message goes to the project's issue list on GitHub, where people who can view the "
@@ -541,20 +567,23 @@ def render_feedback_box(page: str) -> None:
         )
         with st.form(key=f"feedback_form_{safe_slug(page, 'page', 40)}", clear_on_submit=True):
             kind = st.radio("What kind of feedback?", list(feedback.KINDS), format_func=lambda k: feedback.KINDS[k][0],
-                            index=None, key=f"feedback_kind_{page}")
+                            index=list(feedback.KINDS).index(kind) if kind in feedback.KINDS else None,
+                            key=f"feedback_kind_{page}")
             message = st.text_area("Your feedback", key=f"feedback_text_{page}", height=140,
                                    placeholder="What were you trying to do, and what happened? Suggestions welcome.")
             field = st.text_input("Your field (optional)", key=f"feedback_field_{page}",
                                   placeholder="e.g., sociology, art history, science education")
             given = render_credit_fields(f"feedback_{safe_slug(page, 'page', 40)}", for_feedback=True)
             name = None if researcher_is_signed_in() else given.get("name")
+            email = render_notify_field(f"feedback_{safe_slug(page, 'page', 40)}")
             sent = st.form_submit_button("Send feedback", type="primary")
         if sent:
             try:
-                problems = credit.credit_problems(given)
+                problems = credit.credit_problems(given) + notify.email_problems(email)
                 if problems:
                     raise ValueError(" ".join(problems))
                 issue = feedback.build_issue(kind, page, message, name=name, field=field, credit=given,
+                                             notify_token=notify_token(email),
                                              signed_in_as=researcher_display_name() if researcher_is_signed_in() else None)
             except ValueError as problem:
                 st.error(str(problem))

@@ -2,6 +2,8 @@ streamlit>=1.66.1
 Authlib>=1.3.2
 # Google sign-in: Streamlit's sign-in uses Authlib's Starlette client, which needs httpx
 httpx>=0.27
+# Email updates: the address is encrypted before it reaches GitHub (oem/notify.py)
+cryptography>=42
 pandas>=2.0.0
 numpy>=1.24.0
 PyGithub>=2.1.0
