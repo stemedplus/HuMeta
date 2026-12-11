@@ -65,7 +65,7 @@ may remain. Do not include confidential study details or participant
 information.
 
 **Credit.** Recommendation forms and the feedback box ask whether to credit you on the
-[Contributors page](https://jlib271.github.io/humeta-library/contributors/) of the HuMeta Library
+[Contributors page](https://stemedplus.github.io/humeta-library/contributors/) of the HuMeta Library
 website. If you say yes, the page shows the name you give, your ORCID iD if you give one, and what you
 contributed (feedback is credited once it leads to a fix). If you say no, your submission keeps no
 name for credit. To be removed from the page later, open an issue or use the feedback box.
