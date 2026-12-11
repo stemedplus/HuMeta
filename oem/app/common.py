@@ -526,7 +526,7 @@ def render_credit_fields(key: str, *, for_feedback: bool = False) -> dict:
     name = c1.text_input("Name to show", value=default, key=f"{key}_credit_name", max_chars=credit.MAX_NAME)
     orcid = c2.text_input("ORCID iD (optional)", key=f"{key}_credit_orcid", placeholder="0000-0002-1825-0097",
                           help="Links your name to your ORCID record.")
-    st.caption(credit.LISTING_NOTE + " Untick the box to stay unlisted.")
+    st.caption(credit.LISTING_NOTE + f" Untick the box to stay unlisted. [See the Contributors page]({credit.CONTRIBUTORS_URL}).")
     return credit.credit_record(name, orcid, listed)
 
 

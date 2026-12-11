@@ -16,6 +16,8 @@ MAX_NAME = 120
 ORCID = re.compile(r"(\d{4})-?(\d{4})-?(\d{4})-?(\d{3}[\dX])$", re.IGNORECASE)
 MARKER = re.compile(r"<!--\s*humeta-credit\s+(\{.*?\})\s*-->", re.DOTALL)
 
+#: The HuMeta Library website's Contributors page, where listed credits appear
+CONTRIBUTORS_URL = "https://stemedplus.github.io/humeta-library/contributors/"
 LISTING_NOTE = ("The Contributors page on the HuMeta Library website is public: it shows your name, your ORCID iD "
                 "if you give one, and what you contributed.")
 
