@@ -20,7 +20,7 @@ See [ROADMAP.md](ROADMAP.md) for where the project is heading.
 ## Getting set up
 
 ```bash
-git clone https://github.com/JLib271/HuMeta.git
+git clone https://github.com/stemedplus/HuMeta.git
 cd HuMeta
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt -r requirements-dev.txt

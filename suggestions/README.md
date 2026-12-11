@@ -10,4 +10,4 @@ Recommendations of theories and frameworks, instruments, and corrections to the
 library go to the HuMeta Instrument Library's repository,
 [humeta-library](https://github.com/stemedplus/humeta-library/tree/main/suggestions),
 and proposed changes to the HuMeta profile to
-[humeta-profile](https://github.com/JLib271/humeta-profile/issues).
+[humeta-profile](https://github.com/stemedplus/humeta-profile/issues).

@@ -451,7 +451,7 @@ def _secret_flag(name: str) -> bool:
 def open_profile_proposal(title: str, body: str) -> str:
     """File a proposed change to the HuMeta profile as a `proposal` issue in its repository.
 
-    Goes to the secret PROFILE_GITHUB_REPO (default JLib271/humeta-profile), where proposals stay open
+    Goes to the secret PROFILE_GITHUB_REPO (default stemedplus/humeta-profile), where proposals stay open
     for at least 14 days of comment. Needs sign-in, and a GITHUB_PAT with Issues: Read and write there.
     """
     try:

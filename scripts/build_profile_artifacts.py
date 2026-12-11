@@ -10,7 +10,7 @@ Generated (don't edit): schema/humeta-record.schema.json, elements.md,
                         crosswalks/alignments.csv, crosswalks/ddi.csv,
                         examples/*.datacite.json, examples/*.datacite.xml
 
-The profile's source of truth is its own repository, https://github.com/JLib271/humeta-profile;
+The profile's source of truth is its own repository, https://github.com/stemedplus/humeta-profile;
 standard/humeta/ here is a copy of a released version (see scripts/update_profile.py). To regenerate
 the derived files in a checkout of humeta-profile, pass --profile-dir.
 

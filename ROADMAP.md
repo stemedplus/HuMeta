@@ -28,7 +28,7 @@ their data with common names and metadata, and sharing data responsibly.
 0. **HuMeta profile 1.0.** Public comment (including CARE review by Indigenous data governance experts),
    persistent term URIs, DOI, and society endorsements
    (see `standard/humeta/endorsement/`). The profile now has its own repository,
-   [humeta-profile](https://github.com/JLib271/humeta-profile), with tagged releases; comment happens
+   [humeta-profile](https://github.com/stemedplus/humeta-profile), with tagged releases; comment happens
    in its issues, and the portal moves to each release with `scripts/update_profile.py`.
 0b. **Field modules and a broader core.** Working groups for the Social Science module (done: DDI-based
    fields, a link to the study's DDI record, and DDI-Codebook 2.5 export; next: ELSST topics, and a
