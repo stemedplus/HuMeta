@@ -1,7 +1,7 @@
 # Commenting on and changing the HuMeta profile
 
 This repository is the home of the HuMeta profile: the one place where the standard is discussed,
-changed, versioned, and released. The [HuMeta Portal](https://github.com/JLib271/HuMeta) uses a
+changed, versioned, and released. The [HuMeta Portal](https://github.com/stemedplus/HuMeta) uses a
 released version of it.
 
 ## Commenting
@@ -30,7 +30,7 @@ The generated files are built by the HuMeta Portal's code, which implements the 
 editing a source file, regenerate them from a checkout of HuMeta:
 
 ```bash
-git clone https://github.com/JLib271/HuMeta.git
+git clone https://github.com/stemedplus/HuMeta.git
 pip install "jsonschema[format]>=4.18"
 python HuMeta/scripts/build_profile_artifacts.py --profile-dir path/to/humeta-profile
 ```
