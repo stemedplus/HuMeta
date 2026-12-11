@@ -53,7 +53,7 @@ repository for review:
 
 | You submit | It goes to |
 |---|---|
-| Recommendations of theories, instruments, or corrections | [humeta-library](https://github.com/JLib271/humeta-library) (pull request) |
+| Recommendations of theories, instruments, or corrections | [humeta-library](https://github.com/stemedplus/humeta-library) (pull request) |
 | Proposed changes to the HuMeta metadata profile | [humeta-profile](https://github.com/JLib271/humeta-profile) (issue) |
 | Analysis recommendations and study summaries | [HuMeta](https://github.com/JLib271/HuMeta) (pull request) |
 | Feedback from the "Send feedback" box | [HuMeta](https://github.com/JLib271/HuMeta) (issue) |

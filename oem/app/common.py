@@ -366,7 +366,7 @@ def open_review_pull_request(
     folders in ALLOWED_PR_FOLDERS and their file names are sanitized, so
     researcher-entered text cannot write elsewhere in the repository.
     Library recommendations (``LIBRARY_PR_FOLDERS``) go to the library's
-    repository (secret ``LIBRARY_GITHUB_REPO``, default JLib271/humeta-library),
+    repository (secret ``LIBRARY_GITHUB_REPO``, default stemedplus/humeta-library),
     so the ``GITHUB_PAT`` needs access to it as well as to this repository.
     """
     try:

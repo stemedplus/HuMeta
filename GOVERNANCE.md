@@ -44,7 +44,7 @@ not by one person. Until the committee is formed, every mapping in the library
 is marked `provisional`. Researchers always decide whether an instrument fits
 their own construct; the library shows mappings as candidates with their
 status. Recommendations are reviewed in the library's repository; see
-[humeta-library's suggestions/README.md](https://github.com/JLib271/humeta-library/blob/main/suggestions/README.md).
+[humeta-library's suggestions/README.md](https://github.com/stemedplus/humeta-library/blob/main/suggestions/README.md).
 
 ## Becoming a maintainer or curator
 

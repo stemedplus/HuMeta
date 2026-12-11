@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Recommend an instrument or theory, or correct a library record
-    url: https://github.com/JLib271/humeta-library/issues/new/choose
-    about: The HuMeta Instrument Library has its own repository and website (https://jlib271.github.io/humeta-library/).
+    url: https://github.com/stemedplus/humeta-library/issues/new/choose
+    about: The HuMeta Instrument Library has its own repository and website (https://stemedplus.github.io/humeta-library/).
   - name: Comment on or propose a change to the HuMeta profile
     url: https://github.com/JLib271/humeta-profile/issues/new/choose
     about: The HuMeta metadata standard has its own repository.

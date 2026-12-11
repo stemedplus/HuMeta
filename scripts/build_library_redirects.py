@@ -11,7 +11,7 @@ The site is https://jlib271.github.io/HuMeta/. It holds:
 * Forwarding for the HuMeta Library website's old address, described below.
 
 The website moved from https://jlib271.github.io/HuMeta/ to
-https://jlib271.github.io/humeta-library/ when the library got its own
+https://stemedplus.github.io/humeta-library/ when the library got its own
 repository. STEMEd+ Commons Library deposits, papers, and DataCite records link to
 the old pages, so this builds a small site for the old address: one forwarding
 page for every record page and the site's other pages (with a canonical link
