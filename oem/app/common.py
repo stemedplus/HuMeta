@@ -5,6 +5,8 @@ records, the measure catalog, review pull requests, and module cards."""
 
 from __future__ import annotations
 import streamlit as st
+
+from oem import credit
 import json
 import os
 import re
@@ -511,6 +513,23 @@ def open_feedback_issue(issue: "feedback.Issue") -> str:
         return f"❌ Could not send feedback: {git_error}"
 
 
+def render_credit_fields(key: str, *, for_feedback: bool = False) -> dict:
+    """'Credit me' fields for a contribution form: name, optional ORCID iD, and listing (on by default).
+
+    Call inside the form. Returns the credit to keep with the contribution (see oem.credit)."""
+    st.markdown("**Credit for your contribution**")
+    label = ("If this leads to a fix, list me on the HuMeta Contributors page" if for_feedback
+             else "List me on the HuMeta Contributors page")
+    listed = st.checkbox(label, value=True, key=f"{key}_credit_listed", help=credit.LISTING_NOTE)
+    c1, c2 = st.columns(2)
+    default = researcher_display_name() if researcher_is_signed_in() else ""
+    name = c1.text_input("Name to show", value=default, key=f"{key}_credit_name", max_chars=credit.MAX_NAME)
+    orcid = c2.text_input("ORCID iD (optional)", key=f"{key}_credit_orcid", placeholder="0000-0002-1825-0097",
+                          help="Links your name to your ORCID record.")
+    st.caption(credit.LISTING_NOTE + " Untick the box to stay unlisted.")
+    return credit.credit_record(name, orcid, listed)
+
+
 def render_feedback_box(page: str) -> None:
     """'Send feedback about this page': a short form that files a GitHub issue for the tester."""
     st.markdown("---")
@@ -525,19 +544,17 @@ def render_feedback_box(page: str) -> None:
                             index=None, key=f"feedback_kind_{page}")
             message = st.text_area("Your feedback", key=f"feedback_text_{page}", height=140,
                                    placeholder="What were you trying to do, and what happened? Suggestions welcome.")
-            c1, c2 = st.columns(2)
-            if researcher_is_signed_in():
-                name = None
-                c1.caption(f"Sent as {researcher_display_name()}.")
-            else:
-                name = c1.text_input("Your name (optional)", key=f"feedback_name_{page}",
-                                     help="Leave a name if you'd like a follow-up. It appears with your feedback.")
-            field = c2.text_input("Your field (optional)", key=f"feedback_field_{page}",
+            field = st.text_input("Your field (optional)", key=f"feedback_field_{page}",
                                   placeholder="e.g., sociology, art history, science education")
+            given = render_credit_fields(f"feedback_{safe_slug(page, 'page', 40)}", for_feedback=True)
+            name = None if researcher_is_signed_in() else given.get("name")
             sent = st.form_submit_button("Send feedback", type="primary")
         if sent:
             try:
-                issue = feedback.build_issue(kind, page, message, name=name, field=field,
+                problems = credit.credit_problems(given)
+                if problems:
+                    raise ValueError(" ".join(problems))
+                issue = feedback.build_issue(kind, page, message, name=name, field=field, credit=given,
                                              signed_in_as=researcher_display_name() if researcher_is_signed_in() else None)
             except ValueError as problem:
                 st.error(str(problem))
