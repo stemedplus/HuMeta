@@ -8,7 +8,7 @@ authors:
     given-names: Julie C.
     affiliation: Michigan State University
   - name: "HuMeta contributors"
-repository: "https://github.com/JLib271/humeta-profile"
+repository: "https://github.com/stemedplus/humeta-profile"
 license: CC-BY-SA-4.0
 keywords:
   - metadata standard
