@@ -78,7 +78,11 @@ def encrypt(email: str, pem: str | None = None) -> str:
 
 def marker(token: str) -> str:
     """The hidden line that carries the encrypted address in an issue or pull request body."""
-    return f"\n\n<!-- humeta-notify v1 {token} -->" if token else ""
+    if not token:
+        return ""
+    return ("\n\n_The recommender asked for email updates: a question you comment here, and the decision "
+            "(merge or close, with a short note), are emailed to them, and their reply comes back by email._"
+            f"\n<!-- humeta-notify v1 {token} -->")
 
 
 def find_token(text: str) -> str:
