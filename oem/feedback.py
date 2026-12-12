@@ -24,6 +24,7 @@ KINDS: dict[str, tuple[str, str]] = {
     "broken": ("Something is broken or shows an error", "feedback: bug"),
     "field": ("Something is missing for my field", "feedback: my field"),
     "idea": ("An idea or suggestion", "feedback: idea"),
+    "design": ("Design, layout, or wording", "feedback: design"),
     "praise": ("Something works well", "feedback: works well"),
     "other": ("Something else", "feedback: other"),
 }
@@ -47,8 +48,14 @@ def label_color(label: str) -> str:
     return LABEL_COLORS["page"] if label.startswith("page:") else LABEL_COLORS["kind"]
 
 
+#: The "page" for ideas about HuMeta as a whole (the sidebar's idea box), not one page
+OVERALL = "HuMeta as a whole"
+
+
 def page_label(page: str) -> str:
     """GitHub label for an app page, e.g. '2. Theory and Measures' -> 'page: module 2'."""
+    if page == OVERALL:
+        return "page: overall"
     match = re.match(r"\s*(\d+)\.", page or "")
     return f"page: module {match.group(1)}" if match else "page: about"
 
@@ -71,7 +78,7 @@ def _one_line(text: str, limit: int) -> str:
 
 
 def build_issue(kind: str, page: str, message: str, name: str | None = None, field: str | None = None,
-                signed_in_as: str | None = None, credit: dict | None = None) -> Issue:
+                signed_in_as: str | None = None, credit: dict | None = None, notify_token: str = "") -> Issue:
     """The GitHub issue for one piece of feedback. Raises ValueError if the input has problems."""
     found = problems(kind, message)
     if found:
@@ -92,7 +99,11 @@ def build_issue(kind: str, page: str, message: str, name: str | None = None, fie
         lines.append("  _If this feedback leads to a fix, close the issue as completed: the HuMeta Library website "
                      "then lists the tester on its Contributors page (only if they agreed)._")
     lines += ["", "#### Feedback", "", message.strip(), "", "---",
-              "_Filed by the app's feedback box. The tester did not need a GitHub account; reply here and "
-              "share the answer with them directly if they left a name._"]
+              ("_Filed by the app's feedback box. The tester did not need a GitHub account. They asked for email "
+               "updates: a question you comment here, and closing the issue (completed or not planned, with a note), "
+               "are emailed to them, and their reply comes back by email._") if notify_token else
+              ("_Filed by the app's feedback box. The tester did not need a GitHub account; reply here and "
+               "share the answer with them directly if they left a name._")]
     title = f"[{page_label(page).removeprefix('page: ').capitalize()}] {_one_line(message, 70)}"
-    return Issue(title=title, body="\n".join(lines), labels=[FEEDBACK_LABEL, kind_tag, page_label(page)])
+    body = "\n".join(lines) + (f"\n\n<!-- humeta-notify v1 {notify_token} -->" if notify_token else "")
+    return Issue(title=title, body=body, labels=[FEEDBACK_LABEL, kind_tag, page_label(page)])

@@ -461,6 +461,8 @@ def test_profile_check_names_each_question_and_where_it_is():
     for e in p.definition["elements"]:  # every question has a place in the app
         assert any(e["id"] == k or e["id"].startswith(k + ".") for k in ISSUE_PLACES), e["id"]
     record = profile.empty_record(p)
+    # validate() stops at schema errors (an empty title or creator list), so fill those in to reach the questions
+    record["resource"]["title"], record["resource"]["creators"] = "A study", [{"name": "Ana Ruiz"}]
     text = " ".join(describe_issue(i) for i in profile.validate(record))
     assert "**Identifiability** (Module 1, Ethics, consent, and access): This question needs an answer." in text
     assert "study.ethics" not in text
