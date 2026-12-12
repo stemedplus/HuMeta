@@ -131,6 +131,8 @@ def record_form(record: dict) -> dict | None:
         )
         st.markdown("\n".join(f"- **{std['short']}**: [{std['name']}]({std['url']})"
                                  for std in p.definition["standards"].values()))
+    # ------------------------------------------------------------ 1 · Your field (outside the form: it reshapes it)
+    st.subheader("1 · Your field")
     st.markdown("**Start here: what field is your study in?** *")
     st.caption("Choose all that apply. Education, social sciences, and arts and humanities each add a short section "
                "for that field to the form below; every study gets the shared core. Removing a field clears its section.")
@@ -151,8 +153,8 @@ def record_form(record: dict) -> dict | None:
         def more(label: str = "More details (optional)", expanded: bool = False):
             return st.expander(label, expanded=expanded)
 
-        # ------------------------------------------------------------ 1 · The study
-        st.subheader("1 · The study")
+        # ------------------------------------------------------------ 2 · The study
+        st.subheader("2 · The study")
         title = st.text_input(lab("Title *", "resource.title"), res.get("title") or "", key=key("title"),
                               help=tip("resource.title"))
         st.markdown("**Study team** *", help=tip("resource.creators"))
@@ -200,8 +202,8 @@ def record_form(record: dict) -> dict | None:
                                   next((f.get("award_number") or "" for f in res.get("funding") or []), ""), key=key("award"),
                                   help=tip("resource.funding"))
 
-        # ------------------------------------------------------------ 2 · Study design
-        st.subheader("2 · Study design")
+        # ------------------------------------------------------------ 3 · Study design
+        st.subheader("3 · Study design")
         st.caption("Your theory or framework is chosen in Module 2.")
         design = s.get("design") or {}
         designs = multi("Study design *", "study_design", s["evidence"].get("study_designs"), "designs",
@@ -230,8 +232,8 @@ def record_form(record: dict) -> dict | None:
             end = c2.text_input(lab("Data collection end (YYYY-MM-DD)", "resource.collection_dates"), dates.get("end") or "",
                                 key=key("end"), help=tip("resource.collection_dates"))
 
-        # ------------------------------------------------------------ 3 · People and place
-        st.subheader("3 · People and place")
+        # ------------------------------------------------------------ 4 · People and place
+        st.subheader("4 · People and place")
         # Full-width radio buttons: these answers are long and a half-width dropdown cuts them off.
         part_options = p.ids("human_participants")
         current_part = s["population"].get("human_participants")
@@ -287,7 +289,7 @@ def record_form(record: dict) -> dict | None:
                                                src.get("description") or "", key=key("srcdesc"),
                                                help=tip("study.sources.description"))
 
-        number = 4
+        number = 5
         if with_education:
             st.subheader(f"{number} · Education")
             levels = multi("Education level *", "education_level", edu.get("education_levels"), "levels",
@@ -483,16 +485,16 @@ def record_form(record: dict) -> dict | None:
 
 # Where each part of the study profile is filled in (longest matching prefix wins).
 ISSUE_PLACES = {
-    "study.fields": "Module 1, top: research fields",
-    "resource": "Module 1, section 1 · The study",
-    "study.discipline": "Module 1, section 1 · The study, under More details",
-    "study.evidence": "Module 1, section 2 · Study design",
-    "study.design": "Module 1, section 2 · Study design",
-    "study.population": "Module 1, section 3 · People and place",
-    "study.context": "Module 1, section 3 · People and place, under More details",
-    "resource.geography": "Module 1, section 3 · People and place, under More details",
-    "resource.collection_dates": "Module 1, section 2 · Study design, under More details",
-    "resource.funding": "Module 1, section 1 · The study, under More details",
+    "study.fields": "Module 1, section 1 · Your field",
+    "resource": "Module 1, section 2 · The study",
+    "study.discipline": "Module 1, section 2 · The study, under More details",
+    "study.evidence": "Module 1, section 3 · Study design",
+    "study.design": "Module 1, section 3 · Study design",
+    "study.population": "Module 1, section 4 · People and place",
+    "study.context": "Module 1, section 4 · People and place, under More details",
+    "resource.geography": "Module 1, section 4 · People and place, under More details",
+    "resource.collection_dates": "Module 1, section 3 · Study design, under More details",
+    "resource.funding": "Module 1, section 2 · The study, under More details",
     "study.sources": "Module 1, the Sources box (below People and place)",
     "education": "Module 1, Education section",
     "social_science": "Module 1, Social science section",
