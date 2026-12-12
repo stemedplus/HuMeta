@@ -38,3 +38,13 @@ def test_page_renders_without_errors(page):
         at.run()
     assert not _errors(at), f"{page} raised: {_errors(at)}"
     assert at.header, f"{page} rendered no header"
+
+
+def test_beta_banner_shows_until_dismissed():
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.run()
+    assert any("Beta: an early release" in m.value for m in at.markdown), "beta notice missing"
+    at.button(key="beta_banner_dismiss").click()
+    at.run()
+    assert not _errors(at)
+    assert not any("Beta: an early release" in m.value for m in at.markdown), "beta notice still shown after Got it"

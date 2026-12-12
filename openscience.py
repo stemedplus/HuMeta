@@ -10,7 +10,7 @@ from __future__ import annotations
 import streamlit as st
 import json
 from oem import feedback
-from oem.app.common import (ABOUT, PARTS, scroll_to_top_on_new_module, auth_is_configured, render_feedback_box, current_project, empty_project, navigate_to_module, parse_project_file, render_project_download, render_value_card, researcher_display_name, STUDY_PATH, researcher_is_signed_in, use_published_library, value_propositions)
+from oem.app.common import (ABOUT, PARTS, render_beta_banner, scroll_to_top_on_new_module, auth_is_configured, render_feedback_box, current_project, empty_project, navigate_to_module, parse_project_file, render_project_download, render_value_card, researcher_display_name, STUDY_PATH, researcher_is_signed_in, use_published_library, value_propositions)
 from oem.app.pages import (
     analytics,
     data_repository,
@@ -124,6 +124,7 @@ with st.sidebar:
 st.title("🔬 HuMeta Portal")
 st.caption("Built on HuMeta: The Social Science, Humanities, and Education Study Metadata Profile")
 st.caption("Study metadata aligned with DataCite, Dublin Core, DDI, schema.org, and ERIC, with an open instrument library.")
+render_beta_banner()
 
 if app_mode == "About this app":
     st.header("🔬 Accelerating Research in Education, the Social Sciences, and the Humanities")

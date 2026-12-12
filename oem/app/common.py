@@ -513,6 +513,26 @@ def open_feedback_issue(issue: "feedback.Issue") -> str:
         return f"❌ Could not send feedback: {git_error}"
 
 
+BETA_NOTICE = (
+    "🧪 **Beta: an early release.** HuMeta is being built with researchers, so some parts are rough and will change. "
+    "Your work stays with you: the portal keeps no database, and a dataset you upload is held only for your browser "
+    "session. Something confusing, broken, or missing for your field? Use **Send feedback about this page** at the "
+    "bottom of any page, or **Suggest an idea for HuMeta** in the sidebar. No GitHub account needed."
+)
+
+
+def render_beta_banner() -> None:
+    """The beta notice at the top of every page, until the visitor dismisses it for this session."""
+    if st.session_state.get("beta_banner_dismissed"):
+        return
+    with st.container(border=True):
+        text, button = st.columns([12, 1])
+        text.markdown(BETA_NOTICE)
+        if button.button("Got it", key="beta_banner_dismiss", help="Hide this notice for the rest of your visit"):
+            st.session_state["beta_banner_dismissed"] = True
+            st.rerun()
+
+
 def render_credit_fields(key: str, *, for_feedback: bool = False) -> dict:
     """'Credit me' fields for a contribution form: name, optional ORCID iD, and listing (on by default).
 
