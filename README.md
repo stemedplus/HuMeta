@@ -11,7 +11,7 @@ To cite the project, use [CITATION.cff](CITATION.cff).
 
 ## 🔗 Live Application Access
 The platform is deployed on Streamlit Community Cloud.
-👉 **HuMeta Portal:** _link to be added — replace this line with the app's `*.streamlit.app` URL._
+👉 **HuMeta Portal (beta):** https://humeta.streamlit.app/ · free, no account needed to use it. About HuMeta and how to take part: https://stemedplus.org/humeta/
 
 ---
 
