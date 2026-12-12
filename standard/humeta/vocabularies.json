@@ -1,6 +1,6 @@
 {
   "profile": "humeta",
-  "profile_version": "1.0.0-draft.4",
+  "profile_version": "1.0.0-draft.5",
   "note": "Controlled vocabularies of the HuMeta profile. 'eric' lists ERIC Thesaurus descriptors for the term (see crosswalks/eric_descriptor_status.json for verification). Term codes are permanent: never change or reuse a code; deprecate it instead. 'ddi' maps a term to a DDI Alliance controlled vocabulary (cv, code, match). 'fos' is the OECD Fields of Science and Technology code. 'isced' is the ISCED 2011 level. 'rs' is a RightsStatements.org statement. 'tadirah' is a TaDiRAH 2.0.3 concept identifier.",
   "vocabularies": {
     "research_field": {
@@ -2560,28 +2560,28 @@
     },
     "locale": {
       "label": "Locale",
-      "definition": "Community type where the study took place, using the four NCES locale types. Choose more than one for multi-site studies. For fully online studies, leave blank and use Modality.",
+      "definition": "Community type where the study took place, using the four locale types of the US National Center for Education Statistics (NCES). Outside the US, choose the closest type. Choose more than one for multi-site studies. For fully online studies, leave blank and use Modality.",
       "terms": [
         {
           "id": "city",
-          "label": "City (NCES 11–13)",
+          "label": "City (US NCES 11–13)",
           "eric": [
             "Urban Areas"
           ]
         },
         {
           "id": "suburb",
-          "label": "Suburb (NCES 21–23)",
+          "label": "Suburb (US NCES 21–23)",
           "eric": []
         },
         {
           "id": "town",
-          "label": "Town (NCES 31–33)",
+          "label": "Town (US NCES 31–33)",
           "eric": []
         },
         {
           "id": "rural",
-          "label": "Rural (NCES 41–43)",
+          "label": "Rural (US NCES 41–43)",
           "eric": [
             "Rural Areas"
           ]
@@ -3974,7 +3974,7 @@
         },
         {
           "id": "education_records",
-          "label": "Education records (FERPA)",
+          "label": "Education records (US FERPA)",
           "eric": [
             "Student Records",
             "Privacy"
