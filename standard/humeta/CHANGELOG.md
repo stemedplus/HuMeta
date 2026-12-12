@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+## 1.0.0-draft.5 (2026-12-11)
+
+* **Everything on stemedplus.** The profile, the HuMeta Portal, and the HuMeta
+  Library now live in the [stemedplus](https://github.com/stemedplus) GitHub
+  organization. Links, and the identifier URIs for vocabulary terms, the shared
+  construct and framework schemes, and the schemas (`$id`), now use
+  `github.com/stemedplus/...` and `stemedplus.github.io/...`. No records were
+  deposited with the old URIs.
+
+* **STEMEd+ disciplines, list version 7, now kept in stemedplus-theme.** The
+  shared STEMEd+ discipline list moved to
+  [stemedplus-theme](https://github.com/stemedplus/stemedplus-theme);
+  `stemedplus_disciplines.json` here is a copy, and the Check workflow fails if
+  it differs from the source. Version 7 has 17 disciplines: new **Astronomy &
+  Space Science** (ANZSRC 5101, 5109), **Environmental Science** (ANZSRC 41),
+  and **Computing** (ANZSRC 46, split from Engineering, which is now ANZSRC 40);
+  Physics maps to ANZSRC 51. Earth Science no longer covers environmental or
+  planetary science. Every term used is a current term in `vocabularies.json`.
+* **US standards say so.** Labels and descriptions that rely on US standards
+  now name the country: locale types read "City (US NCES 11–13)" and so on,
+  the sensitivity flag reads "Education records (US FERPA)", the NCES and
+  FERPA standards are named as US standards, and R9 points researchers outside
+  the US to their own student-records law. Term ids are unchanged, so existing
+  records stay valid; exports made from now on use the new labels.
+* **STEMEd+ Commons named first.** The `resource.publisher` definition and the
+  README now name the STEMEd+ Commons Library, and mention Knowledge Commons
+  only as the platform that registers its DOIs.
+
 ## 1.0.0-draft.4 (2026-11-17)
 
 * **Construct names.** The shared construct vocabulary (HuMeta Instrument
