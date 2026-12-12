@@ -27,6 +27,7 @@ import re
 import time
 
 from oem.library import Library
+from oem.credit import credit_line
 
 FOLDERS = {
     "framework": "suggestions/frameworks/",
@@ -331,4 +332,7 @@ def pr_description(rec: dict) -> str:
     else:
         lines = [f"**Correction to {rec['target_kind']}** `{rec['target_id']}`", rec["change"]]
         checklist = ["Change checked against the source", "Library files updated and validate_library.py passes"]
+    if "credit" in rec:
+        lines.append(credit_line(rec["credit"]))
+        checklist.append("Merge the suggestion file: its credit is how the Contributors page names the contributor")
     return "\n\n".join(line for line in lines if line) + "\n\n**Maintainer checklist** (see suggestions/README.md)\n" + "\n".join(f"- [ ] {c}" for c in checklist)

@@ -3,7 +3,7 @@
   "title": "HuMeta",
   "full_title": "HuMeta: The Social Science, Humanities, and Education Study Metadata Profile",
   "short_name": "HuMeta",
-  "profile_version": "1.0.0-draft.4",
+  "profile_version": "1.0.0-draft.5",
   "status": "draft",
   "namespace": "humeta",
   "namespace_uri": "https://github.com/stemedplus/humeta-profile/blob/main/elements.md#",
@@ -82,7 +82,7 @@
     },
     "nces_locale": {
       "short": "NCES",
-      "name": "NCES locale classification (locale types City, Suburb, Town, Rural)",
+      "name": "US National Center for Education Statistics (NCES) locale classification (locale types City, Suburb, Town, Rural)",
       "url": "https://nces.ed.gov/programs/edge/Geographic/LocaleBoundaries"
     },
     "isced": {
@@ -102,7 +102,7 @@
     },
     "ferpa": {
       "short": "FERPA",
-      "name": "Family Educational Rights and Privacy Act (34 CFR Part 99)",
+      "name": "US Family Educational Rights and Privacy Act (FERPA, 34 CFR Part 99)",
       "url": "https://studentprivacy.ed.gov/"
     },
     "care": {
@@ -243,7 +243,7 @@
       "obligation": "O",
       "cardinality": "1",
       "type": "text",
-      "definition": "Entity that holds, archives, or makes the study's registration available: the repository. Recorded when the study is registered (for the STEMEd+ Library, Knowledge Commons); DataCite exports default to Knowledge Commons.",
+      "definition": "Entity that holds, archives, or makes the study's registration available: the repository. Recorded when the study is registered. For studies registered in the STEMEd+ Commons Library, this is Knowledge Commons, the platform STEMEd+ Commons runs on, which registers its DOIs; DataCite exports use it by default.",
       "datacite": "publisher",
       "alignments": [
         {
@@ -2062,7 +2062,7 @@
       "id": "R9",
       "severity": "warning",
       "check": "education_records_review",
-      "message": "Data from education records (FERPA): confirm the institution's FERPA review before any sharing."
+      "message": "Data from education records (US FERPA): confirm the institution's FERPA review before any sharing. Outside the US, follow your country's student-records law."
     },
     {
       "id": "R10",

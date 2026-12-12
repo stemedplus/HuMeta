@@ -15,6 +15,11 @@ By participating you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 | A methodologist | Review evidence records, propose naming or codebook conventions, improve de-identification checks |
 | A user | Try the app on a real study plan and [open an issue](../../issues/new/choose) describing what got in the way |
 
+**You get credit, with or without GitHub.** Recommendations made in the portal, corrections, and feedback
+that leads to a fix are credited, if you agree, on the HuMeta Library website's
+[Contributors page](https://stemedplus.github.io/humeta-library/contributors/), with your ORCID iD if you give
+one. Reviews, workshop testing, and other help are added there by maintainers.
+
 See [ROADMAP.md](ROADMAP.md) for where the project is heading.
 
 ## Getting set up

@@ -1,6 +1,6 @@
 # HuMeta: The Social Science, Humanities, and Education Study Metadata Profile
 
-**Version:** 1.0.0-draft.4 · **Status:** Draft for community comment · **Namespace prefix:** `humeta`
+**Version:** 1.0.0-draft.5 · **Status:** Draft for community comment · **Namespace prefix:** `humeta`
 
 The HuMeta profile is a shared way to describe research studies
 and the data, instruments, and records they produce across the social
@@ -98,7 +98,7 @@ and public comment.
 | `crosswalks/eric.csv` | Vocabulary-to-ERIC descriptor crosswalk with verification status (generated) |
 | `crosswalks/eric_descriptor_status.json` | Which ERIC descriptors have been verified, and how |
 | `examples/` | Example record with its DataCite JSON and XML (fictional study) |
-| `stemedplus_disciplines.json` | **Source.** The STEMEd+ disciplines (ids, labels, definitions, matching words, and the HuMeta discipline terms each corresponds to) that STEMEd+ Jobs, Funding, Digest, and Graduate Programs build from; schema in `schema/stemedplus_disciplines.schema.json` |
+| `stemedplus_disciplines.json` | **Copy** of the STEMEd+ disciplines (ids, labels, definitions, matching words, and the HuMeta discipline terms each corresponds to) that the STEMEd+ Commons boards build from. The source is [stemedplus-theme](https://github.com/stemedplus/stemedplus-theme); the Check workflow fails if this copy differs from it. Schema in `schema/stemedplus_disciplines.schema.json` |
 | `endorsement/` | Process and materials for community endorsement of version 1.0 |
 | `CHANGELOG.md` | Version history |
 
@@ -176,7 +176,7 @@ checks is `oem/profile.py` (`validate()`).
 | `study.population.human_participants` | M | `human_participants` (direct / indirect / none) |
 | `study.population.participant_roles` | MA (people take part directly or indirectly) | `participant_role` |
 | `study.population.description`, `.sample_size` | R | |
-| `study.context.locale` | R | `locale` (NCES locale types) |
+| `study.context.locale` | R | `locale` (US NCES locale types) |
 | `study.evidence.study_designs` | MA (datasets, study registrations) | `study_design` |
 | `study.evidence.measurement_evidence` | O | `measurement_evidence` |
 | `study.evidence.data_collection_methods` | R | `data_collection_method` (mapped to DDI ModeOfCollection) |
@@ -221,13 +221,13 @@ Indigenous data governance to the access level a record declares:
 | R6 | error | No open or registered access while human-subjects review is not assessed or pending |
 | R7 | error | Indigenous data require a governance arrangement and a CARE statement |
 | R8 | error | Indigenous data may be open only under a community agreement or tribal review approval |
-| R9 | warning | Education records (FERPA): confirm institutional review before sharing |
+| R9 | warning | Education records (US FERPA): confirm institutional review before sharing |
 | R10 | warning | Indigenous data status unknown |
 | R11 | warning | A specific community or tribal college is involved: confirm Indigenous data status |
 | R12 | warning | Direct identifiers must be removed before sharing |
 
 These rules check consistency of what a researcher reports. They are not an
-IRB, FERPA, or legal determination, and they do not replace review by an
+IRB, US FERPA, or other legal determination, and they do not replace review by an
 institution or by Indigenous nations and communities.
 
 ## 4. CARE and Indigenous data governance
@@ -349,7 +349,7 @@ thesaurus download.
 
 ### Other targets
 
-Knowledge Commons Works and other InvenioRDM repositories, Dublin Core, and
+The STEMEd+ Commons Library and other InvenioRDM repositories, Dublin Core, and
 schema.org are candidate future targets. Because the profile is defined as
 data, adding a crosswalk does not change the profile.
 
@@ -363,12 +363,13 @@ data, adding a crosswalk does not change the profile.
 * **`oem/profile.py`** in the HuMeta Portal: reference Python implementation (validation, DataCite
   JSON/XML, ERIC descriptors), with tests in `tests/test_profile.py`.
 * **JSON Schema** for use in any language.
-* **STEMEd+ Commons sites** (STEMEd+ Jobs, Funding, Digest, and STEM+ Education
-  Research Graduate Programs) share one discipline list,
-  `stemedplus_disciplines.json`. Each site keeps a copy and replaces it with
-  this file's current version on `main` when it builds, keeping its copy if the download
-  fails or the file is not valid. A change here reaches every site at its next
-  build.
+* **STEMEd+ Commons sites** (STEMEd+ Jobs, Funding, Awards, Conferences,
+  Professional Development, Digest, and STEM+ Education Research Graduate
+  Programs) share one discipline list, `stemedplus_disciplines.json`, kept in
+  [stemedplus-theme](https://github.com/stemedplus/stemedplus-theme). Each
+  discipline maps to HuMeta (ANZSRC 2020) discipline terms in
+  `vocabularies.json`. This repository keeps a copy, checked against the
+  source on every pull request, so the profile and the sites stay in step.
 
 ## 8. Versioning and governance
 
@@ -389,7 +390,7 @@ of the HuMeta library. Code implementing it, such as the [HuMeta Portal](https:/
 
 > Libarkin, J. C., & HuMeta contributors. (2026). *HuMeta: The
 > Social Science, Humanities, and Education Study Metadata Profile* (Version
-> 1.0.0-draft.4). https://github.com/stemedplus/humeta-profile
+> 1.0.0-draft.5). https://github.com/stemedplus/humeta-profile
 
 A DOI will be registered for version 1.0.0 (DataCite resourceTypeGeneral
 `Standard`).

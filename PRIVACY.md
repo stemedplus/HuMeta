@@ -64,6 +64,19 @@ it from current view on request, but copies made by others, and the history,
 may remain. Do not include confidential study details or participant
 information.
 
+**Credit.** Recommendation forms and the feedback box ask whether to credit you on the
+[Contributors page](https://stemedplus.github.io/humeta-library/contributors/) of the HuMeta Library
+website. If you say yes, the page shows the name you give, your ORCID iD if you give one, and what you
+contributed (feedback is credited once it leads to a fix). If you say no, your submission keeps no
+name for credit. To be removed from the page later, open an issue or use the feedback box.
+
+**Email updates.** Recommendation forms and the feedback box can take an email address, if you want to
+hear back. The app encrypts the address before the submission reaches GitHub, so only
+an unreadable code appears with your public submission. An automated job decrypts it only to email you
+when a maintainer asks you a question and when your submission is decided (accepted, acted on, or not
+added). Replies to those emails go to the maintainers. The address is not used for anything else, not
+added to any list, and not stored anywhere but that code. Leave the box empty to get no email.
+
 ## Services we rely on
 
 The portal runs on services with their own privacy policies, which apply to
@@ -74,7 +87,8 @@ the information they handle:
   does. See [Streamlit's privacy page](https://streamlit.io/privacy), which points to the Snowflake Privacy Notice.
 * **Google** handles sign-in. See the [Google Privacy Policy](https://policies.google.com/privacy).
 * **GitHub** hosts submissions, the code, and the HuMeta Library website the
-  portal reads. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+  portal reads. If you ask for email updates, they are sent from the STEMEd+ email account through its
+  email provider. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Your choices
 
