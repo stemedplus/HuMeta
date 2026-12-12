@@ -542,7 +542,11 @@ def render_beta_banner() -> None:
     """The beta notice at the top of every page, until the visitor dismisses it for this session."""
     if st.session_state.get("beta_banner_dismissed"):
         return
-    with st.container(border=True):
+    # A warm amber box with a thick left stripe: see-through, so it reads in light and dark themes alike.
+    st.html("<style>.st-key-beta_banner{background:rgba(255,183,0,.16);border:1px solid rgba(214,140,0,.55);"
+            "border-left:8px solid #d68c00;border-radius:.75rem;padding:1rem 1.25rem 0.5rem 1.25rem;}"
+            ".st-key-beta_banner p{font-size:1.05rem;}</style>")
+    with st.container(key="beta_banner"):
         text, button = st.columns([12, 1])
         text.markdown(BETA_NOTICE)
         if button.button("Got it", key="beta_banner_dismiss", help="Hide this notice for the rest of your visit"):
