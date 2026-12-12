@@ -16,6 +16,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from oem.credit import credit_line
+
 #: kind of feedback -> (label shown in the app, GitHub label)
 KINDS: dict[str, tuple[str, str]] = {
     "confusing": ("Something is confusing or unclear", "feedback: confusing"),
@@ -69,7 +71,7 @@ def _one_line(text: str, limit: int) -> str:
 
 
 def build_issue(kind: str, page: str, message: str, name: str | None = None, field: str | None = None,
-                signed_in_as: str | None = None) -> Issue:
+                signed_in_as: str | None = None, credit: dict | None = None) -> Issue:
     """The GitHub issue for one piece of feedback. Raises ValueError if the input has problems."""
     found = problems(kind, message)
     if found:
@@ -85,6 +87,10 @@ def build_issue(kind: str, page: str, message: str, name: str | None = None, fie
     ]
     if (field or "").strip():
         lines.append(f"* **Tester's field:** {_one_line(field, 120)}")
+    if credit is not None:
+        lines.append("* " + credit_line(credit))
+        lines.append("  _If this feedback leads to a fix, close the issue as completed: the HuMeta Library website "
+                     "then lists the tester on its Contributors page (only if they agreed)._")
     lines += ["", "#### Feedback", "", message.strip(), "", "---",
               "_Filed by the app's feedback box. The tester did not need a GitHub account; reply here and "
               "share the answer with them directly if they left a name._"]
