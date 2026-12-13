@@ -30,8 +30,20 @@ anywhere.
 
 You then **check every row** in a table: rename variables, fix labels, group
 columns into the constructs your paper uses, add item wording and the source
-scale, and untick columns you won't share. You also define each construct
-(linking it to a HuMeta Library construct where one fits) and name the points
+scale, and untick columns you won't share. You also define each construct and link it to the HuMeta Library:
+
+* **Same as a Library construct?** HuMeta pre-selects one when your group name
+  matches a Library construct's name or synonym ("Belonging" → Sense of
+  Belonging). Studies that link the same construct are connected, even when
+  they used different instruments.
+* **Measured with a Library instrument?** Instruments that measure the chosen
+  construct are listed first, and one named in your *source* column is
+  pre-selected. Studies that used the same instrument are connected more
+  closely still.
+
+Each link becomes a keyword for your deposit (`humeta:construct:...`,
+`humeta:instrument:...`), which is how the HuMeta Library and Module 6 find
+related data. You also name the points
 of each rating scale (for example 1 = Strongly agree ... 4 = Strongly disagree).
 
 ## What you get

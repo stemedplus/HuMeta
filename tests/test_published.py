@@ -145,3 +145,36 @@ def test_start_here_says_what_to_do(lib):
     assert "New version" in guide and "10.1080/13504622.2026.2708244" in guide
     assert f"humeta:construct:{next(iter(lib.constructs))}" in guide
     assert "START-HERE" not in files["README.md"].decode()
+
+
+def test_group_names_match_library_constructs(lib):
+    assert P.match_construct("Belonging", lib) == "sense_of_belonging"
+    assert P.match_construct("Sense of belonging scale", lib) == "sense_of_belonging"
+    assert P.match_construct("Scale items (CN)", lib) is None
+    assert P.match_instrument(["Sense of Belonging to Math Scale"], lib) == "math-sense-of-belonging"
+    assert P.match_instrument(["My own survey"], lib) is None
+    assert P.instrument_choices("sense_of_belonging", lib)[0] in {
+        i["id"] for i in lib.instruments_for_constructs(["sense_of_belonging"])}
+
+
+def test_two_studies_with_different_instruments_connect_through_the_construct(lib):
+    """Study A links a Library instrument; study B uses its own items. Both carry the construct keyword."""
+    from oem import datasets
+    keywords = []
+    for instrument in ("math-sense-of-belonging", None):
+        rows = P.suggest(table(), PAPER, lib)
+        for r in rows:
+            if r["original"].startswith(("CN_", "NR_")):
+                r["construct"] = "Belonging"
+        s = study()
+        s["shared_constructs"] = {"Belonging": "sense_of_belonging"}
+        if instrument:
+            s["shared_instruments"] = {"Belonging": instrument}
+        files = P.build_package(rows, s, lib)
+        keywords.append(datasets.linking_keywords(json.loads(files["humeta.json"])))
+        if instrument:
+            assert "humeta:instrument:math-sense-of-belonging" in files["START-HERE.md"].decode()
+            assert not P.library_additions(rows, s, lib)["instruments"]  # already in the Library
+    assert "humeta:construct:sense_of_belonging" in keywords[0] and "humeta:construct:sense_of_belonging" in keywords[1]
+    assert "humeta:instrument:math-sense-of-belonging" in keywords[0]
+    assert not any(k.startswith("humeta:instrument:") for k in keywords[1])

@@ -364,6 +364,45 @@ def _observed(col: Column) -> str:
     return f"{col.n} answers" + (f", {col.distinct} different" if col.kind == "text" else "")
 
 
+# ------------------------------------------------------------------ links to the Library
+GENERIC = re.compile(r"\b(scale|subscale|items?|score|scores|measure|measures|survey|questionnaire|index|total)\b", re.I)
+
+
+def _key(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", GENERIC.sub(" ", str(text or "")).lower()).strip()
+
+
+def match_construct(label: str, lib: Library) -> str | None:
+    """The Library construct a group name means, by its id, name, or a synonym ('Belonging' -> sense_of_belonging).
+
+    Only an exact match (ignoring case and words such as 'scale' or 'items') counts: the researcher confirms it."""
+    want = _key(label)
+    if not want:
+        return None
+    for cid, c in lib.constructs.items():
+        names = [cid.replace("_", " "), c.get("label", "")] + list(c.get("synonyms") or [])
+        if want in {_key(n) for n in names if n}:
+            return cid
+    return None
+
+
+def match_instrument(texts: list[str], lib: Library) -> str | None:
+    """The Library instrument a source names, by its name or acronym ('Sense of Belonging to Math Scale', 'CLASS')."""
+    wanted = {_key(t) for t in texts if t and _key(t)} | {str(t).strip().lower() for t in texts if t and str(t).strip()}
+    for iid, inst in lib.instruments.items():
+        names = {_key(inst.get("name", "")), str(inst.get("acronym") or "").strip().lower(), iid.lower()} - {""}
+        if wanted & names:
+            return iid
+    return None
+
+
+def instrument_choices(construct_id: str | None, lib: Library) -> list[str]:
+    """Library instruments to offer for a construct: those that measure it first, then the rest by name."""
+    first = [i["id"] for i in lib.instruments_for_constructs([construct_id])] if construct_id else []
+    rest = sorted((i for i in lib.instruments if i not in first), key=lambda i: lib.instruments[i].get("name", i).lower())
+    return first + rest
+
+
 # ------------------------------------------------------------------ checking the reviewed table
 def problems(rows: list[dict], study: dict) -> list[str]:
     issues = []
@@ -477,6 +516,11 @@ def build_package(rows: list[dict], study: dict, lib: Library | None = None,
     if plan_issues:
         raise ValueError(" ".join(plan_issues))
     rec["study"]["constructs"], _ = plan_model.merge_profile_constructs(rec["study"]["constructs"], pl)
+    for label, iid in (study.get("shared_instruments") or {}).items():
+        if iid and iid in lib.instruments:
+            for c in rec["study"]["constructs"]:
+                if (c.get("label") or "") == label:
+                    c.update({"instrument_id": iid, "version_id": None, "dimension_id": None})
 
     book = plan_model.build_codebook(lib, pl)
     wanted = {r["name"]: r for r in included(rows)}
@@ -494,7 +538,9 @@ def build_package(rows: list[dict], study: dict, lib: Library | None = None,
             v.data_type = "categorical"
         if r.get("sensitivity") and r["sensitivity"] != "none":
             v.sensitivity = r["sensitivity"]
-        extra = [x for x in (f"Source: {r['source']}" if r.get("source") else "", r.get("notes", ""),
+        linked = (study.get("shared_instruments") or {}).get(r["construct"])
+        source = r.get("source") or (lib.instruments[linked]["name"] if linked in lib.instruments else "")
+        extra = [x for x in (f"Source: {source}" if source else "", r.get("notes", ""),
                              f"Original column {r['column']}: {r['original']}") if x]
         v.notes = ". ".join(x.strip().rstrip(".") for x in [v.notes or ""] + extra if x) + "."
     original = plan_model.build_codebook
@@ -644,7 +690,10 @@ def library_additions(rows: list[dict], study: dict, lib: Library | None = None)
     constructs = [{"label": g, "definition": defs.get(g, ""), "variables": [r["name"] for r in rs]}
                   for g, rs in groups.items() if not shared.get(g)]
     instruments: dict[str, dict] = {}
+    linked = {g for g, i in (study.get("shared_instruments") or {}).items() if i}
     for r in included(rows):
+        if r["construct"] in linked or match_instrument([r.get("source", "")], lib):
+            continue  # already in the Library
         if r.get("source") and r.get("item_text"):
             inst = instruments.setdefault(r["source"], {"name": r["source"], "construct": r["construct"],
                                                         "response_scale": r.get("scale", ""), "items": []})
@@ -664,5 +713,5 @@ def library_additions(rows: list[dict], study: dict, lib: Library | None = None)
 
 def additions_problems(rec: dict) -> list[str]:
     if not (rec["constructs"] or rec["instruments"] or rec["scales"]):
-        return ["Nothing new for the Library: every construct links to a shared one and no source scales are named."]
+        return ["Nothing new for the Library: every construct and instrument is already in it."]
     return []

@@ -255,15 +255,41 @@ def _groups_and_scales(rows: list[dict], study: dict, lib) -> None:
         if r["construct"] and r["construct"] != "Standard variable" and r["construct"] not in groups:
             groups.append(r["construct"])
     shared_ids = [None] + sorted(lib.constructs, key=lambda c: lib.constructs[c]["label"])
-    with st.expander(f"Define your {len(groups)} construct(s)", expanded=True):
-        st.caption("A one-sentence definition, ideally from the paper. If a construct is one the HuMeta Library already "
-                   "has, link it so your data can be found alongside other studies of it.")
-        defs, shared = st.session_state.setdefault(K + "defs", {}), st.session_state.setdefault(K + "shared", {})
+    with st.expander(f"Define your {len(groups)} construct(s) and link them to the HuMeta Library", expanded=True):
+        st.caption("Give each construct a one-sentence definition, ideally from the paper. Then link it: **studies that "
+                   "link the same Library construct are connected, even when they used different instruments**, and "
+                   "studies that link the same instrument are connected more closely still. HuMeta pre-selects a match "
+                   "when the name fits one in the Library; check it.")
+        defs = st.session_state.setdefault(K + "defs", {})
+        shared = st.session_state.setdefault(K + "shared", {})
+        instruments = st.session_state.setdefault(K + "instruments", {})
         for g in groups:
-            c1, c2 = st.columns([3, 2])
-            defs[g] = c1.text_input(f"{g}: definition", key=K + "def_" + g)
-            shared[g] = c2.selectbox("Same as a Library construct?", shared_ids, key=K + "shared_" + g,
+            sources = [r.get("source", "") for r in PD.included(rows) if r["construct"] == g]
+            st.markdown(f"**{g}**")
+            defs[g] = st.text_input("Definition", key=K + "def_" + g, placeholder="What it means in your study")
+            c1, c2 = st.columns(2)
+            ckey, ikey = K + "shared_" + g, K + "instrument_" + g
+            if ckey not in st.session_state:
+                st.session_state[ckey] = PD.match_construct(g, lib)
+            shared[g] = c1.selectbox("Same as a Library construct?", shared_ids, key=ckey,
                                      format_func=lambda c: "No (new to the Library)" if c is None else lib.constructs[c]["label"])
+            choices = PD.instrument_choices(shared[g], lib)
+            measuring = {i["id"] for i in lib.instruments_for_constructs([shared[g]])} if shared[g] else set()
+            if ikey not in st.session_state or st.session_state[ikey] not in [None] + choices:
+                st.session_state[ikey] = PD.match_instrument(sources, lib)
+            instruments[g] = c2.selectbox(
+                "Measured with a Library instrument?", [None] + choices, key=ikey,
+                format_func=lambda i: "No, or not in the Library" if i is None else (
+                    lib.instruments[i].get("name", i) + (f" ({lib.instruments[i]['acronym']})" if lib.instruments[i].get("acronym") else "")
+                    + (" ✓ measures this construct" if i in measuring else "")))
+            links = ([f"`humeta:construct:{shared[g]}`"] if shared[g] else []) + (
+                [f"`humeta:instrument:{instruments[g]}`"] if instruments[g] else [])
+            if links:
+                st.caption("Connects through " + " and ".join(links) + ". These keywords go on your deposit (see the "
+                           "steps after the download).")
+            else:
+                st.caption("Not linked yet. If it's new to the Library, suggest it in Step 6; once it is added, add its "
+                           "keyword to your deposit.")
     rating = sorted({r["scale"] for r in PD.included(rows) if re.fullmatch(r"likert\d", r.get("scale") or "")})
     if rating:
         with st.expander("Name the points of your rating scale(s)", expanded=True):
@@ -275,6 +301,7 @@ def _groups_and_scales(rows: list[dict], study: dict, lib) -> None:
                 anchors[s] = [cols[i].text_input(f"{s}: {i + 1} =", key=f"{K}anchor_{s}_{i}") for i in range(k)]
     study["construct_definitions"] = st.session_state.get(K + "defs", {})
     study["shared_constructs"] = {g: c for g, c in st.session_state.get(K + "shared", {}).items() if c}
+    study["shared_instruments"] = {g: i for g, i in st.session_state.get(K + "instruments", {}).items() if i}
     study["scale_anchors"] = st.session_state.get(K + "anchors", {})
 
 
