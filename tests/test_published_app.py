@@ -316,3 +316,26 @@ def test_step_5_lists_what_to_fix_in_plain_words():
     assert not at.exception, [str(e.value) for e in at.exception]
     assert any(w.value.startswith("**Almost there.") and "No dataset title" in w.value for w in at.warning)
     assert any(e.label.startswith("📖 Words HuMeta uses") for e in at.expander)
+
+
+def _plain_page(root):
+    import sys
+
+    sys.path.insert(0, root)
+    from oem.app.pages import published_data
+    published_data.render(signed_in=False, publish_disabled=True, publish_hint=None)
+
+
+def test_try_the_made_up_example():
+    at = AppTest.from_function(_plain_page, args=(ROOT,), default_timeout=60)
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    at.radio(key="m7_start").set_value("template").run()
+    assert at.session_state["m7_route"] == "Upload a filled-in measures template (.xlsx)"
+    at.button(key="m7_example_on").click().run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    assert any("Read **16 columns**" in s.value for s in at.success), [s.value for s in at.success]
+    assert any("found 3 group(s)" in m.value for m in at.markdown)
+    at.button(key="m7_example_off").click().run()
+    assert "m7_example" not in at.session_state
+    assert not any("Read **16 columns**" in s.value for s in at.success)

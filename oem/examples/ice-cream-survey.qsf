@@ -1,0 +1,140 @@
+{
+ "SurveyEntry": {
+  "SurveyName": "Ice cream survey"
+ },
+ "SurveyElements": [
+  {
+   "Element": "BL",
+   "PrimaryAttribute": "Survey Blocks",
+   "Payload": {
+    "1": {
+     "Description": "About you",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID1"
+      }
+     ]
+    },
+    "2": {
+     "Description": "Ice cream",
+     "BlockElements": [
+      {
+       "Type": "Question",
+       "QuestionID": "QID2"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID3"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID4"
+      },
+      {
+       "Type": "Question",
+       "QuestionID": "QID5"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "Element": "SQ",
+   "PrimaryAttribute": "QID1",
+   "Payload": {
+    "QuestionType": "TE",
+    "Selector": "SL",
+    "DataExportTag": "Age",
+    "QuestionText": "How old are you?"
+   }
+  },
+  {
+   "Element": "SQ",
+   "PrimaryAttribute": "QID2",
+   "Payload": {
+    "QuestionType": "DB",
+    "DataExportTag": "Intro",
+    "QuestionText": "<p>Next, some questions about ice cream.</p>"
+   }
+  },
+  {
+   "Element": "SQ",
+   "PrimaryAttribute": "QID3",
+   "Payload": {
+    "QuestionType": "Matrix",
+    "Selector": "Likert",
+    "DataExportTag": "LICS",
+    "QuestionText": "How much do you agree with each statement?",
+    "Choices": {
+     "1": {
+      "Display": "I look forward to eating ice cream."
+     },
+     "2": {
+      "Display": "Ice cream is one of my favorite foods."
+     },
+     "3": {
+      "Display": "I would go out of my way to get good ice cream."
+     },
+     "4": {
+      "Display": "I could easily live without ice cream."
+     },
+     "5": {
+      "Display": "Eating ice cream makes me happy."
+     }
+    },
+    "Answers": {
+     "1": {
+      "Display": "Strongly disagree"
+     },
+     "2": {
+      "Display": "Disagree"
+     },
+     "3": {
+      "Display": "Neither agree nor disagree"
+     },
+     "4": {
+      "Display": "Agree"
+     },
+     "5": {
+      "Display": "Strongly agree"
+     }
+    }
+   }
+  },
+  {
+   "Element": "SQ",
+   "PrimaryAttribute": "QID4",
+   "Payload": {
+    "QuestionType": "MC",
+    "Selector": "MAVR",
+    "DataExportTag": "Flav",
+    "QuestionText": "Which flavors do you like? Select all that apply.",
+    "Choices": {
+     "1": {
+      "Display": "Vanilla"
+     },
+     "2": {
+      "Display": "Chocolate"
+     },
+     "3": {
+      "Display": "Strawberry"
+     },
+     "4": {
+      "Display": "Other"
+     }
+    }
+   }
+  },
+  {
+   "Element": "SQ",
+   "PrimaryAttribute": "QID5",
+   "Payload": {
+    "QuestionType": "TE",
+    "Selector": "ESTB",
+    "DataExportTag": "Memory",
+    "QuestionText": "Write about a memory that involves ice cream."
+   }
+  }
+ ]
+}

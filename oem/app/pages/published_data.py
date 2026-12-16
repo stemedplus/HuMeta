@@ -15,6 +15,8 @@ import io
 import json
 import re
 
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 
@@ -36,6 +38,21 @@ from oem.app.profile_form import library
 K = "m7_"
 GUIDED = "Answer HuMeta's questions here"
 TEMPLATE = "Upload a filled-in measures template (.xlsx)"
+EXAMPLES = Path(__file__).resolve().parents[2] / "examples"  # made-up Love for Ice Cream data, to try HuMeta safely
+START = {  # what the researcher has -> (what HuMeta will ask for, rough time, Step 2 route)
+    "data": ("Just my data file",
+             "HuMeta groups your columns and asks a few questions about each group. Have your survey or protocol to "
+             "hand: you can upload it in Step 2 so HuMeta reads the questions for you.", "30–45 minutes", GUIDED),
+    "paper": ("My data file and a paper or report",
+              "Give the paper's DOI (or PDF) in Step 1a: HuMeta reads the title, authors, and the works it cites, "
+              "and, if it can read the text, the question wording.", "20–40 minutes", GUIDED),
+    "dictionary": ("My data file and a data dictionary",
+                   "Keep the dictionary as a sheet of your data file, or upload it in Step 2. HuMeta checks it "
+                   "against the data and uses it to answer most of Step 2.", "15–30 minutes", GUIDED),
+    "template": ("A measures template I filled in before",
+                 "Upload your data file in Step 1b, then the template in Step 2. HuMeta matches the template to your "
+                 "columns, even if you've renamed them.", "10–20 minutes", TEMPLATE),
+}
 EXAMPLE = pd.DataFrame([
     ["C", "LICS_1", "lics_1", "I look forward to eating ice cream.", "Love for ice cream", "ordinal",
      "1 = Strongly disagree; 2 = Disagree; 3 = Neutral; 4 = Agree; 5 = Strongly agree", "none"],
@@ -59,6 +76,7 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
         "scales) can then go to the HuMeta Library for review.")
     st.info("🔒 Your files stay in this session. HuMeta doesn't store them or send them anywhere. A Library "
             "suggestion (the last step, optional) carries metadata only: names, labels, item wording, and counts.")
+    _start()
     _what_you_need()
     with st.sidebar:
         with st.expander("📖 Words HuMeta uses", expanded=False):
@@ -71,7 +89,7 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
     st.subheader("1a · The paper or report (optional)")
     paper_only = _paper_step()
     st.subheader("1b · Your data file")
-    upload = st.file_uploader("Data file (CSV or Excel)", type=["csv", "tsv", "xlsx", "xlsm"], key=K + "data")
+    upload = _uploader("Data file (CSV or Excel)", type=["csv", "tsv", "xlsx", "xlsm"], key=K + "data")
     if not upload:
         st.caption("Upload the data file to continue.")
         return
@@ -277,6 +295,73 @@ def _change_proposals(changes: dict[str, dict]) -> None:
     """Change HuMeta's proposals for some columns (by original header): Step 4b shows them, with any edits on top."""
     st.session_state[K + "rows"] = [{**r, **changes.get(r["original"], {})} for r in st.session_state[K + "rows"]]
     st.rerun()
+
+
+class _ExampleFile:
+    """A made-up example file, in the shape of an uploaded one."""
+
+    def __init__(self, name: str, shown: str):
+        self.path, self.name = EXAMPLES / name, shown
+
+    def getvalue(self) -> bytes:
+        return self.path.read_bytes()
+
+
+EXAMPLE_FILES = {K + "data": _ExampleFile("ice-cream-data.csv", "ice-cream-data.csv"),
+                 K + "instrument": [_ExampleFile("ice-cream-survey.qsf", "ice-cream-survey.qsf")]}
+
+
+def _uploader(label: str, **kw):
+    """st.file_uploader, except in the example, which uses the made-up files."""
+    key = kw.get("key", "")
+    if st.session_state.get(K + "example") and key in EXAMPLE_FILES:
+        files = EXAMPLE_FILES[key]
+        st.caption("🍦 Example file: " + ", ".join(f"`{f.name}`" for f in (files if isinstance(files, list) else [files]))
+                   + " (made up).")
+        if isinstance(files, list):
+            st.session_state[key] = files  # later steps look for the instrument file here
+        return files
+    return st.file_uploader(label, **kw)
+
+
+def _start() -> None:
+    """What do you have? Says what HuMeta will ask for and roughly how long it takes; or try the made-up example."""
+    ss = st.session_state
+    if ss.get(K + "example"):
+        with st.container(border=True):
+            st.markdown("🍦 **You're trying HuMeta with made-up data**: a short survey about loving ice cream (20 "
+                        "pretend students), and the survey file it came from. Click through every step; nothing you "
+                        "do here is sent anywhere.")
+            if st.button("Stop the example and use my own data", key=K + "example_off"):
+                _reset()
+        return
+    with st.container(border=True):
+        st.markdown("#### What do you have?")
+        c1, c2 = st.columns([3, 2])
+        with c1:
+            choice = st.radio("What do you have?", list(START), key=K + "start", format_func=lambda k: START[k][0],
+                              label_visibility="collapsed", on_change=_on_start)
+            what, minutes, _ = START[choice][1:]
+            st.caption(f"{what} **Roughly {minutes}.** You can save your answers and come back.")
+        with c2:
+            st.markdown("**New to this?** Try HuMeta first with made-up data: every step, nothing to upload.")
+            if st.button("🍦 Try it with made-up data", key=K + "example_on"):
+                _reset(rerun=False)
+                ss[K + "example"] = True
+                ss[K + "route"] = GUIDED
+                st.rerun()
+
+
+def _on_start() -> None:
+    st.session_state[K + "route"] = START[st.session_state[K + "start"]][3]
+
+
+def _reset(rerun: bool = True) -> None:
+    """Start Module 7 again: forget every answer, file, and choice."""
+    for key in [k for k in st.session_state if isinstance(k, str) and k.startswith(K)]:
+        del st.session_state[key]
+    if rerun:
+        st.rerun()
 
 
 def _what_you_need() -> None:
@@ -1290,7 +1375,7 @@ def _measure_sources(route: str, filename: str, data: bytes, sheet: str, grids: 
             except Exception:  # noqa: BLE001 - fall back to HuMeta's own groups
                 pass
         st.markdown("**📝 Your instrument**: the survey, interview protocol, or coding scheme.")
-        instruments = st.file_uploader(
+        instruments = _uploader(
             "Your instrument: a Qualtrics survey file (.qsf) or REDCap data dictionary (.csv) is most accurate; a PDF, "
             "Word, or text file works too. Several files are fine.", type=["qsf", "csv"] + PD.DOCUMENT_TYPES,
             accept_multiple_files=True, key=K + "instrument")
