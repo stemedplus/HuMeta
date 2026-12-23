@@ -81,7 +81,13 @@ def parse_crossref(m: dict, doi: str = "") -> dict:
             "authors": authors, "year": parts[0] if parts else None, "journal": _text(m.get("container-title")),
             "publisher": m.get("publisher", ""), "abstract": abstract, "subjects": m.get("subject") or [],
             "references": refs, "licenses": licenses, "pdf_links": links,
-            "open_license": any("creativecommons.org" in x for x in licenses)}
+            "open_license": any(_is_cc(x) for x in licenses)}
+
+
+def _is_cc(url: str) -> bool:
+    """A Creative Commons license address: its host is creativecommons.org (not just containing the name)."""
+    host = (urllib.parse.urlparse(str(url or "")).hostname or "").lower()
+    return host == "creativecommons.org" or host.endswith(".creativecommons.org")
 
 
 def citation(paper: dict) -> str:
