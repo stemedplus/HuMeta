@@ -65,6 +65,37 @@ ruff check --select F,E9 openscience.py oem tests scripts
 
 Commits should describe *why* a change was made. We use squash merges.
 
+## Picking up an issue
+
+We assign issues so two people don't do the same work. The rules are simple:
+
+1. **Ask in the issue.** Comment that you'd like to work on it. The first person to ask is assigned,
+   usually within 3 days.
+2. **One at a time to start.** Until you've had a pull request merged here, you hold one issue at a
+   time. After that, up to three.
+3. **14 days to show progress.** A draft pull request or a short progress comment counts. If an issue
+   is quiet for 14 days we'll check in, and after 7 more days we'll open it up to others. You're
+   welcome to pick it up again later.
+4. **A pull request without assignment is still welcome.** If no one else is assigned, we'll assign
+   you and review it. If someone else is assigned, they keep priority for their 14 days.
+5. **Some issues stay with maintainers:** design decisions, the instrument library's records, privacy
+   and de-identification, and workflow files in `.github/`, unless the issue says otherwise.
+6. **`no coding needed` issues aren't assigned.** Anyone can do them, and more than one answer helps.
+
+We aim to reply to a request or a new pull request within 3 days, and to review within a week. If
+you haven't heard from us by then, a friendly nudge in the comments is welcome.
+
+## Decisions we've made
+
+When a review settles a question, we record it here so the next person doesn't trip on it. Follow
+these in new work; if you think one should change, open an issue.
+
+| Decision | Why | Settled in |
+|---|---|---|
+| New logic goes in `oem/` with tests in `tests/`; pages in `oem/app/pages/` only collect input and call into `oem/` | Logic can be tested without Streamlit | Project setup |
+| Instrument records are changed in [humeta-library](https://github.com/stemedplus/humeta-library), never in `library/` here | `library/` is a snapshot copied from there | Project setup |
+| Text in the app is written for researchers, not developers: plain words, no jargon | Most users are education, social science, or arts & humanities researchers | Project setup |
+
 ## Recommending theories, frameworks, and instruments
 
 The easiest way is in the app: **Module 2 → Suggest to the library**, then choose
