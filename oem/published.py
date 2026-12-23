@@ -356,7 +356,7 @@ def paper_facts(text: str) -> dict:
     facts["sample_size"] = int(m.group(1)) if m else None
     low = (text or "").lower()
     facts["exempt"] = "exempt" in low and ("irb" in low or "review board" in low)
-    m = re.search(r"IRB\s*#?\s*([A-Za-z0-9-]{3,20})", text or "")
+    m = re.search(r"IRB\s*(?:#\s*)?([A-Za-z0-9-]{3,20})", text or "")
     facts["irb"] = m.group(1) if m else ""
     return facts
 

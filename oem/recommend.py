@@ -117,7 +117,7 @@ def parse_relationships(text: str) -> list[dict]:
     rels = []
     for line in _lines(text):
         head, _, relationship = line.partition(":")
-        parts = re.split(r"\s*(?:->|→)\s*", head)
+        parts = [p.strip() for p in re.split(r"->|→", head)]  # split, then trim (no backtracking-prone pattern)
         if len(parts) == 2 and all(parts):
             rels.append({"from": parts[0].strip(), "to": parts[1].strip(), "relationship": relationship.strip()})
     return rels
