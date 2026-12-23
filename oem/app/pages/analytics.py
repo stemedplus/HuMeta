@@ -19,9 +19,9 @@ import streamlit as st
 from oem import analysis as A
 from oem import plan as P
 from oem import recommend as R
-from oem import credit, notify
-from oem.app.common import (current_project, navigate_to_module, notify_token, open_review_pull_request, public_submission_warning,
-                             render_credit_fields, render_notify_field)
+from oem import credit
+from oem.app.common import (current_project, navigate_to_module, open_review_pull_request, public_submission_warning,
+                             render_credit_fields)
 from oem.app import example as EX
 from oem.app.profile_form import library
 from oem.app.steps import (Choice, Step, StepFlow, glossary_note, glossary_sidebar, module_intro, module_notes,
@@ -373,14 +373,13 @@ def _recommend_analysis(publish_disabled: bool, publish_hint: str | None) -> Non
             citation = c1.text_input("Methods citation (optional)")
             doi = c2.text_input("DOI (optional)")
             given = render_credit_fields("m5_analysis")
-            email = render_notify_field("m5_analysis")
             consent = st.checkbox("I confirm this recommendation contains no confidential information and may be published.")
             submitted = st.form_submit_button("Submit recommendation", disabled=publish_disabled, help=publish_hint)
         if submitted:
             rec = R.analysis_recommendation(name=name, purpose=purpose, when_to_use=when, software=software,
                                             citation=citation, doi=doi)
             rec["credit"] = given
-            issues = (R.analysis_problems(rec) + credit.credit_problems(given) + notify.email_problems(email)
+            issues = (R.analysis_problems(rec) + credit.credit_problems(given)
                       + ([] if consent else ["Tick the confirmation box."]))
             for issue in issues:
                 st.error(issue)
@@ -389,5 +388,5 @@ def _recommend_analysis(publish_disabled: bool, publish_hint: str | None) -> Non
                 with st.spinner("Opening a pull request for review..."):
                     message = open_review_pull_request(suggestion_type="Analysis recommendation", title_summary=R.title_for(rec),
                                                        files={path: content},
-                                                       description=R.pr_description(rec) + notify.marker(notify_token(email)))
+                                                       description=R.pr_description(rec))
                 (st.error if "❌" in message else st.success)(message)

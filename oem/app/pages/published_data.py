@@ -20,7 +20,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from oem import credit, notify, usage
+from oem import credit, usage
 from oem import datacard as DC
 from oem import doi_lookup as DL
 from oem import glossary as W
@@ -33,8 +33,7 @@ from oem import measures_template as MT
 from oem import published as PD
 from oem import recommend as R
 from oem.app.steps import Step, StepFlow, glossary_note, glossary_sidebar, module_intro, module_notes
-from oem.app.common import (notify_token, open_review_pull_request, public_submission_warning, render_credit_fields,
-                            render_notify_field)
+from oem.app.common import open_review_pull_request, public_submission_warning, render_credit_fields
 from oem.app.profile_form import library
 
 K = "m7_"
@@ -794,12 +793,11 @@ def _suggest_additions(rows, study, lib, publish_disabled, publish_hint) -> None
     public_submission_warning()
     with st.form(K + "additions"):
         given = render_credit_fields(K + "additions")
-        email = render_notify_field(K + "additions")
         ok = st.checkbox("I confirm this contains no data and no confidential information, and may be published.")
         sent = st.form_submit_button("Send to the HuMeta Library for review", disabled=publish_disabled, help=publish_hint)
     if sent:
         rec["credit"] = given
-        issues = credit.credit_problems(given) + notify.email_problems(email) + ([] if ok else ["Tick the confirmation box."])
+        issues = credit.credit_problems(given) + ([] if ok else ["Tick the confirmation box."])
         for issue in issues:
             st.error(issue)
         if not issues:
@@ -807,7 +805,7 @@ def _suggest_additions(rows, study, lib, publish_disabled, publish_hint) -> None
             with st.spinner("Opening a pull request for review..."):
                 message = open_review_pull_request(suggestion_type="Library additions", title_summary=R.title_for(rec),
                                                    files={path: content},
-                                                   description=R.pr_description(rec) + notify.marker(notify_token(email)))
+                                                   description=R.pr_description(rec))
             (st.error if "❌" in message else st.success)(message)
 
 
@@ -938,7 +936,6 @@ def _contribute_instrument(rows, study, lib, publish_disabled, publish_hint) -> 
     public_submission_warning()
     with st.form(K + "ci_form"):
         given = render_credit_fields(K + "ci")
-        email = render_notify_field(K + "ci")
         ok = st.checkbox(f"My team wrote the sections marked as ours, and I license their wording {CI.LICENSE}. The "
                          "rest is linked, not copied. Nothing here identifies a participant.")
         sent = st.form_submit_button("Send the instrument to the HuMeta Library for review", disabled=publish_disabled,
@@ -946,7 +943,7 @@ def _contribute_instrument(rows, study, lib, publish_disabled, publish_hint) -> 
     if sent:
         rec["credit"] = given
         issues = (CI.contribution_problems(rec) + ([] if description.strip() else ["Describe the instrument."])
-                  + credit.credit_problems(given) + notify.email_problems(email) + ([] if ok else ["Tick the confirmation box."]))
+                  + credit.credit_problems(given) + ([] if ok else ["Tick the confirmation box."]))
         for issue in issues:
             st.error(issue)
         if not issues:
@@ -954,7 +951,7 @@ def _contribute_instrument(rows, study, lib, publish_disabled, publish_hint) -> 
             with st.spinner("Opening a pull request for review..."):
                 message = open_review_pull_request(suggestion_type="Instrument contribution",
                                                    title_summary=R.title_for(rec), files={path: content},
-                                                   description=R.pr_description(rec) + notify.marker(notify_token(email)))
+                                                   description=R.pr_description(rec))
             (st.error if "❌" in message else st.success)(message)
             if "❌" not in message:
                 st.info(f"Next: deposit the instrument file itself in the [HuMeta Instrument Library collection]"

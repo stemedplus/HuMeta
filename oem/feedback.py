@@ -78,7 +78,7 @@ def _one_line(text: str, limit: int) -> str:
 
 
 def build_issue(kind: str, page: str, message: str, name: str | None = None, field: str | None = None,
-                signed_in_as: str | None = None, credit: dict | None = None, notify_token: str = "") -> Issue:
+                signed_in_as: str | None = None, credit: dict | None = None) -> Issue:
     """The GitHub issue for one piece of feedback. Raises ValueError if the input has problems."""
     found = problems(kind, message)
     if found:
@@ -99,11 +99,8 @@ def build_issue(kind: str, page: str, message: str, name: str | None = None, fie
         lines.append("  _If this feedback leads to a fix, close the issue as completed: the HuMeta Library website "
                      "then lists the tester on its Contributors page (only if they agreed)._")
     lines += ["", "#### Feedback", "", message.strip(), "", "---",
-              ("_Filed by the app's feedback box. The tester did not need a GitHub account. They asked for email "
-               "updates: a question you comment here, and closing the issue (completed or not planned, with a note), "
-               "are emailed to them, and their reply comes back by email._") if notify_token else
-              ("_Filed by the app's feedback box. The tester did not need a GitHub account; reply here and "
-               "share the answer with them directly if they left a name._")]
+              "_Filed by the app's feedback box. The tester did not need a GitHub account; reply here and "
+              "share the answer with them directly if they left a name._"]
     title = f"[{page_label(page).removeprefix('page: ').capitalize()}] {_one_line(message, 70)}"
-    body = "\n".join(lines) + (f"\n\n<!-- humeta-notify v1 {notify_token} -->" if notify_token else "")
+    body = "\n".join(lines)
     return Issue(title=title, body=body, labels=[FEEDBACK_LABEL, kind_tag, page_label(page)])
