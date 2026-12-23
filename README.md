@@ -28,7 +28,9 @@ Help is welcome, and you don't need to know metadata standards to start.
 - **Pick something up:** issues labelled
   [`good first issue`](https://github.com/stemedplus/HuMeta/issues?q=is%3Aopen+label%3A%22good+first+issue%22) and
   [`help wanted`](https://github.com/stemedplus/HuMeta/issues?q=is%3Aopen+label%3A%22help+wanted%22). Comment on one
-  to claim it, or open an issue to propose your own.
+  to claim it, or open an issue to propose your own. [How assignment works](CONTRIBUTING.md#picking-up-an-issue).
+- **What to expect:** HuMeta is maintained by a small team. We aim to reply to requests and pull requests within
+  3 days and to review within a week. A friendly nudge after that is welcome.
 - **Credit:** code contributors are named on the
   [Contributors page](https://stemedplus.github.io/humeta-library/contributors/) and in release notes.
 
