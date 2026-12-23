@@ -1,3 +1,5 @@
+<!-- Thank you! HuMeta is maintained by a small team. We aim to reply within 3 days and to review within a week. -->
+
 ## What does this change, and why?
 
 <!-- Link the issue: "Closes #123" -->
