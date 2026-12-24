@@ -300,7 +300,9 @@ def parse_options(text: str) -> list[tuple[int, str]]:
     """'1 = Strongly agree; 2 = Agree' -> [(1, 'Strongly agree'), (2, 'Agree')]. Also '1: x, 2: y' and line breaks."""
     out = []
     for part in re.split(r"[;\n]|,\s*(?=-?\d+\s*[=:])", text or ""):
-        m = re.match(r"\s*(-?\d+)\s*[=:\-–]\s*(.+)", part)
+        # The part is stripped first and the label taken whole, so no two parts of the pattern can match the same
+        # spaces (CodeQL: polynomial regular expression)
+        m = re.match(r"(-?\d+)\s*[=:\-–](.*)", part.strip())
         if m and m.group(2).strip():
             out.append((int(m.group(1)), m.group(2).strip()))
     return out
