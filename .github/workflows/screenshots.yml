@@ -1,9 +1,11 @@
 name: Screenshots
 
 # For pull requests that change how the portal looks: opens the app and saves screenshots of the About page and each
-# module's opening screen (laptop and phone sizes), to download from the run's Summary page under "Artifacts". For pull
-# requests from this repository they are also saved on the pr-screenshots branch, in a folder named for the pull request,
-# so they can be viewed on GitHub without downloading.
+# module's opening screen (laptop and phone sizes), to download from the run's Summary page under "Artifacts". The same
+# browser visits run an axe core accessibility check on each screen; violations by impact are written to the run
+# summary and saved with the screenshots, report only, so existing problems do not fail the workflow. For pull
+# requests from this repository the screenshots are also saved on the pr-screenshots branch, in a folder named for the
+# pull request, so they can be viewed on GitHub without downloading.
 on:
   pull_request:
     paths: ["openscience.py", "oem/app/**", "scripts/screenshots.py", ".github/workflows/screenshots.yml"]
@@ -28,12 +30,30 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt playwright
           python -m playwright install --with-deps chromium
+      # axe core is pinned to one release from the npm registry and the download must match the integrity hash
+      # below before any of it runs in the browser. Keep the version and hash in step with scripts/screenshots.py.
+      - name: Download the pinned axe core accessibility checker
+        env:
+          AXE_VERSION: "4.14.1"
+          AXE_INTEGRITY: "sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ=="
+        run: |
+          mkdir -p "$RUNNER_TEMP/axe-core"
+          curl -fsSL "https://registry.npmjs.org/axe-core/-/axe-core-${AXE_VERSION}.tgz" \
+            -o "$RUNNER_TEMP/axe-core.tgz"
+          python - <<'PY'
+          import base64, hashlib, os, pathlib
+          data = pathlib.Path(os.environ["RUNNER_TEMP"], "axe-core.tgz").read_bytes()
+          digest = "sha512-" + base64.b64encode(hashlib.sha512(data).digest()).decode()
+          if digest != os.environ["AXE_INTEGRITY"]:
+              raise SystemExit("axe core download did not match the pinned integrity hash")
+          PY
+          tar -xzf "$RUNNER_TEMP/axe-core.tgz" -C "$RUNNER_TEMP/axe-core" --strip-components=1 package/axe.min.js
       - name: Start the app
         run: |
           streamlit run openscience.py --server.headless true --server.port 8501 > streamlit.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://localhost:8501/_stcore/health && break; sleep 2; done
-      - name: Take screenshots
-        run: python scripts/screenshots.py http://localhost:8501 screenshots
+      - name: Take screenshots and run the accessibility check
+        run: python scripts/screenshots.py http://localhost:8501 screenshots "$RUNNER_TEMP/axe-core/axe.min.js"
       - uses: actions/upload-artifact@v5
         if: always()
         with:
