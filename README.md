@@ -22,6 +22,16 @@ Help is welcome, and you don't need to know metadata standards to start.
   - `oem/app/`: the screens. `openscience.py` is the entry point; each module is a page in `oem/app/pages/`;
     `oem/app/steps.py` draws the step buttons, the start row, and the Notes at the bottom of each module.
   - `standard/humeta/`: the pinned copy of the [HuMeta profile](https://github.com/stemedplus/humeta-profile).
+- **Command line:** validate a HuMeta record or export it without opening the portal. A project file saved by the app works too, and the study record inside it is the part that gets checked or exported. Validation errors are
+  printed and make the command exit with a nonzero status. DataCite XML needs a DOI in the record.
+
+  ```bash
+  python -m oem validate oem/examples/ice-cream-project.json
+  python -m oem export oem/examples/ice-cream-project.json --format datacite-json
+  python -m oem export oem/examples/ice-cream-project.json --format datacite-xml --output record.datacite.xml
+  python -m oem export oem/examples/ice-cream-project.json --format ddi --output record.ddi.xml
+  ```
+
 - **Checks:** `python -m pytest -v` (opens every page headlessly too) and
   `ruff check --select F,E9 openscience.py oem tests scripts`. A pull request that changes the screens also gets
   **screenshots** of every module, laptop and phone, saved on the `pr-screenshots` branch.
