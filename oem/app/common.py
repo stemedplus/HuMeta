@@ -712,13 +712,11 @@ def scroll_to_top(anchor: str = "") -> None:
     """Scroll the app's main area to the top now (after a new module appears), or, with ``anchor`` (a CSS selector),
     to that element (a module's progress bar, after a new step appears)."""
     st.session_state["_scroll_nonce"] = st.session_state.get("_scroll_nonce", 0) + 1
-    try:
-        import streamlit.components.v1 as components
-    except ImportError:  # pragma: no cover - very old or very new Streamlit
-        return
     # Runs in a hidden frame; scrolls the app's main area (the selectors cover recent Streamlit versions), and
-    # repeats briefly while the new module finishes drawing.
-    components.html(
+    # repeats briefly while the new module finishes drawing. st.iframe is the supported replacement for the
+    # deprecated components html helper; its HTML runs with same-origin access, so window.parent is the app
+    # page. The nonce changes the frame's HTML on every call, so the script runs again on each navigation.
+    st.iframe(
         "<script>/* " + str(st.session_state["_scroll_nonce"]) + " */\n"
         "function up() {\n"
         "  const d = window.parent.document;\n"
@@ -733,7 +731,8 @@ def scroll_to_top(anchor: str = "") -> None:
            "  if (el) el.scrollIntoView({block: 'start'}); }\n" if anchor else "")
         + "up(); [100, 300, 700].forEach(t => setTimeout(up, t));\n"
         "</script>",
-        height=0,
+        height=1,
+        tab_index=-1,
     )
 
 
