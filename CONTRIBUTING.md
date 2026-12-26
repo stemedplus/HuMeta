@@ -85,6 +85,18 @@ We assign issues so two people don't do the same work. The rules are simple:
 We aim to reply to a request or a new pull request within 3 days, and to review within a week. If
 you haven't heard from us by then, a friendly nudge in the comments is welcome.
 
+## Using AI tools
+
+You're welcome to use AI coding assistants. HuMeta itself was built with help from one. What matters is that you stand behind your pull request:
+
+- **Understand every change.** Be ready to explain any line and answer review questions in your own words.
+- **Run the checks yourself** (`python -m pytest -v` and ruff) and try the change in the app before opening the pull request.
+- **Keep it focused** on one issue. AI tools tend to change more than asked; trim anything the issue didn't call for.
+- **Check facts and sources.** Metadata standards, instrument details and citations must be right; don't rely on an AI's account of them.
+- **Say so if it helped substantially**, with a line in the pull request description. It doesn't count against you; it helps us review.
+
+We may close pull requests whose author can't explain or maintain the changes, however polished they look.
+
 ## Decisions we've made
 
 When a review settles a question, we record it here so the next person doesn't trip on it. Follow
