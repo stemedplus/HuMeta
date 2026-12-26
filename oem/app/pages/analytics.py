@@ -35,6 +35,7 @@ TOOLS = [
     ("lavaan (R package)", "https://lavaan.ugent.be/", "confirmatory factor analysis and structural equation models"),
     ("JASP", "https://jasp-stats.org/", "free point-and-click statistics built on R, including reliability and factor analysis"),
     ("jamovi", "https://www.jamovi.org/", "free point-and-click statistics built on R"),
+    ("RAWGraphs", "https://app.rawgraphs.io/", "free charts from your data, made in your browser: load the Scale scores CSV from Step 5"),
     ("pingouin (Python)", "https://pingouin-stats.org/", "the package this module uses"),
 ]
 
