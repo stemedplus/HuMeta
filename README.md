@@ -1,6 +1,6 @@
 # HuMeta Portal 🔬🌐
 
-An open-source, community-driven web app that helps researchers in the **social sciences, humanities, and education** describe, align, and share study metadata using one open standard, **HuMeta: The Social Science, Humanities, and Education Study Metadata Profile**. It runs on Streamlit Community Cloud with **no database**: private work stays with the researcher, and public records live in this GitHub repository after maintainer review.
+A free, open-source, community-driven web app that helps researchers in **education, the social sciences, and the arts and humanities** describe a study, new or already done, so others can find, understand, and build on it: its theory, its measures, its consent and sharing rules, and the data that come out of it. What you enter follows one open standard, **HuMeta: The Social Science, Humanities, and Education Study Metadata Profile**, and is exported as DataCite and DDI metadata, tagged with ERIC Thesaurus terms and mapped to Dublin Core and schema.org. It started with STEM education research. It runs on Streamlit Community Cloud with **no database**: private work stays with the researcher, and public records live in this GitHub repository after maintainer review.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/stemedplus/HuMeta?quickstart=1)
 

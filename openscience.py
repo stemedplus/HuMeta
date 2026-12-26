@@ -151,11 +151,14 @@ else:
     render_module_bar()
 
 if app_mode == "About this app":
-    st.header("🔬 Accelerating Research in Education, the Social Sciences, and the Humanities")
+    st.header("🔬 Describe your study so others can find, understand, and build on it")
     st.markdown(
-        "This platform is specifically engineered to resolve the most critical bottlenecks in "
-        "research across education, the social sciences, the humanities, and related fields by "
-        "enforcing data structural integrity and empowering open-science collaboration."
+        "HuMeta is a free, open-source web app for researchers in education, the social sciences, and the arts and "
+        "humanities. Describe a study, new or already done: its theory, its measures, its consent and sharing rules, "
+        "and the data that come out of it. What you enter follows the HuMeta profile, an open metadata standard, and "
+        "is exported as DataCite and DDI metadata, tagged with ERIC Thesaurus terms and mapped to Dublin Core and "
+        "schema.org, so it travels to the repositories and search tools that already exist. It started with STEM "
+        "education research."
     )
     st.info(STUDY_PATH)
     for part, info in PARTS.items():
