@@ -49,7 +49,7 @@ def _record_from_project(data: dict, path: Path) -> dict:
     return study
 
 
-def _load_record(path: Path) -> dict:
+def _load_record(path: Path) -> dict | None:
     try:
         text = path.read_text(encoding="utf-8")
     except OSError as exc:
@@ -62,9 +62,11 @@ def _load_record(path: Path) -> dict:
             f"at line {exc.lineno}, column {exc.colno}"
         ) from exc
     if not isinstance(data, dict):
-        raise CliError(f"cannot validate {path}: the top level must be a JSON object")
+        return None
     if path.suffix.lower() == ".humeta" or data.get("format") in PROJECT_FILE_FORMATS:
         return _record_from_project(data, path)
+    if "profile" not in data:
+        return None
     return data
 
 
@@ -82,6 +84,9 @@ def _validate(record: dict) -> tuple[list[profile.Issue], list[profile.Issue]]:
 
 def _run_validate(path: Path) -> int:
     record = _load_record(path)
+    if record is None:
+        print(f"error: {path} doesn't look like a HuMeta record or project file.")
+        return 1
     errors, warnings = _validate(record)
     for issue in [*errors, *warnings]:
         print(_format_issue(issue))
@@ -102,6 +107,12 @@ def _export_text(record: dict, export_format: str) -> str:
 
 def _run_export(path: Path, export_format: str, output: Path | None) -> int:
     record = _load_record(path)
+    if record is None:
+        print(
+            f"error: {path} doesn't look like a HuMeta record or project file.",
+            file=sys.stderr,
+        )
+        return 1
     errors, warnings = _validate(record)
     for issue in [*errors, *warnings]:
         print(_format_issue(issue), file=sys.stderr)

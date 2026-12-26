@@ -172,3 +172,38 @@ def test_validate_shipped_example_project(capsys):
 
     assert main(["validate", str(path)]) == 0
     assert "valid" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("payload", [{"format": "weird"}, {"hello": 1}, [1, 2, 3]])
+@pytest.mark.parametrize("command", ["validate", "export"])
+def test_unrelated_json_file_reports_single_line_message(tmp_path, capsys, command, payload):
+    path = tmp_path / "other.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    output = tmp_path / "export.json"
+    args = [command, str(path)]
+    if command == "export":
+        args += ["--format", "datacite-json", "--output", str(output)]
+
+    assert main(args) == 1
+    captured = capsys.readouterr()
+    expected = f"error: {path} doesn't look like a HuMeta record or project file."
+    if command == "validate":
+        assert captured.out.splitlines() == [expected]
+        assert captured.err == ""
+    else:
+        assert captured.err.splitlines() == [expected]
+        assert captured.out == ""
+        assert not output.exists()
+
+
+@pytest.mark.parametrize("command", ["validate", "export"])
+def test_humeta_record_with_mistakes_still_lists_detailed_errors(tmp_path, capsys, command):
+    path = write_record(tmp_path, {"profile": "humeta"})
+
+    assert main([command, str(path)]) == 1
+    captured = capsys.readouterr()
+    text = captured.out if command == "validate" else captured.err
+    assert "doesn't look like a HuMeta" not in text
+    assert "error:" in text
+    assert "error(s)" in text
+
