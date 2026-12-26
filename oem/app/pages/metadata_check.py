@@ -4,7 +4,7 @@
 
 Add the constructs measured (suggested from the variable plan in Module 2), check the
 study profile against the profile's rules, and export HuMeta JSON, DataCite
-4.7 JSON/XML, and ERIC descriptors. Logic lives in oem/profile.py.
+4.7 JSON/XML, schema.org JSON-LD, and ERIC descriptors. Logic lives in oem/profile.py.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ STEPS = [
     Step("Register your study (optional)", "Register",
          "A DOI is a permanent link for your study's design. Data sets and papers from the study link back to it."),
     Step("Download the metadata", "Download",
-         "Your study's description in the formats DOI services, data archives, and ERIC read."),
+         "Your study's description in the formats DOI services, data archives, search engines, and ERIC read."),
 ]
 
 
@@ -47,7 +47,7 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
     module_intro([":material/format_list_numbered: 4 steps", ":material/check: Registering for a DOI is optional"],
                  "List what your study measures, check your study profile against the HuMeta rules for responsible "
                  "sharing, register it for a DOI if you like, and download its description for DOI services, data "
-                 "archives, and ERIC.")
+                 "archives, search engines, and ERIC.")
     p = profile.load()
     lib = library()
     record = current_record()
@@ -79,7 +79,8 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
 def _notes() -> None:
     st.markdown(f"Step 2 checks your study profile against the [HuMeta profile]({SPEC_URL})'s rules for responsible "
                 "sharing: consent, de-identification, review, and Indigenous data governance (CARE). Step 4 downloads "
-                "its description in the formats DOI services (DataCite), data archives (DDI), and ERIC read, and as "
+                "its description in the formats DOI services (DataCite), data archives (DDI), search engines "
+                "(schema.org), and ERIC read, and as "
                 "HuMeta JSON.")
     glossary_note()
 
@@ -159,6 +160,14 @@ def _exports(record: dict, p, lib, slug: str) -> None:
         else:
             st.button("DataCite 4.7 metadata (XML)", disabled=True, use_container_width=True, key="m3_dl_dcxml_off",
                       help="DataCite XML requires a DOI. Register the study (Step 3) to get one.")
+    st.download_button("schema.org metadata (JSON-LD)",
+                       json.dumps(profile.to_schema_org(record, lib, p, "StudyRegistration"),
+                                  ensure_ascii=False, indent=2).encode("utf-8"),
+                       file_name=f"{slug}.schema.json", mime="application/ld+json", key="m3_dl_schema",
+                       use_container_width=True,
+                       help="schema.org JSON-LD for the study as a ResearchProject, with creators and their ORCID "
+                            "iDs, keywords, licence, and identifiers. Put it on the study's web page so search "
+                            "engines and catalogs can read it.")
     plan = current_project().get("module2_plan")
     has_plan = bool((plan or {}).get("constructs") or (plan or {}).get("standard_variables")
                     or (plan or {}).get("external_variables"))

@@ -12,7 +12,8 @@ The profile itself is data in ``standard/humeta/`` (``profile.json`` and
   that Module 2 and later modules read.
 * :func:`validate` checks a record against the JSON Schema and the profile's
   obligations and responsible-sharing rules.
-* :func:`to_datacite_json` / :func:`to_datacite_xml` export DataCite 4.7.
+* :func:`to_datacite_json` / :func:`to_datacite_xml` export DataCite 4.7;
+  :func:`to_schema_org` exports schema.org JSON-LD for the study or dataset.
 * :func:`eric_descriptors` gives ERIC Thesaurus descriptors for the record.
 
 Nothing here imports Streamlit.
@@ -876,6 +877,90 @@ def to_datacite_json(record: dict, lib: Library | None = None, profile: Profile 
     if related:
         out["relatedIdentifiers"] = related
     return out
+
+
+def _doi_url(value: str) -> str:
+    doi = value.strip()
+    for prefix in ("https://doi.org/", "http://doi.org/", "doi:"):
+        doi = doi.removeprefix(prefix)
+    return f"https://doi.org/{doi}"
+
+
+def to_schema_org(record: dict, lib: Library | None = None, profile: Profile | None = None,
+                  resource_type: str | None = None) -> dict:
+    """schema.org JSON-LD for a study or dataset, for search engines and catalogs.
+
+    A dataset record (or ``resource_type="Dataset"``, as Module 7 exports) becomes a
+    schema.org Dataset; any other study record becomes a ResearchProject, matching
+    the StudyRegistration default of :func:`to_datacite_json`. Only fields the
+    record actually carries are included, so nothing is invented for a study that
+    has no DOI, licence, or publisher yet."""
+    p = profile or load()
+    lib = lib or Library.load()
+    record = migrate(record, p)
+    res, s = record["resource"], record["study"]
+    rtype = resource_type or res.get("resource_type")
+    creators = []
+    for c in res.get("creators") or []:
+        creator: dict[str, Any] = {"@type": "Person", "name": c["name"]}
+        if c.get("orcid"):
+            creator["@id"] = f"https://orcid.org/{c['orcid']}"
+            creator["identifier"] = creator["@id"]
+        if c.get("affiliation"):
+            creator["affiliation"] = {"@type": "Organization", "name": c["affiliation"]}
+        creators.append(creator)
+    keywords: list[str] = []
+    for kw in [*(res.get("keywords") or []), (s.get("design", {}).get("topic") or "").strip(),
+               *[construct_name(lib, c) for c in s.get("constructs", [])]]:
+        if kw and kw not in keywords:
+            keywords.append(kw)
+    lic = res.get("license") or {}
+    license_value = lic.get("url") or (f"https://spdx.org/licenses/{lic['spdx']}" if lic.get("spdx") else lic.get("name"))
+    dates = res.get("collection_dates") or {}
+    temporal = "/".join(d for d in (dates.get("start"), dates.get("end")) if d) or None
+    geo = res.get("geography") or {}
+    places = [f"{st}, United States" for st in geo.get("us_states") or []] + [
+        c for c in geo.get("countries") or [] if not (c == "US" and geo.get("us_states"))]
+    out: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "Dataset" if rtype == "Dataset" else "ResearchProject",
+        "name": res.get("title"),
+        "description": (res.get("description") or "").strip() or None,
+        "creator": creators,
+        "keywords": keywords,
+        "license": license_value,
+        "inLanguage": res.get("language"),
+        "datePublished": str(res["publication_year"]) if res.get("publication_year") else None,
+        "publisher": {"@type": "Organization", "name": res["publisher"]} if res.get("publisher") else None,
+        "temporalCoverage": temporal,
+        "spatialCoverage": places,
+        "funder": [{"@type": "Organization", "name": f["funder_name"],
+                    **({"identifier": f["award_number"]} if f.get("award_number") else {})}
+                   for f in res.get("funding") or []],
+        "about": [{"@type": "DefinedTerm", "name": lib.constructs[c["construct_id"]]["label"],
+                   "url": CONSTRUCTS_URI + c["construct_id"]}
+                  for c in s.get("constructs", []) if c.get("construct_id") in lib.constructs],
+    }
+    out["funding"] = [{"@type": "Grant", "funder": {"@type": "Organization", "name": f["funder_name"]}, **({"identifier": f["award_number"]} if f.get("award_number") else {})} for f in res.get("funding") or []]
+    identifier = res.get("identifier") or {}
+    if identifier.get("value"):
+        value, id_type = identifier["value"], identifier.get("type") or "identifier"
+        out["identifier"] = {"@type": "PropertyValue", "propertyID": id_type, "value": value}
+        if id_type == "DOI":
+            out["@id"] = out["url"] = _doi_url(value)
+        elif id_type == "URL":
+            out["@id"] = out["url"] = value
+    citations = []
+    for r in res.get("related") or []:
+        citations.append(_doi_url(r["identifier"]) if r.get("identifier_type") == "DOI" else r["identifier"])
+    if citations:
+        out["citation"] = citations
+    if out["@type"] == "ResearchProject":
+        out["member"] = out.pop("creator", [])
+        out["knowsAbout"] = out.pop("about", [])
+        allowed = {"@context", "@type", "@id", "name", "description", "url", "identifier", "member", "funder", "funding", "knowsAbout", "keywords"}
+        out = {k: v for k, v in out.items() if k in allowed}
+    return {k: v for k, v in out.items() if v not in (None, [], "")}
 
 
 def to_datacite_xml(record: dict, lib: Library | None = None, profile: Profile | None = None,

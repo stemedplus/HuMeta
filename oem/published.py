@@ -84,7 +84,7 @@ FILE_GROUPS = [
     ("Upload too, if you like", "Useful to anyone re-analyzing the data; not needed for the Library card.",
      ["codebook.csv / codebook.json", "crosswalk.csv"]),
     ("Keep for yourself", "Don't upload these.",
-     ["START-HERE.md", "variable-plan.json", "datacite.json / datacite.xml"]),
+     ["START-HERE.md", "variable-plan.json", "datacite.json / datacite.xml", "schema.json"]),
 ]
 #: Upload with the data: the files the deposit needs (step 3 of the next steps)
 UPLOAD_FILES = FILE_GROUPS[0][2]
@@ -99,6 +99,7 @@ WHAT_TO_DO = {
     "START-HERE.md": "Read it; don't upload it",
     "variable-plan.json": "Keep it; open it in Module 2 to plan a follow-up study",
     "datacite.json / datacite.xml": "Keep it; don't upload it (the repository makes its own from the form)",
+    "schema.json": "Keep it; put it on the data set's web page so search engines can read it",
 }
 WHAT_YOU_GET = [
     ("README.md", "A plain description of the data and the files, the scoring, and anything still to confirm."),
@@ -116,6 +117,8 @@ WHAT_YOU_GET = [
     ("variable-plan.json", "Constructs and measures, ready to open in Module 2."),
     ("datacite.json / datacite.xml", "Dataset metadata in the DataCite format behind DOIs, for repositories that take "
                                      "it. Knowledge Commons makes its own from the record's form."),
+    ("schema.json", "Dataset metadata as schema.org JSON-LD, for the data set's web page so search engines and "
+                    "catalogs can read it."),
 ]
 
 
@@ -1110,6 +1113,8 @@ def build_package(rows: list[dict], study: dict, lib: Library | None = None,
         "ddi-codebook.xml": xml.encode(),
         "datacite.json": json.dumps(profile.to_datacite_json(rec, lib, p, resource_type="Dataset"), indent=2,
                                     ensure_ascii=False).encode(),
+        "schema.json": json.dumps(profile.to_schema_org(rec, lib, p, resource_type="Dataset"), indent=2,
+                                  ensure_ascii=False).encode(),
     }
     if rec["resource"].get("identifier"):
         files["datacite.xml"] = profile.to_datacite_xml(rec, lib, p, resource_type="Dataset").encode()
@@ -1255,7 +1260,8 @@ def next_steps(rec: dict) -> list[tuple[str, str]]:
          "`codebook.csv`/`.json` and `crosswalk.csv` help anyone re-analyzing the data: upload them too if you like. "
          "Keep the rest for yourself: `variable-plan.json` opens in Module 2 (to plan a follow-up study), and "
          "`datacite.json`/`.xml` are for repositories that take DataCite metadata (Knowledge Commons makes its own from "
-         "the form). Other archives (ICPSR, Dataverse, OSF) accept `ddi-codebook.xml` as documentation."),
+         "the form), and `schema.json` is schema.org JSON-LD for the data set's web page. Other archives (ICPSR, "
+         "Dataverse, OSF) accept `ddi-codebook.xml` as documentation."),
     ]
 
 

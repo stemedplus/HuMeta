@@ -142,6 +142,51 @@ def test_datacite_json_has_mandatory_properties(lib):
     assert {"relationType": "IsCollectedBy"}.items() <= data["relatedIdentifiers"][0].items()
 
 
+def test_schema_org_dataset_from_example(lib, p):
+    record = copy.deepcopy(EXAMPLE)
+    record["resource"]["creators"][0]["orcid"] = "0000-0002-1825-0097"
+    record["resource"]["related"] = [{"identifier": "10.1234/example.paper", "identifier_type": "DOI",
+                                      "relation": "IsSupplementTo"}]
+    data = profile.to_schema_org(record, lib, p)
+    assert data["@context"] == "https://schema.org" and data["@type"] == "Dataset"
+    assert data["name"] == EXAMPLE["resource"]["title"]
+    assert data["description"] == EXAMPLE["resource"]["description"]
+    assert data["creator"] == [{"@type": "Person", "name": "Example Researcher",
+                                "@id": "https://orcid.org/0000-0002-1825-0097",
+                                "identifier": "https://orcid.org/0000-0002-1825-0097",
+                                "affiliation": {"@type": "Organization", "name": "Example State University"}}]
+    assert {"climate change", "concept inventory"} <= set(data["keywords"])
+    assert EXAMPLE["study"]["design"]["topic"] in data["keywords"]
+    assert data["license"] == "https://creativecommons.org/licenses/by/4.0/"
+    assert data["identifier"] == {"@type": "PropertyValue", "propertyID": "DOI",
+                                  "value": "10.5072/example-humeta-1"}
+    assert data["@id"] == data["url"] == "https://doi.org/10.5072/example-humeta-1"
+    assert data["citation"] == ["https://doi.org/10.1234/example.paper"]
+    assert data["inLanguage"] == "en" and data["datePublished"] == "2027"
+    assert data["temporalCoverage"] == "2026-08-25/2026-12-12"
+    assert data["spatialCoverage"] == ["MI, United States"]
+    assert json.loads(json.dumps(data)) == data
+
+
+def test_schema_org_study_is_a_research_project(lib, p):
+    record = copy.deepcopy(EXAMPLE)
+    del record["resource"]["resource_type"]
+    assert profile.to_schema_org(record, lib, p)["@type"] == "ResearchProject"
+    assert profile.to_schema_org(EXAMPLE, lib, p, "StudyRegistration")["@type"] == "ResearchProject"
+    assert profile.to_schema_org(record, lib, p, "Dataset")["@type"] == "Dataset"
+
+
+def test_schema_org_omits_what_the_record_does_not_carry(lib, p):
+    record = copy.deepcopy(EXAMPLE)
+    record["resource"].update({"identifier": None, "license": {"spdx": "CC0-1.0", "name": None, "url": None},
+                               "publisher": None, "publication_year": None, "description": None})
+    data = profile.to_schema_org(record, lib, p)
+    assert "identifier" not in data and "@id" not in data and "url" not in data
+    assert "publisher" not in data and "datePublished" not in data and "description" not in data
+    assert data["license"] == "https://spdx.org/licenses/CC0-1.0"
+    assert "@id" not in data["creator"][0]  # the example creator has no ORCID iD
+
+
 def test_xml_requires_doi(lib):
     record = copy.deepcopy(EXAMPLE)
     record["resource"]["identifier"] = None
@@ -466,3 +511,32 @@ def test_profile_check_names_each_question_and_where_it_is():
     text = " ".join(describe_issue(i) for i in profile.validate(record))
     assert "**Identifiability** (Module 1, Step 6 · Ethics, consent, and access): This question needs an answer." in text
     assert "study.ethics" not in text
+
+
+
+def test_schema_org_doi_links_keep_one_resolver_prefix(lib, p):
+    record = copy.deepcopy(EXAMPLE)
+    record["resource"]["identifier"]["value"] = "https://doi.org/10.5072/example-humeta-1"
+    record["resource"]["related"] = [
+        {
+            "identifier": "doi:10.1234/example.paper",
+            "identifier_type": "DOI",
+            "relation": "IsSupplementTo",
+        }
+    ]
+    data = profile.to_schema_org(record, lib, p)
+    assert data["@id"] == data["url"] == "https://doi.org/10.5072/example-humeta-1"
+    assert data["citation"] == ["https://doi.org/10.1234/example.paper"]
+
+
+
+def test_schema_org_project_uses_member_and_accepted_properties(lib, p):
+    record = copy.deepcopy(EXAMPLE)
+    record["resource"]["funding"] = [{"funder_name": "Example Foundation", "award_number": "A1"}]
+    data = profile.to_schema_org(record, lib, p, resource_type="StudyRegistration")
+    assert data["@type"] == "ResearchProject"
+    assert data["member"] and data["knowsAbout"]
+    for key in ("creator", "inLanguage", "datePublished", "publisher", "about", "citation", "license", "spatialCoverage", "temporalCoverage"):
+        assert key not in data
+    assert data["funding"][0]["@type"] == "Grant"
+    assert data["funding"][0]["funder"]["name"]
