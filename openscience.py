@@ -153,12 +153,13 @@ else:
 if app_mode == "About this app":
     st.header("🔬 Describe your study so others can find, understand, and build on it")
     st.markdown(
-        "HuMeta is a free, open-source web app for researchers in education, the social sciences, and the arts and "
-        "humanities. Describe a study, new or already done: its theory, its measures, its consent and sharing rules, "
-        "and the data that come out of it. What you enter follows the HuMeta profile, an open metadata standard, and "
-        "is exported as DataCite and DDI metadata, tagged with ERIC Thesaurus terms and mapped to Dublin Core and "
-        "schema.org, so it travels to the repositories and search tools that already exist. It started with STEM "
-        "education research."
+        "HuMeta Portal is a free, open-source web app that guides researchers in education, the social sciences, and "
+        "the arts and humanities through a study's life cycle. Describe your study and link it to theories or conceptual "
+        "models, and through them to the constructs and measures they name. Check, register, and deposit your study "
+        "design and data, analyze your data in the app, and find related data. HuMeta records each step in the "
+        "[HuMeta profile](https://github.com/stemedplus/humeta-profile), an open metadata application profile that builds on "
+        "[DataCite](https://schema.datacite.org/), [DDI](https://ddialliance.org/), and [schema.org](https://schema.org/), "
+        "so studies can be found, understood, and reused across fields. It started with STEM education research."
     )
     st.info(STUDY_PATH)
     for part, info in PARTS.items():
