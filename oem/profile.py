@@ -957,7 +957,8 @@ def to_schema_org(record: dict, lib: Library | None = None, profile: Profile | N
         out["citation"] = citations
     if out["@type"] == "ResearchProject":
         out["member"] = out.pop("creator", [])
-        allowed = {"@context", "@type", "@id", "name", "description", "url", "identifier", "member", "funder", "funding", "spatialCoverage", "temporalCoverage", "about", "keywords", "citation", "license"}
+        out["knowsAbout"] = out.pop("about", [])
+        allowed = {"@context", "@type", "@id", "name", "description", "url", "identifier", "member", "funder", "funding", "knowsAbout", "keywords"}
         out = {k: v for k, v in out.items() if k in allowed}
     return {k: v for k, v in out.items() if v not in (None, [], "")}
 
