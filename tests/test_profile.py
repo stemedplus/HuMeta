@@ -535,8 +535,8 @@ def test_schema_org_project_uses_member_and_accepted_properties(lib, p):
     record["resource"]["funding"] = [{"funder_name": "Example Foundation", "award_number": "A1"}]
     data = profile.to_schema_org(record, lib, p, resource_type="StudyRegistration")
     assert data["@type"] == "ResearchProject"
-    assert data["member"]
-    for key in ("creator", "inLanguage", "datePublished", "publisher"):
+    assert data["member"] and data["knowsAbout"]
+    for key in ("creator", "inLanguage", "datePublished", "publisher", "about", "citation", "license", "spatialCoverage", "temporalCoverage"):
         assert key not in data
     assert data["funding"][0]["@type"] == "Grant"
     assert data["funding"][0]["funder"]["name"]
