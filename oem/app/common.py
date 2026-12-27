@@ -582,8 +582,10 @@ BETA_NOTICE = (
 CLOSED_SIDEBAR_CSS = (
     "<style>"
     # Streamlit 1.69 marks the closed sidebar data-collapsed="true"; some versions use aria-expanded="false" instead.
-    'section[data-testid="stSidebar"]:is([data-collapsed="true"],[aria-expanded="false"])'
-    "{visibility:hidden;transition:visibility 0s linear .3s;}"
+    # Everything inside too: some Streamlit elements (help icons, footer links) set their own visibility.
+    'section[data-testid="stSidebar"]:is([data-collapsed="true"],[aria-expanded="false"]),'
+    'section[data-testid="stSidebar"]:is([data-collapsed="true"],[aria-expanded="false"]) *'
+    "{visibility:hidden !important;transition:visibility 0s linear .3s !important;}"
     'section[data-testid="stSidebar"]:is([data-collapsed="false"],[aria-expanded="true"]){visibility:visible;}'
     "</style>"
 )
