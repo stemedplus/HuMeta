@@ -12,6 +12,8 @@ from __future__ import annotations
 import os
 import sys
 
+# A heading in the main area: the sidebar's headings are hidden while it's closed on a phone (#161).
+MAIN_HEADING = "[data-testid=stMain] [data-testid=stHeading], [data-testid=stMain] h1, [data-testid=stMain] h2"
 SIZES = {"phone": (390, 844), "tablet": (768, 844), "laptop": (1366, 844)}
 PAGES = [("About", ""), ("Module 1", "?module=1")]
 MAX_TABS = 120
@@ -100,7 +102,7 @@ def main(base: str) -> int:
             for name, query in PAGES:
                 page = browser.new_page(viewport={"width": w, "height": h})
                 page.goto(base.rstrip("/") + "/" + query, wait_until="networkidle", timeout=90000)
-                page.wait_for_selector("[data-testid=stHeading], h1, h2", timeout=90000)
+                page.wait_for_selector(MAIN_HEADING, timeout=90000)
                 page.wait_for_timeout(2500)
                 try:
                     stops = tab_through(page)

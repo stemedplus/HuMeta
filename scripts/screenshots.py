@@ -18,6 +18,8 @@ from collections import Counter
 from pathlib import Path
 
 PAGES = [("about", "")] + [(f"module-{n}", f"?module={n}") for n in range(1, 8)]
+# A heading in the main area: the sidebar's headings are hidden while it's closed on a phone (#161).
+MAIN_HEADING = "[data-testid=stMain] [data-testid=stHeading], [data-testid=stMain] h1, [data-testid=stMain] h2"
 SIZES = {"laptop": (1280, 2000), "phone": (390, 2400)}
 IMPACTS = ("critical", "serious", "moderate", "minor", "unknown")
 
@@ -188,7 +190,7 @@ def main(base: str, out: str, axe_path: str = "") -> int:
             for name, query in PAGES:
                 page = browser.new_page(viewport={"width": w, "height": h})  # a fresh visit each time
                 page.goto(base.rstrip("/") + "/" + query, wait_until="networkidle", timeout=90000)
-                page.wait_for_selector("[data-testid=stHeading], h1, h2", timeout=90000)
+                page.wait_for_selector(MAIN_HEADING, timeout=90000)
                 page.wait_for_timeout(2500)  # let Streamlit finish drawing
                 page.screenshot(path=str(folder / f"{name}-{size}.png"))
                 if axe_source:
