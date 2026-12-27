@@ -683,6 +683,11 @@ def render_feedback_box(page: str, *, title: str = "💬 Send feedback about thi
     The sidebar uses it with page=feedback.OVERALL for ideas about HuMeta as a whole."""
     if divider:
         st.markdown("---")
+        st.markdown(
+            "**Anything confusing, broken, or missing?** Tell us in 30 seconds below. Small things count: a confusing "
+            "word, an unclear step, something that looks odd on your phone. If your feedback leads to a fix, we'll "
+            "credit you on the [Contributors page](https://stemedplus.github.io/humeta-library/contributors/), if you'd like."
+        )
     with st.expander(title, expanded=False):
         st.caption(
             "Tell us what is confusing, broken, missing for your field, or working well. No GitHub account is "

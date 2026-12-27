@@ -5,18 +5,25 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting! **Do not include participant data, identifiable information, or unpublished study details.** For security or privacy problems, use the Security tab instead (see SECURITY.md).
+        Thanks for reporting! Small things count: a confusing word, an unclear step, something that looks odd on a phone. No need to be technical. If your report leads to a fix, we can credit you on the [Contributors page](https://stemedplus.github.io/humeta-library/contributors/).
+
+        **Do not include participant data, identifiable information, or unpublished study details.** For security or privacy problems, use the Security tab instead (see SECURITY.md). Questions and ideas that aren't problems are welcome in [Discussions](https://github.com/stemedplus/HuMeta/discussions).
   - type: dropdown
     id: area
     attributes:
       label: Where did it happen?
       options:
-        - "Module 1: Study Metadata Profile"
-        - "Module 2: Framework and Measures"
-        - "Module 3: Check & Export Metadata"
-        - "Module 4: Community Data Repository"
-        - "Module 5: Analytics"
-        - "Module 6: Published Repository Viewer"
+        - "Module 1: Describe Your Study"
+        - "Module 2: Theory and Measures"
+        - "Module 3: Check, Register & Export"
+        - "Module 4: Deposit Data in STEMEd+ Commons Library"
+        - "Module 5: Descriptive & Scale Analytics"
+        - "Module 6: Find Related Data"
+        - "Module 7: Describe Existing Data"
+        - "About page, sidebar, or getting started"
+        - "Layout on a phone or small screen"
+        - "Keyboard, screen reader, or other accessibility"
+        - "Command-line tool, or running HuMeta on my computer"
         - Other
     validations:
       required: true
