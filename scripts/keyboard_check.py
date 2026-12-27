@@ -103,7 +103,14 @@ def main(base: str) -> int:
                 page.wait_for_selector("[data-testid=stHeading], h1, h2", timeout=90000)
                 page.wait_for_timeout(2500)
                 try:
-                    stops = tab_through(page)
+                    if size == "phone" and name == "About":
+                    print("SIDEBAR DOM:", page.evaluate("""() => { const s = document.querySelector('[data-testid=stSidebar]');
+                      if (!s) return 'none'; const cs = getComputedStyle(s); const r = s.getBoundingClientRect();
+                      const attrs = el => [...el.attributes].map(a => a.name + '=' + String(a.value).slice(0, 60)).join(' ');
+                      return 'section: ' + attrs(s) + ' | parent: ' + s.parentElement.tagName + ' ' + attrs(s.parentElement) +
+                        ' | vis=' + cs.visibility + ' left=' + Math.round(r.left) + ' w=' + Math.round(r.width) +
+                        ' | styled: ' + [...document.querySelectorAll('style')].some(x => x.textContent.includes('aria-expanded')); }"""))
+                stops = tab_through(page)
                     result = {"page": name, "size": size, "stops": len(stops), "hidden": hidden_stops(stops)}
                     if size == "phone" and name == "About":
                         result["error"] = sidebar_opens(page)
