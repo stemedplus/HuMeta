@@ -12,7 +12,7 @@ import json
 from oem import feedback
 from oem import usage
 from oem.app import example
-from oem.app.common import (ABOUT, HUMETA_PAGE, PARTS, render_beta_banner, render_help_box, render_module_bar, scroll_to_top_on_new_module, auth_is_configured, render_feedback_box, current_project, empty_project, navigate_to_module, parse_project_file, render_project_download, render_value_card, researcher_display_name, researcher_sign_in_label, sign_in_providers, STUDY_PATH, researcher_is_signed_in, use_published_library, value_propositions)
+from oem.app.common import (ABOUT, HUMETA_PAGE, PARTS, hide_closed_sidebar, render_beta_banner, render_help_box, render_module_bar, scroll_to_top_on_new_module, auth_is_configured, render_feedback_box, current_project, empty_project, navigate_to_module, parse_project_file, render_project_download, render_value_card, researcher_display_name, researcher_sign_in_label, sign_in_providers, STUDY_PATH, researcher_is_signed_in, use_published_library, value_propositions)
 from oem.app.pages import (
     analytics,
     data_repository,
@@ -34,6 +34,7 @@ from oem.app.pages import (
 
 # App configuration and session setup
 st.set_page_config(page_title="HuMeta Portal", layout="wide")
+hide_closed_sidebar()  # keyboard users: no Tab stops in a sidebar that's closed (#161)
 use_published_library()
 if "session_instruments" not in st.session_state:
     st.session_state.session_instruments = []
