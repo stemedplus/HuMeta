@@ -29,6 +29,15 @@ FOCUS_JS = """() => {
 }"""
 
 
+# Temporary: what the sidebar looks like in this Streamlit version, to target the fix.
+SIDEBAR_JS = """() => { const s = document.querySelector('[data-testid=stSidebar]'); if (!s) return 'none';
+  const cs = getComputedStyle(s); const r = s.getBoundingClientRect();
+  const attrs = el => [...el.attributes].map(a => a.name + '=' + String(a.value).slice(0, 80)).join(' ');
+  return 'section: ' + attrs(s) + ' | parent: ' + s.parentElement.tagName + ' ' + attrs(s.parentElement) +
+    ' | vis=' + cs.visibility + ' left=' + Math.round(r.left) + ' w=' + Math.round(r.width) +
+    ' | our style present: ' + [...document.querySelectorAll('style')].some(x => x.textContent.includes('aria-expanded')); }"""
+
+
 def off_screen(stop: dict) -> bool:
     """A focus stop the person can't see: outside the window sideways, zero-sized, or hidden."""
     if stop.get("body"):
@@ -104,13 +113,8 @@ def main(base: str) -> int:
                 page.wait_for_timeout(2500)
                 try:
                     if size == "phone" and name == "About":
-                    print("SIDEBAR DOM:", page.evaluate("""() => { const s = document.querySelector('[data-testid=stSidebar]');
-                      if (!s) return 'none'; const cs = getComputedStyle(s); const r = s.getBoundingClientRect();
-                      const attrs = el => [...el.attributes].map(a => a.name + '=' + String(a.value).slice(0, 60)).join(' ');
-                      return 'section: ' + attrs(s) + ' | parent: ' + s.parentElement.tagName + ' ' + attrs(s.parentElement) +
-                        ' | vis=' + cs.visibility + ' left=' + Math.round(r.left) + ' w=' + Math.round(r.width) +
-                        ' | styled: ' + [...document.querySelectorAll('style')].some(x => x.textContent.includes('aria-expanded')); }"""))
-                stops = tab_through(page)
+                        print("SIDEBAR DOM:", page.evaluate(SIDEBAR_JS))
+                    stops = tab_through(page)
                     result = {"page": name, "size": size, "stops": len(stops), "hidden": hidden_stops(stops)}
                     if size == "phone" and name == "About":
                         result["error"] = sidebar_opens(page)
