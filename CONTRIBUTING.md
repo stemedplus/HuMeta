@@ -20,7 +20,9 @@ By participating you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 **You get credit, with or without GitHub.** Recommendations made in the portal, corrections, and feedback
 that leads to a fix are credited, if you agree, on the HuMeta Library website's
 [Contributors page](https://stemedplus.github.io/humeta-library/contributors/), with your ORCID iD if you give
-one. Reviews, workshop testing, and other help are added there by maintainers.
+one. On GitHub, tick **List me on the HuMeta Contributors page** in your pull request or report: you are added
+automatically once it is merged or fixed, and unticking it later takes you off. Reviews, workshop testing, and
+other help are added there by maintainers.
 
 See [ROADMAP.md](ROADMAP.md) for where the project is heading.
 
