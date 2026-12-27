@@ -8,7 +8,7 @@ name: Screenshots
 # pull request, so they can be viewed on GitHub without downloading.
 on:
   pull_request:
-    paths: ["openscience.py", "oem/app/**", "scripts/screenshots.py", ".github/workflows/screenshots.yml"]
+    paths: ["openscience.py", "oem/app/**", "scripts/screenshots.py", "scripts/keyboard_check.py", ".github/workflows/screenshots.yml"]
   workflow_dispatch:
 
 permissions:
@@ -54,6 +54,8 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://localhost:8501/_stcore/health && break; sleep 2; done
       - name: Take screenshots and run the accessibility check
         run: python scripts/screenshots.py http://localhost:8501 screenshots "$RUNNER_TEMP/axe-core/axe.min.js"
+      - name: Keyboard check (Tab never lands on a hidden control)
+        run: python scripts/keyboard_check.py http://localhost:8501
       - uses: actions/upload-artifact@v5
         if: always()
         with:
