@@ -299,18 +299,40 @@ def _options_text(r: dict, values: list[str] | None = None) -> str:
 def parse_options(text: str) -> list[tuple[int, str]]:
     """'1 = Strongly agree; 2 = Agree' -> [(1, 'Strongly agree'), (2, 'Agree')]. Also '1: x, 2: y' and line breaks."""
     out = []
-    for part in re.split(r"[;\n]|,\s*(?=-?\d+\s*[=:])", text or ""):
-        # The part is stripped first and the label taken whole, so no two parts of the pattern can match the same
-        # spaces (CodeQL: polynomial regular expression)
-        m = re.match(r"(-?\d+)\s*[=:\-–](.*)", part.strip())
-        if m and m.group(2).strip():
-            out.append((int(m.group(1)), m.group(2).strip()))
+    for part in re.split(r"[;\n]|,\s*(?=-?\d+\s*[=:])", (text or "")[:MAX_OPTIONS_TEXT]):
+        option = _code_and_label(part)
+        if option and option[1]:
+            out.append(option)
     return out
+
+
+#: Longest answer-options cell read; a real one is a few hundred characters
+MAX_OPTIONS_TEXT = 5000
+
+
+def _code_and_label(part: str) -> tuple[int, str] | None:
+    """'2 = Agree' -> (2, 'Agree'); also '2: Agree', '2 - Agree', '2 – Agree'. None if it doesn't start with a code.
+
+    Read character by character rather than with a regular expression, so no input can make it slow
+    (CodeQL: polynomial regular expression)."""
+    text = part.strip()
+    i = 1 if text.startswith("-") else 0
+    j = i
+    while j < len(text) and text[j].isascii() and text[j].isdigit():
+        j += 1
+    if j == i:
+        return None
+    k = j
+    while k < len(text) and text[k].isspace():
+        k += 1
+    if k == len(text) or text[k] not in "=:-–":
+        return None
+    return int(text[:j]), text[k + 1:].strip()
 
 
 def unlabelled_options(text: str) -> list[str]:
     """Codes written without a label: '1 = ; 2 = Agree' -> ['1']."""
-    return re.findall(r"(?:^|;)\s*(-?\d+)\s*[=:]\s*(?=;|$)", text or "")
+    return re.findall(r"(?:^|;)\s*(-?\d+)\s*[=:]\s*(?=;|$)", (text or "")[:MAX_OPTIONS_TEXT])
 
 
 def _cell(v) -> str:
