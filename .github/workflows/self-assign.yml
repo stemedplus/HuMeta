@@ -1,0 +1,32 @@
+name: Self-assign
+
+# Comment /take on a `good first issue` or `help wanted` issue to assign it to yourself, or /drop to give it back.
+# The rules are in scripts/self_assign.py (CONTRIBUTING.md, "Picking up an issue"). Uses only this workflow's own
+# token: no stored secrets. issue_comment workflows always run the code on main, never code from a comment or fork.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: self-assign-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  self-assign:
+    if: ${{ !github.event.issue.pull_request && (startsWith(github.event.comment.body, '/take') || startsWith(github.event.comment.body, '/drop')) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Assign or unassign
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/self_assign.py

@@ -69,8 +69,10 @@ Commits should describe *why* a change was made. We use squash merges.
 
 We assign issues so two people don't do the same work. The rules are simple:
 
-1. **Ask in the issue.** Comment that you'd like to work on it. The first person to ask is assigned,
-   usually within 3 days.
+1. **Comment `/take` on the issue.** A bot assigns it to you straight away if it's free and you're within
+   the limits below, or explains why not. Comment `/drop` to give it back. Only `good first issue` and
+   `help wanted` issues can be taken this way; for anything else, comment that you'd like to work on it
+   and a maintainer will reply, usually within 3 days.
 2. **One at a time to start.** Until you've had a pull request merged here, you hold one issue at a
    time. After that, up to three.
 3. **14 days to show progress.** A draft pull request or a short progress comment counts. If an issue
