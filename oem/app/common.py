@@ -581,8 +581,10 @@ BETA_NOTICE = (
 # them out of the Tab order; the short delay lets the closing slide finish first. Opening the sidebar is unchanged.
 CLOSED_SIDEBAR_CSS = (
     "<style>"
-    'section[data-testid="stSidebar"][aria-expanded="false"]{visibility:hidden;transition:visibility 0s linear .3s;}'
-    'section[data-testid="stSidebar"][aria-expanded="true"]{visibility:visible;}'
+    # Streamlit 1.69 marks the closed sidebar data-collapsed="true"; some versions use aria-expanded="false" instead.
+    'section[data-testid="stSidebar"]:is([data-collapsed="true"],[aria-expanded="false"])'
+    "{visibility:hidden;transition:visibility 0s linear .3s;}"
+    'section[data-testid="stSidebar"]:is([data-collapsed="false"],[aria-expanded="true"]){visibility:visible;}'
     "</style>"
 )
 
