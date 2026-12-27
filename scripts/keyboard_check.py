@@ -60,7 +60,8 @@ def report(results: list) -> str:
 
 
 def tab_through(page) -> list:
-    page.locator("body").click(position={"x": 5, "y": 5})
+    # Start from the top of the page with nothing focused (Streamlit's <body> can't be clicked directly).
+    page.evaluate("() => { if (document.activeElement) document.activeElement.blur(); window.scrollTo(0, 0); }")
     stops, seen = [], []
     for _ in range(MAX_TABS):
         page.keyboard.press("Tab")
@@ -101,10 +102,13 @@ def main(base: str) -> int:
                 page.goto(base.rstrip("/") + "/" + query, wait_until="networkidle", timeout=90000)
                 page.wait_for_selector("[data-testid=stHeading], h1, h2", timeout=90000)
                 page.wait_for_timeout(2500)
-                stops = tab_through(page)
-                result = {"page": name, "size": size, "stops": len(stops), "hidden": hidden_stops(stops)}
-                if size == "phone" and name == "About":
-                    result["error"] = sidebar_opens(page)
+                try:
+                    stops = tab_through(page)
+                    result = {"page": name, "size": size, "stops": len(stops), "hidden": hidden_stops(stops)}
+                    if size == "phone" and name == "About":
+                        result["error"] = sidebar_opens(page)
+                except Exception as error:  # report it, and fail the check, rather than stop
+                    result = {"page": name, "size": size, "stops": 0, "hidden": [], "error": f"check could not run: {error}"[:300]}
                 results.append(result)
                 page.close()
         browser.close()
