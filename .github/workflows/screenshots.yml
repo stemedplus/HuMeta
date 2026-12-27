@@ -56,7 +56,7 @@ jobs:
         run: python scripts/screenshots.py http://localhost:8501 screenshots "$RUNNER_TEMP/axe-core/axe.min.js"
       - name: Keyboard check (Tab never lands on a hidden control)
         run: python scripts/keyboard_check.py http://localhost:8501
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: screenshots
