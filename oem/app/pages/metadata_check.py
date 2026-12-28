@@ -21,7 +21,7 @@ from oem import ddi
 from oem import plan as plan_model
 from oem import profile
 from oem import study_pdf
-from oem.app.common import current_project, navigate_to_module, render_project_download
+from oem.app.common import current_project, navigate_to_module, render_project_download, render_stemedplus_profile_prompt
 from oem.app import example as EX
 from oem.app.profile_form import SPEC_URL, current_record, library, show_issues, store_record
 from oem.app.steps import (Choice, Step, StepFlow, glossary_note, glossary_sidebar, module_intro, module_notes,
@@ -278,6 +278,7 @@ def _register_study(record: dict) -> None:
                                type="primary", use_container_width=True)
             with c3:
                 render_project_download(key="m3_dl_doi_project", label="Project file (saves the DOI)")
+        render_stemedplus_profile_prompt("Add your registered study to your profile, alongside your other work.")
     else:
         st.write(
             "Give your study its own DOI by depositing this profile in the [STEMEd+ Commons Library's Studies collection]("
@@ -298,6 +299,8 @@ def _register_study(record: dict) -> None:
         st.markdown("**2.** Start a deposit in the Studies collection. Sign in to the STEMEd+ Commons Library, or join free "
                     "([how to join](" + D.JOIN_URL + "); Google, ORCID, GitHub, or your institution).")
         st.link_button("Start a deposit in the Studies collection", D.STUDIES_DEPOSIT_URL, use_container_width=True)
+        st.caption("New to STEMEd+ Commons? After you join, the [Profile Helper](" + D.PROFILE_HELPER_URL + ") fills "
+                   "in your profile from your CV and can list your registered study with your other work.")
         st.markdown("**3.** Copy these into the deposit form.")
         creators = "; ".join(c["name"] + (f" (ORCID {c['orcid']})" if c.get("orcid") else "")
                              for c in res.get("creators") or [])

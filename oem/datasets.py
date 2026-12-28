@@ -32,6 +32,9 @@ STUDIES_COLLECTION_URL = f"https://works.hcommons.org/collections/{STUDIES_COLLE
 STUDIES_DEPOSIT_URL = f"https://works.hcommons.org/uploads/new?community={STUDIES_COLLECTION}"
 #: How to join: one account for STEMEd+ Commons and its library
 JOIN_URL = "https://support.hcommons.org/profiles/login-and-registration/"
+#: STEMEd+ Commons' own sign-up page, and the Profile Helper that fills in a STEMEd+ profile from a CV
+STEMEDPLUS_JOIN_URL = "https://stemedplus.org/join-stemed/"
+PROFILE_HELPER_URL = "https://stemedplus.github.io/stemed-start-here/profile-helper/"
 #: Publisher on STEMEd+ Commons Library DOIs (registered by Knowledge Commons, the platform STEMEd+ Commons runs
 #: on), used when a registered study has none recorded
 KC_PUBLISHER = "Knowledge Commons"

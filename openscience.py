@@ -12,7 +12,8 @@ import json
 from oem import feedback
 from oem import usage
 from oem.app import example
-from oem.app.common import (ABOUT, HUMETA_PAGE, PARTS, hide_closed_sidebar, render_beta_banner, render_help_box, render_module_bar, scroll_to_top_on_new_module, auth_is_configured, render_feedback_box, current_project, empty_project, navigate_to_module, parse_project_file, render_project_download, render_value_card, researcher_display_name, researcher_sign_in_label, sign_in_providers, STUDY_PATH, researcher_is_signed_in, use_published_library, value_propositions)
+from oem.datasets import PROFILE_HELPER_URL
+from oem.app.common import (ABOUT, render_stemedplus_profile_prompt, HUMETA_PAGE, PARTS, hide_closed_sidebar, render_beta_banner, render_help_box, render_module_bar, scroll_to_top_on_new_module, auth_is_configured, render_feedback_box, current_project, empty_project, navigate_to_module, parse_project_file, render_project_download, render_value_card, researcher_display_name, researcher_sign_in_label, sign_in_providers, STUDY_PATH, researcher_is_signed_in, use_published_library, value_propositions)
 from oem.app.pages import (
     analytics,
     data_repository,
@@ -53,6 +54,7 @@ with st.sidebar:
               type="primary" if st.session_state["app_mode"] == ABOUT else "secondary")
     # Right under About this app, where people look first: what HuMeta is, and small ways to help
     st.link_button("📖 About HuMeta and how to take part", HUMETA_PAGE, use_container_width=True)
+    st.link_button("👤 Set up your STEMEd+ profile", PROFILE_HELPER_URL, use_container_width=True)
     render_help_box()
     for part, info in PARTS.items():
         st.markdown(f"**{part}**")
@@ -169,6 +171,10 @@ if app_mode == "About this app":
         for value_card in value_propositions:
             if value_card[3] in info["modules"]:
                 render_value_card(value_card, show_open_button=True)
+    st.subheader("Part of STEMEd+ Commons")
+    st.caption("HuMeta is built by STEMEd+ Commons, a free community for researchers in STEM education and beyond: "
+               "people, lists, funding, jobs, and a library with DOIs where HuMeta deposits your studies and data.")
+    render_stemedplus_profile_prompt()
 else:
     if app_mode != "7. Describe Existing Data":  # Module 7 has its own example
         example.banner()

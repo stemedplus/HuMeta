@@ -676,6 +676,22 @@ def render_credit_fields(key: str, *, for_feedback: bool = False) -> dict:
     return credit.credit_record(name, orcid, listed)
 
 
+def render_stemedplus_profile_prompt(context: str = "") -> None:
+    """Invite the researcher to join STEMEd+ Commons and fill in a profile with the Profile Helper.
+
+    context: one sentence on why it helps at this point (for example, after a deposit)."""
+    from oem import datasets as D  # local: keeps this module's imports light
+    with st.container(border=True):
+        st.markdown("👤 **Set up your STEMEd+ profile**")
+        st.caption((context + " " if context else "")
+                   + "A STEMEd+ Commons profile shows colleagues who you are and what you work on. The Profile Helper "
+                   "fills it in from your CV in a few minutes and finds your deposits in the STEMEd+ Commons Library "
+                   "to add; your CV is read in your browser and never uploaded. Joining is free.")
+        c1, c2 = st.columns(2)
+        c1.link_button("Fill in my profile from my CV", D.PROFILE_HELPER_URL, use_container_width=True)
+        c2.link_button("Join STEMEd+ Commons", D.STEMEDPLUS_JOIN_URL, use_container_width=True)
+
+
 def render_feedback_box(page: str, *, title: str = "💬 Send feedback about this page", divider: bool = True,
                         kind: str | None = None) -> None:
     """'Send feedback about this page': a short form that files a GitHub issue for the tester.

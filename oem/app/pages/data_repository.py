@@ -19,7 +19,7 @@ import streamlit as st
 from oem import datasets as D
 from oem import profile
 from oem.app.common import navigate_to_module
-from oem.app.common import LICENSE_HELP
+from oem.app.common import LICENSE_HELP, render_stemedplus_profile_prompt
 from oem.app import example as EX
 from oem.app.steps import (Choice, Step, StepFlow, glossary_note, glossary_sidebar, module_intro, module_notes,
                             start_choices)
@@ -113,6 +113,7 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
                  "Step 6), and fill in the form. The codebook puts each of your variables in the HuMeta variable catalog, "
                  "where researchers looking for them can find your data.")
         st.link_button("Start a deposit in the Data collection", D.DATA_DEPOSIT_URL, use_container_width=True)
+        render_stemedplus_profile_prompt("Add this deposit to your profile so people who find your data can find you.")
         with st.container(border=True):
             st.markdown(f"**🔒 {D.RESTRICTED_DATA_TITLE}**\n\n" + D.restricted_data_markdown())
         title = (record.get("resource") or {}).get("title")
