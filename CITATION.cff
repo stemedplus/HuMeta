@@ -1,6 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below. To cite the HuMeta profile, see https://github.com/stemedplus/humeta-profile; the instrument library, https://github.com/stemedplus/humeta-library."
-title: "HuMeta: The Social Science, Humanities, and Education Study Metadata Profile, and the HuMeta Portal"
+message: "If you use the HuMeta Portal, please cite it as below. To cite the HuMeta profile, see https://github.com/stemedplus/humeta-profile; the instrument library, https://github.com/stemedplus/humeta-library."
+title: "HuMeta Portal"
+version: "2026.4"
+date-released: "2026-12-28"
 type: software
 authors:
   - family-names: Libarkin
