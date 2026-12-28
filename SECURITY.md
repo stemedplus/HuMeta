@@ -30,17 +30,79 @@ the sensitive information into your report.**
 
 Only the current `main` branch and the deployed app are supported.
 
-## Security practices
+## Scope
+
+This policy covers the HuMeta Portal (this repository and the deployed app),
+the HuMeta profile ([humeta-profile](https://github.com/stemedplus/humeta-profile)),
+and the HuMeta Library ([humeta-library](https://github.com/stemedplus/humeta-library)
+and its website). All three are run by STEMEd+ Commons in the
+[stemedplus](https://github.com/stemedplus) GitHub organization (see
+[GOVERNANCE.md](GOVERNANCE.md)), and each accepts private vulnerability reports.
+
+## Access
+
+* Every member of the `stemedplus` organization must use two-factor sign-in.
+* Access follows least privilege: contributors work through pull requests from
+  their own copies and hold no write access; triage rights go to people who sort
+  issues; write and release rights go only to maintainers.
+* Maintainers review every account's access each quarter and whenever someone's
+  role changes, and remove access that is no longer needed.
+* The app's GitHub token is a fine-grained token limited to this repository and
+  stored only in the hosting service's secrets. It is replaced at least once a
+  year, and at once if it may have been exposed.
+* Automated workflows use only their own short-lived token, with the permissions
+  each one declares; they use no stored secrets.
+
+## Changes and releases
+
+* Changes reach `main` in all three repositories only through pull requests.
+  On this repository the tests and CodeQL analysis must pass before merging.
+  Once the project has more than one maintainer, a pull request also needs an
+  approving review from someone other than its author.
+* Workflows from first-time contributors run only after a maintainer approves
+  them, and workflows triggered by comments always run the code on `main`.
+* Workflow actions are pinned to exact commits, and Dependabot proposes updates
+  as reviewed pull requests.
+* Library records must pass the library's JSON schema before they are published.
+  The HuMeta profile is released as tagged versions, and the portal moves to a
+  new profile release only through a reviewed update.
+* Releases are tagged from `main` with release notes. We are adding signed tags,
+  checksums, and a software bill of materials to each release.
+
+## Finding and fixing vulnerabilities
+
+* Dependabot checks Python packages and workflow actions weekly and opens
+  security updates when an advisory is published.
+* CodeQL scans every pull request and `main`.
+* Secret scanning with push protection blocks credentials before they are pushed.
+
+We aim to deploy fixes within these times of confirming a problem:
+
+| Severity | Fix deployed within |
+| --- | --- |
+| Critical, or any exposure of participant information | 2 days (exposed content is removed first) |
+| High | 7 days |
+| Medium | 30 days |
+| Low | the next release |
+
+## If something goes wrong
+
+1. Contain it: take exposed content offline, revoke or replace any credential
+   that may be affected, and pause automated publishing if needed.
+2. Assess what was affected and since when, using the repositories' history and
+   the organization's audit log.
+3. Fix it through a reviewed pull request (rewriting history where privacy
+   requires it) and redeploy.
+4. Tell the people affected, and the reporter, what happened and what changed.
+5. Record what we learned and update this policy if needed.
+
+## Privacy practices
 
 * Private study plans and datasets are never stored by the app: plans live in
   researcher-kept project files and uploaded datasets are held in memory for a
   single session.
-* Public records reach `main` only through pull requests reviewed by a
-  maintainer, enforced by branch protection on `main`.
-* The app's GitHub token is a fine-grained token limited to this repository and
-  stored only in deployment secrets.
-* CI runs tests on every pull request; Dependabot monitors dependencies and
-  GitHub Actions.
+* Research data are deposited by researchers directly in the STEMEd+ Commons
+  Library, never through the portal.
 * Sign-in uses OpenID Connect; the app publishes only a hashed account
   reference, never an email address.
 
