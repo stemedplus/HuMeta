@@ -41,7 +41,9 @@ and its website). All three are run by STEMEd+ Commons in the
 
 ## Access
 
-* Every member of the `stemedplus` organization must use two-factor sign-in.
+* Every member of the `stemedplus` organization must use two-factor sign-in,
+  with secure methods only (authenticator apps, passkeys, security keys, or the
+  GitHub mobile app; not text-message codes).
 * Access follows least privilege: contributors work through pull requests from
   their own copies and hold no write access; triage rights go to people who sort
   issues; write and release rights go only to maintainers.
