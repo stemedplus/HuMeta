@@ -49,9 +49,14 @@ and its website). All three are run by STEMEd+ Commons in the
   issues; write and release rights go only to maintainers.
 * Maintainers review every account's access each quarter and whenever someone's
   role changes, and remove access that is no longer needed.
-* The app's GitHub token is a fine-grained token limited to this repository and
-  stored only in the hosting service's secrets. It is replaced at least once a
-  year, and at once if it may have been exposed.
+* The app's credentials (its GitHub token, the sign-in keys for Google and
+  ORCID, and the token for anonymous usage counts) are stored only in the
+  hosting service's secrets, never in the repositories.
+* The GitHub token is a fine-grained token limited to the three HuMeta
+  repositories (this one, humeta-library and humeta-profile) and to the
+  permissions the app needs to open issues and pull requests for reviewed
+  submissions. It is replaced at least once a year, and at once if it may have
+  been exposed.
 * Automated workflows use only their own short-lived token, with the permissions
   each one declares; they use no stored secrets.
 
