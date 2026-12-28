@@ -15,6 +15,11 @@ governance group reviews major plans, such as grant proposals that commit the
 project, and changes to this document. Day-to-day decisions stay with HuMeta's
 maintainers, as described below.
 
+As the managing organization, STEMEd+ Commons is responsible for coordinating
+HuMeta's developers and contributors, supporting and training its users,
+keeping the software and its records secure and reliable, maintaining this
+governance, and planning for HuMeta's long-term sustainability.
+
 ## Roles
 
 * **Users**: researchers, students, and others who use the app or library.
@@ -47,6 +52,26 @@ Current maintainers are listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).
   codes are not allowed once data may exist; add a new entry instead.
 * If consensus cannot be reached, the project lead decides and records the
   reasoning in the issue.
+* **The roadmap.** [ROADMAP.md](ROADMAP.md) sets HuMeta's priorities. Anyone
+  can suggest a change in an issue; adding, dropping, or reordering a priority
+  is a larger change (a `proposal` issue, open at least 14 days). Maintainers
+  review the roadmap at least once a year and share it with the STEMEd+
+  governance group.
+* **Releases and security.** Maintainers merge changes and cut releases.
+  Changes reach `main` only through reviewed pull requests with passing checks.
+  Vulnerabilities are reported and fixed as described in
+  [SECURITY.md](SECURITY.md).
+
+## Licensing
+
+The portal's code is under the GNU AGPL v3.0 or later ([LICENSE](LICENSE)).
+The HuMeta profile is under CC BY-SA 4.0 in
+[humeta-profile](https://github.com/stemedplus/humeta-profile), and HuMeta
+Library records are under CC BY-SA 4.0 (see the library's
+[LICENSE.md](https://github.com/stemedplus/humeta-library/blob/main/LICENSE.md)).
+Contributors agree that their contributions are released under these
+licenses. Changing a license is a larger change (a `proposal` issue, open at
+least 14 days) and also needs the STEMEd+ governance group's approval.
 
 ## Construct mappings
 
