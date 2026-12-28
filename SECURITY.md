@@ -58,7 +58,7 @@ and its website). All three are run by STEMEd+ Commons in the
 ## Changes and releases
 
 * Changes reach `main` in all three repositories only through pull requests.
-  On this repository the tests and CodeQL analysis must pass before merging.
+  On this repository the tests must pass before merging.
   Once the project has more than one maintainer, a pull request also needs an
   approving review from someone other than its author.
 * Workflows from first-time contributors run only after a maintainer approves
@@ -75,7 +75,9 @@ and its website). All three are run by STEMEd+ Commons in the
 
 * Dependabot checks Python packages and workflow actions weekly and opens
   security updates when an advisory is published.
-* CodeQL scans every pull request and `main`.
+* CodeQL scans pull requests made from branches of this repository, every
+  change to `main`, and the whole code base weekly; alerts from changes
+  contributed from forks are caught when they reach `main`.
 * Secret scanning with push protection blocks credentials before they are pushed.
 
 We aim to deploy fixes within these times of confirming a problem:
