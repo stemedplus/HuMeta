@@ -1,8 +1,19 @@
 # Governance
 
-HuMeta is an early-stage open-source project. This document describes
-how decisions are made today and how governance is expected to grow as the
-community does. It will be revised with contributors' input.
+HuMeta is an early-stage open-source project run by
+[STEMEd+ Commons](https://stemedplus.org/), its managing organization. This
+document describes how decisions are made today and how governance is expected
+to grow as the community does. It will be revised with contributors' input.
+
+## Managing organization
+
+STEMEd+ Commons runs HuMeta: it hosts the project under the
+[stemedplus](https://github.com/stemedplus) GitHub organization, and its
+[governance group](https://stemedplus.org/governance/) oversees HuMeta until
+HuMeta has its own steering committee (see Planned evolution). The STEMEd+
+governance group reviews major plans, such as grant proposals that commit the
+project, and changes to this document. Day-to-day decisions stay with HuMeta's
+maintainers, as described below.
 
 ## Roles
 
@@ -15,7 +26,8 @@ community does. It will be revised with contributors' input.
 * **Maintainers**: contributors with merge rights to the code; they review pull
   requests, triage issues, and cut releases.
 * **Project lead**: currently the founding maintainer, who sets direction and
-  resolves disputes until a steering committee is formed.
+  resolves disputes until a steering committee is formed, with oversight from
+  the STEMEd+ governance group.
 
 Current maintainers are listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
@@ -54,9 +66,13 @@ be invited by existing maintainers. Ask if you are interested.
 ## Planned evolution
 
 As outside contributors and partner institutions join, the project intends to
-form a **steering committee** (including researchers from several institutions
-and at least one member focused on research ethics and data privacy) and to
-consider a fiscal home or managing organization for long-term sustainability.
+form a **HuMeta steering committee** (including researchers from several
+institutions and at least one member focused on research ethics and data
+privacy), working within STEMEd+ Commons. The committee's charter will be
+drafted with the STEMEd+ governance group and proposed for public comment like
+any larger change. Once it is formed, the steering committee takes over the
+project lead's role in resolving disputes, and STEMEd+ Commons remains HuMeta's
+managing organization.
 
 ## Contact
 
