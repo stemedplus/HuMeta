@@ -4,7 +4,7 @@
 
 Datasets deposited in the STEMEd+ Commons Library that share instruments, constructs,
 or theories with your study, from the index the HuMeta library catalogue website
-publishes daily; plus the study summaries researchers have shared.
+publishes daily.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import streamlit as st
 
 from oem import catalog as CAT
 from oem import datasets as D
-from oem.app.common import load_published_summaries, navigate_to_module
+from oem.app.common import navigate_to_module
 from oem.app import example as EX
 from oem.app.profile_form import current_record, library
 from oem.app.steps import Choice, glossary_note, glossary_sidebar, module_intro, module_notes, start_choices
@@ -58,8 +58,8 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
                    args=("1. Describe Your Study",)),
         ])
     glossary_sidebar()
-    tab_related, tab_variables, tab_all, tab_summaries = st.tabs(
-        ["Related to my study", "Find variables across studies", "All datasets", "Shared study summaries"])
+    tab_related, tab_variables, tab_all = st.tabs(
+        ["Related to my study", "Find variables across studies", "All datasets"])
     index = _dataset_index()
 
     with tab_related:
@@ -111,19 +111,7 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
         st.button("How to deposit your data (Module 4)", key="m6_to_m4", on_click=navigate_to_module,
                   args=("4. Deposit Data in the STEMEd+ Commons Library",))
 
-    with tab_summaries:
-        summaries = load_published_summaries()
-        if not summaries:
-            st.info("No study summaries have been shared yet. Share yours from Module 2.")
-        else:
-            st.dataframe(pd.DataFrame([{
-                "Study": item.get("study_title", ""),
-                "Content domain": (item.get("study_metadata") or {}).get("content_domain", ""),
-                "Theories": ", ".join((item.get("study_metadata") or {}).get("selected_theories", []) or []),
-                "Variables": len((item.get("study_metadata") or {}).get("variables", []) or []),
-                "Shared": item.get("published_at", ""),
-            } for item in summaries]), use_container_width=True, hide_index=True)
-    module_notes("the four tabs, and the words HuMeta uses", _notes)
+    module_notes("the three tabs, and the words HuMeta uses", _notes)
 
 
 def _notes() -> None:
@@ -131,7 +119,7 @@ def _notes() -> None:
                 "with your study profile.\n"
                 "* **Find variables across studies**: search for a variable, such as age or belonging, and request it "
                 "from several data sets at once.\n"
-                "* **All datasets** and **Shared study summaries**: browse everything.\n\n"
+                "* **All datasets**: browse everything.\n\n"
                 "The data stay in the Library: follow a link to see each deposit and its terms.")
     glossary_note()
 

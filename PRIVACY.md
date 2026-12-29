@@ -44,7 +44,7 @@ de-identified data, as your consent forms and ethics approvals require.
 
 ## Signing in
 
-Signing in is needed to submit something for public listing (see below), and
+Signing in is needed to submit a recommendation or proposal (see below), and
 may be needed to send feedback. You can sign in with **Google** (including
 university Google accounts) or **ORCID**. The service you choose tells the
 portal your **name** and an **account identifier**; Google also sends your
@@ -69,7 +69,7 @@ repository for review:
 |---|---|
 | Recommendations of theories, instruments, or corrections | [humeta-library](https://github.com/stemedplus/humeta-library) (pull request) |
 | Proposed changes to the HuMeta metadata profile | [humeta-profile](https://github.com/stemedplus/humeta-profile) (issue) |
-| Analysis recommendations and study summaries | [HuMeta](https://github.com/stemedplus/HuMeta) (pull request) |
+| Analysis recommendations | [HuMeta](https://github.com/stemedplus/HuMeta) (pull request) |
 | Feedback from the "Send feedback" box | [HuMeta](https://github.com/stemedplus/HuMeta) (issue) |
 
 A submission, with your name if you were signed in, is **public as soon as it

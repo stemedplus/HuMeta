@@ -11,8 +11,6 @@ from __future__ import annotations
 from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent.parent
-PUBLISHED_DIR = APP_DIR / "published"
-PUBLISHED_SUMMARIES_DIR = PUBLISHED_DIR / "study_summaries"
 DEFAULT_GITHUB_REPO = "stemedplus/HuMeta"
 #: The HuMeta library catalogue's repository: recommendations (suggestions/) go there
 DEFAULT_LIBRARY_REPO = "stemedplus/humeta-library"

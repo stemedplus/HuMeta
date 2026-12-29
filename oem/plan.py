@@ -875,7 +875,7 @@ def migrate_v1(old: dict, lib: Library) -> dict:
 
 
 def summary(lib: Library, plan: dict) -> dict[str, Any]:
-    """What a published study summary shares about the plan: no item text, no data."""
+    """What a shareable summary of the plan holds: no item text, no data."""
     frameworks = [lib.frameworks[f]["label"] for f in plan["frameworks"] if f in lib.frameworks]
     variables = [{"Variable_ID": row["Variable_ID"], "Construct": row["Construct"], "Variable_Label": row["Variable_Label"],
                   "Framework_Source": row["Framework_Source"], "Instrument_Name": row["Measure"]}

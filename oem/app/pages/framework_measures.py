@@ -13,7 +13,6 @@ logic lives in ``oem/plan.py``.
 from __future__ import annotations
 
 import json
-import time
 
 import pandas as pd
 import streamlit as st
@@ -25,9 +24,8 @@ from oem import evidence as EV
 from oem import recommend as R
 from oem.vocab import library_page_url
 from oem import credit
-from oem.app.common import (APP_DIR, render_credit_fields, context_search_terms, current_project,
-                            load_published_summaries, open_review_pull_request, public_submission_warning,
-                            navigate_to_module, render_project_download, safe_slug)
+from oem.app.common import (render_credit_fields, current_project, open_review_pull_request,
+                            public_submission_warning, navigate_to_module, render_project_download)
 from oem.app import example as EX
 from oem.app.profile_form import current_record, library, store_record
 from oem.app.steps import (Choice, Step, StepFlow, glossary_note, glossary_sidebar, module_intro, module_notes,
@@ -277,12 +275,6 @@ def _plan(lib, publish_disabled: bool, publish_hint: str | None) -> None:
         else:
             plan["framework_description"] = base["framework_description"]
         st.caption(f"Don't see your theory? Recommend it in the **{TABS[1]}** tab.")
-        related = _related_studies(lib, plan["frameworks"])
-        if related:
-            with st.expander(f"Published studies using the same framework ({len(related)})"):
-                for item in related:
-                    st.markdown(f"- **{item.get('study_title', 'Untitled')}**: "
-                                + ", ".join((item.get("study_metadata") or {}).get("selected_theories", [])))
 
     with flow.step(2):
         st.caption(("Your theory supplied the ideas below: keep those your study addresses. " if plan["frameworks"] else "")
@@ -646,7 +638,7 @@ def _plan(lib, publish_disabled: bool, publish_hint: str | None) -> None:
         _next_step(lib)
 
         st.session_state["m2_pending"] = plan
-        _share(lib, plan, book, publish_disabled, publish_hint)
+        _share()
     flow.finish()
     module_notes("what you'll plan, and the words HuMeta uses", _notes)
 
@@ -909,73 +901,11 @@ def _next_step(lib) -> None:
         render_project_download(key="m2_project_download", label="Download project file (to keep your work)")
 
 
-def _related_studies(lib, framework_ids: list[str]) -> list[dict]:
-    if not framework_ids:
-        return []
-    wanted_ids = set(framework_ids)
-    wanted_labels = {lib.frameworks[f]["label"] for f in framework_ids if f in lib.frameworks}
-    found = []
-    for item in load_published_summaries():
-        meta = item.get("study_metadata") or {}
-        if wanted_ids & set(meta.get("framework_ids", [])) or wanted_labels & set(meta.get("selected_theories", [])):
-            found.append(item)
-    return found
-
-
-def _share(lib, plan: dict, book, publish_disabled: bool, publish_hint: str | None) -> None:
+def _share() -> None:
     st.markdown("---")
     st.subheader("Share (optional)")
-    project = current_project()
-    study = project.get("study") or {}
-    with st.expander("Publish a limited study summary for other researchers"):
-        if not study or book is None:
-            st.info("Save a study profile in Module 1 and complete this plan first.")
-        else:
-            study_id = str(study.get("id"))
-            summary_path = f"published/study_summaries/{safe_slug(study_id, 'study')}.json"
-            try:
-                meta = json.loads(study.get("study_description") or "{}").get("metadata", {})
-            except (TypeError, json.JSONDecodeError):
-                meta = {}
-            shared = P.summary(lib, plan)
-            summary_record = {
-                "schema_version": 2,
-                "study_id": study_id,
-                "study_title": study.get("study_title") or "Shared study",
-                "context_tags": context_search_terms(" ".join([meta.get("content_domain", ""), *shared["selected_theories"],
-                                                               *[c["label"] for c in plan["constructs"]]])),
-                "study_metadata": {
-                    "content_domain": meta.get("content_domain", ""),
-                    "time_method": meta.get("time_method", ""),
-                    "unit_of_analysis": meta.get("unit_of_analysis", ""),
-                    "participant_populations": meta.get("participant_populations", []),
-                    "study_settings": meta.get("study_settings", []),
-                    **shared,
-                },
-                "published_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            }
-            st.caption("Shares the framework, constructs, and measures, with no item text, data, or participant information.")
-            public_submission_warning()
-            st.json(summary_record)
-            consent = st.checkbox("I confirm this summary contains no participant data or confidential information, I am "
-                                  "authorized to make it public, and I understand it is visible on GitHub as soon as I submit it.",
-                                  key="m2_summary_consent")
-            already = (APP_DIR / summary_path).is_file()
-            if st.button("Update published summary" if already else "Submit summary for public listing",
-                         disabled=publish_disabled or not consent, help=publish_hint, key="m2_summary_submit"):
-                with st.spinner("Opening a pull request for maintainer review..."):
-                    message = open_review_pull_request(
-                        suggestion_type="Study Summary", title_summary=str(summary_record["study_title"])[:120],
-                        files={summary_path: json.dumps(summary_record, ensure_ascii=False, indent=2)},
-                        description="Adds or updates a limited study summary for discovery.")
-                (st.error if "❌" in message else st.success)(message)
-            if already and st.button("Request removal of the published summary", disabled=publish_disabled,
-                                     help=publish_hint, key="m2_summary_remove"):
-                with st.spinner("Opening a removal pull request..."):
-                    message = open_review_pull_request(
-                        suggestion_type="Remove Study Summary", title_summary=str(study.get("study_title") or study_id)[:120],
-                        delete_paths=[summary_path], description="Removes this study summary. Earlier versions remain in git history.")
-                (st.error if "❌" in message else st.success)(message)
+    st.caption("Public study records live in the STEMEd+ Commons Library, where each gets a DOI. Register the "
+               "study in Module 3 and deposit its data in Module 4; other researchers then find it in Module 6.")
 
 
 # -------------------------------------------------------- recommendations

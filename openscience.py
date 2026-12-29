@@ -29,9 +29,8 @@ from oem.app.pages import (
 # - Private study profiles and variable plans live only in a project file the
 #   researcher downloads and re-opens; the app never stores them.
 # - Private datasets are analyzed in memory for the current session only.
-# - Public study summaries and datasets live in this GitHub repository under
-#   published/. Researchers submit them as pull requests; they become public
-#   only after a maintainer merges, and the deployed app reads them from disk.
+# - Public study records and research data live in the STEMEd+ Commons Library,
+#   where researchers deposit them; the app keeps none.
 
 # App configuration and session setup
 st.set_page_config(page_title="HuMeta Portal", layout="wide")
@@ -75,9 +74,8 @@ with st.sidebar:
     st.caption(
         "Your study profile (Module 1) and variable plan (Module 2) are kept in a project "
         "file on your own computer. The app does not store them. You can choose to share "
-        "parts of your work: a limited study summary or a recommendation (Module 2), which go to "
-        "GitHub for review. Data are never shared through the app: deposit them in the STEMEd+ "
-        "Library (Module 4)."
+        "recommendations (Module 2), which go to GitHub for review. Studies and data are never "
+        "published through the app: deposit them in the STEMEd+ Commons Library (Modules 3 and 4)."
     )
     project_upload = st.file_uploader(
         "Open a project file",
@@ -111,7 +109,7 @@ with st.sidebar:
     if not auth_is_configured():
         st.caption(
             "Sign-in is not configured for this deployment. Everything works without it "
-            "except submitting items for public listing."
+            "except sending recommendations for review."
         )
     elif signed_in:
         st.caption(f"Signed in with {researcher_sign_in_label()} as {researcher_display_name()}")
@@ -121,7 +119,7 @@ with st.sidebar:
         providers = sign_in_providers()
         st.caption(
             f"Sign in with {', '.join(p.label for p in providers[:-1]) + ', or ' if len(providers) > 1 else ''}"
-            f"{providers[-1].label} to send feedback, study summaries, or recommendations for review. "
+            f"{providers[-1].label} to send feedback or recommendations for review. "
             "A university Google account works."
         )
         for provider in providers:

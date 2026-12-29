@@ -33,14 +33,14 @@ When you use the portal you agree to:
 
 ## What you submit
 
-Submissions (recommendations, proposals, feedback, and study summaries) are
+Submissions (recommendations, proposals, and feedback) are
 published openly on GitHub for review, as described in the
 privacy policy. By submitting, you agree that they may be published and
 reused under these licenses:
 
 * contributions to the HuMeta library catalogue and the HuMeta profile:
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/);
-* study summaries, feedback, and analysis recommendations: published in the
+* feedback and analysis recommendations: published in the
   HuMeta repository, where anyone may view, copy, and reuse them with
   attribution.
 

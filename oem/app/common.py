@@ -14,20 +14,18 @@ import re
 import hashlib
 import time
 import uuid
-from pathlib import Path
 from github import Github
 from oem import auth, feedback
 from oem import library as library_source
-from oem.vocab import (APP_DIR, DEFAULT_GITHUB_REPO, DEFAULT_LIBRARY_REPO, DEFAULT_PROFILE_REPO, LEGACY_PROJECT_FILE_FORMATS, PROJECT_FILE_FORMAT, PUBLISHED_SUMMARIES_DIR)
+from oem.vocab import (APP_DIR, DEFAULT_GITHUB_REPO, DEFAULT_LIBRARY_REPO, DEFAULT_PROFILE_REPO, LEGACY_PROJECT_FILE_FORMATS, PROJECT_FILE_FORMAT)
 
 
 # Storage model (no database):
 # - Private study records and Module 2 plans live only in a project file the
 #   researcher downloads and re-opens; the app never stores them.
 # - Private datasets are analyzed in memory for the current session only.
-# - Public study summaries and datasets live in this GitHub repository under
-#   published/. Researchers submit them as pull requests; they become public
-#   only after a maintainer merges, and the deployed app reads them from disk.
+# - Public study records and research data live in the STEMEd+ Commons Library,
+#   where researchers deposit them; the app keeps none.
 
 def sign_in_providers() -> list[auth.Provider]:
     """The sign-in providers (Google, ORCID) set up in this deployment's secrets."""
@@ -136,22 +134,7 @@ def render_project_download(key: str, label: str = "Download project file") -> N
     )
 
 
-# ---------- Published (public) records in this repository ----------
-
-def _read_json_files(folder: Path) -> list[dict]:
-    records = []
-    if not folder.is_dir():
-        return records
-    for path in sorted(folder.glob("*.json")):
-        try:
-            record = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
-        if isinstance(record, dict):
-            record["_file"] = path.name
-            records.append(record)
-    return records
-
+# ---------- The published library catalogue ----------
 
 @st.cache_resource(ttl=3600, show_spinner=False)
 def _switch_to_published_library() -> str:
@@ -164,11 +147,6 @@ def use_published_library() -> None:
     If it can't be reached, the app keeps the last good copy, or the snapshot in library/.
     """
     _switch_to_published_library()
-
-
-@st.cache_data(ttl=300, show_spinner=False)
-def load_published_summaries() -> list[dict]:
-    return _read_json_files(PUBLISHED_SUMMARIES_DIR)
 
 
 def safe_slug(value: str, fallback: str = "item", max_length: int = 60) -> str:
@@ -333,7 +311,6 @@ value_propositions = [
         [
             "See related datasets, ranked by what they share with your study.",
             "Browse every dataset in the STEMEd+ Commons Library's Data collection.",
-            "See the study summaries researchers have shared.",
         ],
     ),
     (
@@ -354,8 +331,7 @@ value_propositions = [
 
 ALLOWED_PR_FOLDERS = ("suggestions/frameworks/", "suggestions/instruments/", "suggestions/corrections/",
                       "suggestions/analyses/", "suggestions/additions/",
-                      "suggestions/contributed-instruments/",
-                      "published/study_summaries/")
+                      "suggestions/contributed-instruments/")
 #: Folders that live in the HuMeta library catalogue's repository rather than this one
 LIBRARY_PR_FOLDERS = ("suggestions/frameworks/", "suggestions/instruments/", "suggestions/corrections/",
                       "suggestions/additions/", "suggestions/contributed-instruments/")
@@ -431,7 +407,7 @@ def open_review_pull_request(
             return "❌ Nothing to submit."
 
         # Library recommendations go to the HuMeta library catalogue's repository; analysis
-        # recommendations and published study summaries and datasets go to the portal's own repository.
+        # recommendations go to the portal's own repository.
         paths = [*files, *delete_paths]
         to_library = all(path.startswith(LIBRARY_PR_FOLDERS) for path in paths)
         if not to_library and any(path.startswith(LIBRARY_PR_FOLDERS) for path in paths):
