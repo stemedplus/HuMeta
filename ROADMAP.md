@@ -56,6 +56,28 @@ their data with common names and metadata, and sharing data responsibly.
    storing repository DOIs instead of hosting datasets in this repository.
 5. **Module 5 next steps.** Done: automatic column matching, analysis by construct with pingouin, group and before/after comparisons, chi-square, linear and logistic regression, and an R script (psych and base R). Next: confirmatory factor analysis (lavaan or semopy) and measurement invariance across groups, as recommended by researchers.
 
+## Community and governance
+
+6. **Steering committee.** Form the HuMeta steering committee described in
+   [GOVERNANCE.md](GOVERNANCE.md): a scientific lead and a technical lead, seats
+   elected by users and contributors, and a member focused on research ethics
+   and data privacy, working with the STEMEd+ governance group. Its charter is
+   proposed for public comment like any larger change.
+7. **More reviewers.** Recruit library curators and maintainers from several
+   institutions, so that no part of HuMeta depends on one or two people.
+8. **Onboarding and mentoring.** Tutorials and short videos, good first issues
+   (including tasks that need no coding), office hours, and a buddy system for
+   new contributors, with credit on the Contributors page.
+9. **Working groups.** Keep the Social Science and Arts and Humanities module
+   groups going (see 0b), and form new groups when a task needs one, such as
+   accessibility or training; each closes when its work is done.
+10. **Archived releases.** Archive every tagged release with its own DOI in the
+    STEMEd+ Commons Library, ideally through a GitHub connection built with
+    Knowledge Commons.
+11. **Yearly review.** Review this roadmap and HuMeta's governance once a year,
+    share the results with the STEMEd+ governance group, and publish what
+    changed.
+
 ## Good first issues
 
 Library contributions (adding items, resolving `needs_check`, response scales) now live in
