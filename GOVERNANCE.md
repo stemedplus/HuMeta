@@ -99,9 +99,18 @@ any larger change. Once it is formed, the steering committee takes over the
 project lead's role in resolving disputes, and STEMEd+ Commons remains HuMeta's
 managing organization.
 
+## Code of Conduct
+
+HuMeta follows the STEMEd+ Code of Conduct ([CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)).
+Conduct reports go to STEMEd+ Commons, not to HuMeta's maintainers, so that the
+people who review and merge HuMeta's work never judge reports about themselves
+or each other. Anyone named in a report, or with a conflict of interest, steps
+aside from handling it, including any decision about consequences.
+
 ## Contact
 
 Project lead: Julie C. Libarkin (GitHub [@JLib271](https://github.com/JLib271)).
-Private contact for conduct or privacy concerns: **TO BE SET** (a project
-email address). Until then, use GitHub's private vulnerability reporting for
-security or privacy issues (see [SECURITY.md](SECURITY.md)).
+Conduct concerns: the STEMEd+ Commons contact form,
+https://stemedplus.org/contact-us/ (see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)).
+Security or privacy issues: GitHub's private vulnerability reporting (see
+[SECURITY.md](SECURITY.md)).
