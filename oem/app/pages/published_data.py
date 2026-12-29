@@ -4,7 +4,7 @@
 
 For data already collected, published or not, that has little or no metadata: upload the data file and, if there is
 one, the paper or report, review HuMeta's proposals for every column, and download the metadata package. New constructs, instruments
-and scales can then be suggested to the HuMeta Library. The engine is oem.published; nothing leaves the session
+and scales can then be suggested to the HuMeta library catalogue. The engine is oem.published; nothing leaves the session
 except a Library suggestion, which carries metadata only.
 """
 
@@ -93,7 +93,7 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
 def _notes() -> None:
     st.markdown("Use this module for any study whose data are already collected: **published or not**, including "
                 "finished studies still being written up and theses. Anything new (constructs, instruments, scales) "
-                "can go to the HuMeta Library for review in the last step.")
+                "can go to the HuMeta library catalogue for review in the last step.")
     st.markdown("🔒 **Your files stay in this session.** HuMeta doesn't store them or send them anywhere. A Library "
                 "suggestion (the last step, optional) carries metadata only: names, labels, item wording, and counts.")
     _what_you_need()
@@ -269,7 +269,7 @@ def _steps(flow: StepFlow, publish_disabled: bool, publish_hint: str | None) -> 
             cols = st.columns(len(PD.FILE_GROUPS))
             for col, (heading, line, names) in zip(cols, PD.FILE_GROUPS):
                 col.markdown(f"**{heading}**  \n{line}\n\n" + "\n".join(f"* `{n}`" for n in names))
-            st.caption("📌 `humeta.json` makes your data set's card in the HuMeta Library: how the data were collected, who "
+            st.caption("📌 `humeta.json` makes your data set's card in the HuMeta library catalogue: how the data were collected, who "
                        "took part, and how to use them responsibly. Without it, the card shows only the data dictionary.")
             with st.expander("What each file is"):
                 st.markdown("\n".join(f"* `{n}` · **{PD.WHAT_TO_DO.get(n, '')}.** {w}" for n, w in PD.WHAT_YOU_GET))
@@ -327,7 +327,7 @@ STEPS = [  # Step(title, short name, why it matters, what's needed to go on)
      ""),
     Step("Check and download", "Download", "Your metadata files, ready to share with your data.",
      "Fix the list above to go on. (Step 6 is optional.)"),
-    Step("Add to the HuMeta Library (optional)", "Library",
+    Step("Add to the HuMeta library catalogue (optional)", "Library",
      "Share what's new (constructs, instruments, answer options) so others can reuse them and studies get linked.",
      ""),
 ]
@@ -470,15 +470,15 @@ def _card_banner() -> None:
 
 
 def _card_preview(files: dict[str, bytes]) -> None:
-    """Step 5: how the data set will look in the HuMeta Library, from the files just made."""
+    """Step 5: how the data set will look in the HuMeta library catalogue, from the files just made."""
     p, lib = _profile(), library()
     record = json.loads(files["humeta.json"])
     label = lambda vocab, term: p.label(vocab, term) if term else ""  # noqa: E731
     html = DC.preview_html(record, files["data-dictionary.csv"].decode("utf-8"), files.get("README.md", b"").decode("utf-8"),
                            label, lambda cid: (lib.constructs.get(cid) or {}).get("label", cid),
                            flag="Made-up example" if st.session_state.get(K + "example") else "")
-    with st.expander("👀 Preview: how your data set will look in the HuMeta Library", expanded=True):
-        st.caption("Once you deposit these files in the STEMEd+ Data collection, the HuMeta Library shows this card "
+    with st.expander("👀 Preview: how your data set will look in the HuMeta library catalogue", expanded=True):
+        st.caption("Once you deposit these files in the STEMEd+ Data collection, the HuMeta library catalogue shows this card "
                    "(updated each morning). Anything missing is listed at the end, with the step that fills it in.")
         st.html(html)
 
@@ -598,7 +598,7 @@ def _study_form(facts: dict, n_rows: int, meta: dict | None = None) -> dict:
                            format_func=lambda t: p.label("participant_role", t), key=K + "roles")
     population = st.text_input("Who took part, in a sentence", key=K + "pop",
                                placeholder="For example: 212 first-year students in two introductory geology courses",
-                               help="Shown on your data card in the HuMeta Library, under Who took part.")
+                               help="Shown on your data card in the HuMeta library catalogue, under Who took part.")
     designs = st.multiselect("Study design", [t["id"] for t in p.vocab("study_design")],
                              format_func=lambda t: p.label("study_design", t), key=K + "designs",
                              placeholder="For example: cross-sectional, pre/post, qualitative")
@@ -694,7 +694,7 @@ def _groups_and_scales(rows: list[dict], study: dict, lib) -> None:
         if r["construct"] and r["construct"] != "Standard variable" and r["construct"] not in groups:
             groups.append(r["construct"])
     shared_ids = [None] + sorted(lib.constructs, key=lambda c: lib.constructs[c]["label"])
-    with st.expander(f"Link your {len(groups)} construct(s) to the HuMeta Library", expanded=True):
+    with st.expander(f"Link your {len(groups)} construct(s) to the HuMeta library catalogue", expanded=True):
         st.caption("Link each construct: **studies that "
                    "link the same Library construct are connected, even when they used different instruments**, and "
                    "studies that link the same instrument are connected more closely still. HuMeta pre-selects a match "
@@ -785,7 +785,7 @@ def _suggest_additions(rows, study, lib, publish_disabled, publish_hint) -> None
         return
     st.markdown(f"This dataset could add **{len(rec['constructs'])} construct(s)**, "
                 f"**{len(rec['instruments'])} instrument(s)** with their items, and **{len(rec['scales'])} rating "
-                "scale(s)** to the HuMeta Library, so the next researcher can reuse them. Library maintainers review "
+                "scale(s)** to the HuMeta library catalogue, so the next researcher can reuse them. Library maintainers review "
                 "every suggestion before anything is added. Name a **source** for items in Step 4 to include them "
                 "as an instrument.")
     with st.expander("What would be sent"):
@@ -794,7 +794,7 @@ def _suggest_additions(rows, study, lib, publish_disabled, publish_hint) -> None
     with st.form(K + "additions"):
         given = render_credit_fields(K + "additions")
         ok = st.checkbox("I confirm this contains no data and no confidential information, and may be published.")
-        sent = st.form_submit_button("Send to the HuMeta Library for review", disabled=publish_disabled, help=publish_hint)
+        sent = st.form_submit_button("Send to the HuMeta library catalogue for review", disabled=publish_disabled, help=publish_hint)
     if sent:
         rec["credit"] = given
         issues = credit.credit_problems(given) + ([] if ok else ["Tick the confirmation box."])
@@ -870,7 +870,7 @@ def _contribute_instrument(rows, study, lib, publish_disabled, publish_hint) -> 
                 f"[{CI.LICENSE}]({CI.LICENSE_URL}). **Sections from published instruments** are recorded as links to "
                 "those instruments, never copied, which is how studies that used the same published instrument are "
                 "linked. Maintainers review every contribution.")
-    if not st.toggle("Add my instrument to the HuMeta Library", key=K + "contribute"):
+    if not st.toggle("Add my instrument to the HuMeta library catalogue", key=K + "contribute"):
         return
     c1, c2 = st.columns([3, 1])
     name = c1.text_input("Instrument name *", key=K + "ci_name", placeholder="The instrument's name")
@@ -938,7 +938,7 @@ def _contribute_instrument(rows, study, lib, publish_disabled, publish_hint) -> 
         given = render_credit_fields(K + "ci")
         ok = st.checkbox(f"My team wrote the sections marked as ours, and I license their wording {CI.LICENSE}. The "
                          "rest is linked, not copied. Nothing here identifies a participant.")
-        sent = st.form_submit_button("Send the instrument to the HuMeta Library for review", disabled=publish_disabled,
+        sent = st.form_submit_button("Send the instrument to the HuMeta library catalogue for review", disabled=publish_disabled,
                                      help=publish_hint)
     if sent:
         rec["credit"] = given

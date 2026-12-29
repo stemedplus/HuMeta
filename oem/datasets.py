@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Datasets in the STEMEd+ Commons Library, and how a study connects to them.
 
-Research data are deposited in the STEMEd+ Commons Library's Data collection, not in the portal. The HuMeta Library website reads that
+Research data are deposited in the STEMEd+ Commons Library's Data collection, not in the portal. The HuMeta library catalogue website reads that
 collection daily and publishes an index, ``data/datasets.json``, linking each
 deposit to the instruments, constructs, and theories it used (built by
 humeta-library's ``scripts/fetch_datasets.py``). This module:
@@ -38,7 +38,7 @@ PROFILE_HELPER_URL = "https://stemedplus.github.io/stemed-start-here/profile-hel
 #: Publisher on STEMEd+ Commons Library DOIs (registered by Knowledge Commons, the platform STEMEd+ Commons runs
 #: on), used when a registered study has none recorded
 KC_PUBLISHER = "Knowledge Commons"
-#: The index the HuMeta Library website publishes
+#: The index the HuMeta library catalogue website publishes
 DATASET_INDEX_URL = LIBRARY_SITE_URL + "data/datasets.json"
 #: Shown by Module 4 and in Module 7's START-HERE.md: how to restrict data and still keep the description public
 RESTRICTED_DATA_TITLE = "Restricting your data? Keep the description public"
@@ -153,5 +153,5 @@ def related(index: dict | None, record: dict | None, limit: int = 25) -> list[Ma
 
 
 def dataset_page(dataset: dict) -> str:
-    """The dataset's page on the HuMeta Library website."""
+    """The dataset's page on the HuMeta library catalogue website."""
     return f"{DATASETS_PAGE_URL}{dataset['id']}/"

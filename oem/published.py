@@ -13,7 +13,7 @@ the paper or report. HuMeta then:
 3. lets the researcher review and correct every proposal (Module 7 shows them as a table);
 4. builds the metadata package (:func:`build_package`): the HuMeta study record, the variable plan, the codebook,
    DDI-Codebook XML, DataCite metadata, a crosswalk from the original columns, a data dictionary, and a README;
-5. gathers what is new to the HuMeta Library (:func:`library_additions`): constructs, instruments with their items,
+5. gathers what is new to the HuMeta library catalogue (:func:`library_additions`): constructs, instruments with their items,
    and response scales, sent as one reviewed suggestion.
 
 Everything is rule-based: nothing is sent anywhere, and the data rows never leave the session. Only metadata (names,
@@ -92,7 +92,7 @@ UPLOAD_FILES = FILE_GROUPS[0][2]
 WHAT_TO_DO = {
     "README.md": "Upload it with your data",
     "data-dictionary.csv": "Open it, check it, and upload it with your data",
-    "humeta.json": "Upload it with your data; it makes your card in the HuMeta Library",
+    "humeta.json": "Upload it with your data; it makes your card in the HuMeta library catalogue",
     "ddi-codebook.xml": "Upload it with your data; no need to open it",
     "codebook.csv / codebook.json": "Upload too if you like",
     "crosswalk.csv": "Upload too if you like",
@@ -106,7 +106,7 @@ WHAT_YOU_GET = [
     ("data-dictionary.csv", "One row per column: original name, HuMeta name, label, construct, type, values, item "
                             "wording, sensitivity, and notes. Opens in Excel. Start here."),
     ("humeta.json", "The HuMeta description of the data set: design, who took part, constructs, ethics and sharing, and "
-                    "links to the paper. The HuMeta Library reads it to make the data set's card (how the data were "
+                    "links to the paper. The HuMeta library catalogue reads it to make the data set's card (how the data were "
                     "collected, who took part, how to use them responsibly), and Module 7 reads it back when you update "
                     "the card."),
     ("ddi-codebook.xml", "Variable-level metadata (DDI-Codebook 2.5) that data archives and catalogs read."),
@@ -1228,7 +1228,7 @@ def next_steps(rec: dict) -> list[tuple[str, str]]:
              "shows a newer version exists. Upload the new data file with these four files. " if in_commons else
              "If you can edit that record, add the new data there as a new version; otherwise start a new deposit "
              "(below) and link it to the old one in the record's form. ") if previous else "")
-         + "The four: `README.md` and `data-dictionary.csv` (what people read), `humeta.json` (what the HuMeta Library "
+         + "The four: `README.md` and `data-dictionary.csv` (what people read), `humeta.json` (what the HuMeta library catalogue "
          "reads to make your data set's card: without it, the card can't say how the data were collected, who took "
          "part, or how to use them responsibly), and `ddi-codebook.xml` (what data archives read). "
          f"Already deposited? On {record}, add the four files. On Knowledge "
@@ -1248,12 +1248,12 @@ def next_steps(rec: dict) -> list[tuple[str, str]]:
             + " (the New version button adds this link for you). " if previous else "")
          + ("Under **Keywords**, add these exactly; they link your data to other studies of the same constructs and "
             "instruments in HuMeta: " + ", ".join(f"`{k}`" for k in keywords) + "." if keywords
-            else "Tip: linking a construct to a HuMeta Library construct (Step 4) gives you HuMeta keywords that connect "
+            else "Tip: linking a construct to a HuMeta library catalogue construct (Step 4) gives you HuMeta keywords that connect "
                  "your data to other studies of it.")),
         ("Put it in the STEMEd+ Commons Library",
          f"If the record isn't in the [STEMEd+ Data collection]({datasets.DATA_COLLECTION_URL}) yet, submit it to the "
          "collection from the record's page. By the next morning, your data set has a card in the "
-         f"[HuMeta Library]({datasets.DATASETS_PAGE_URL}), Module 6 lists it beside related datasets, and each of your "
+         f"[HuMeta library catalogue]({datasets.DATASETS_PAGE_URL}), Module 6 lists it beside related datasets, and each of your "
          "variables appears in the HuMeta variable catalog, where researchers looking for them can find your data. "
          "To change the card later, use its **Update this card in HuMeta** link."),
         ("The other files",
@@ -1276,7 +1276,7 @@ def start_here(rec: dict) -> str:
 
 # ------------------------------------------------------------------ new to the Library
 def library_additions(rows: list[dict], study: dict, lib: Library | None = None) -> dict:
-    """What this dataset could add to the HuMeta Library, as one suggestion file for maintainers to review.
+    """What this dataset could add to the HuMeta library catalogue, as one suggestion file for maintainers to review.
 
     * constructs: the dataset's own constructs (not linked to a shared construct), with definitions;
     * instruments: each source scale named in the review table, with its items' wording and response scale;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Julie C. Libarkin
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Refresh library/, the portal's snapshot of the HuMeta Instrument Library.
+"""Refresh library/, the portal's snapshot of the HuMeta library catalogue.
 
 The library lives in https://github.com/stemedplus/humeta-library. Its website
 publishes the library's files as data/library.tar.gz, described by

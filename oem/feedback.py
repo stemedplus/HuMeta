@@ -96,7 +96,7 @@ def build_issue(kind: str, page: str, message: str, name: str | None = None, fie
         lines.append(f"* **Tester's field:** {_one_line(field, 120)}")
     if credit is not None:
         lines.append("* " + credit_line(credit))
-        lines.append("  _If this feedback leads to a fix, close the issue as completed: the HuMeta Library website "
+        lines.append("  _If this feedback leads to a fix, close the issue as completed: the HuMeta library catalogue website "
                      "then lists the tester on its Contributors page (only if they agreed)._")
     lines += ["", "#### Feedback", "", message.strip(), "", "---",
               "_Filed by the app's feedback box. The tester did not need a GitHub account; reply here and "

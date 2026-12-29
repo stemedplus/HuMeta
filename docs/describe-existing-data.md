@@ -32,7 +32,7 @@ anywhere.
 
 You first **check the groups**: one row per group of columns (for example, columns E–S, the options for "Why do you do these activities?"), where you give the group a clear name and the question participants were asked; every column in it gets both. Then you **check every row** in a table: rename variables, fix labels, group
 columns into the constructs your paper uses, add item wording and the source
-scale, and untick columns you won't share. You also define each construct and link it to the HuMeta Library:
+scale, and untick columns you won't share. You also define each construct and link it to the HuMeta library catalogue:
 
 * **Same as a Library construct?** HuMeta pre-selects one when your group name
   matches a Library construct's name or synonym ("Belonging" → Sense of
@@ -66,7 +66,7 @@ Module 6 and on the Library website, even before the instrument is added. When
 it is added, its Library record takes over the link automatically.
 
 Each link becomes a keyword for your deposit (`humeta:construct:...`,
-`humeta:instrument:...`), which is how the HuMeta Library and Module 6 find
+`humeta:instrument:...`), which is how the HuMeta library catalogue and Module 6 find
 related data. You also name the points
 of each rating scale (for example 1 = Strongly agree ... 4 = Strongly disagree).
 
@@ -81,7 +81,7 @@ A .zip of metadata files, in three groups. Step 5 shows the same groups next to 
 |---|---|
 | `README.md` | The data described in words: files, variables by construct, scoring, anything still to confirm, privacy notes. |
 | `data-dictionary.csv` | One row per column: original header, HuMeta name, label, construct, type, values, item wording, sensitivity, notes. Opens in Excel. |
-| `humeta.json` | The HuMeta description of the data set: design, who took part, constructs, ethics and sharing. The HuMeta Library reads it to make the data set's card, and Module 7 reads it back when you update the card. |
+| `humeta.json` | The HuMeta description of the data set: design, who took part, constructs, ethics and sharing. The HuMeta library catalogue reads it to make the data set's card, and Module 7 reads it back when you update the card. |
 | `ddi-codebook.xml` | Variable-level metadata (DDI-Codebook 2.5) for data archives and catalogs. |
 
 **Upload too, if you like.** Useful to anyone re-analyzing the data; not needed for the Library card.
@@ -142,11 +142,11 @@ with your DOIs and HuMeta keywords filled in.
    `datacite.json`/`.xml` are for repositories that take DataCite metadata.
    ICPSR, Dataverse and OSF accept `ddi-codebook.xml` as documentation.
 
-## Adding to the HuMeta Library
+## Adding to the HuMeta library catalogue
 
 The last step is optional. Constructs that are new to the Library, the
 published scales your items came from (with their items and response scale),
-new rating scales, and your variable names can be sent to the HuMeta Library as
+new rating scales, and your variable names can be sent to the HuMeta library catalogue as
 one suggestion. Library maintainers review it before anything is added, and
 you are credited on the Contributors page. The suggestion carries metadata
 only: no data. Item wording is added to the Library only where the scale's
@@ -156,11 +156,11 @@ license allows it.
 
 Rules, not AI: column types come from the values, names from the headers
 (`oem.naming`), item wording from matching header words to sentences in the
-paper, and standard variables from the HuMeta Library. Code: `oem/published.py`
+paper, and standard variables from the HuMeta library catalogue. Code: `oem/published.py`
 (engine) and `oem/app/pages/published_data.py` (page); tests in
 `tests/test_published.py`.
 
-## Adding your instrument to the HuMeta Library
+## Adding your instrument to the HuMeta library catalogue
 
 Step 6b, optional. Share the survey, interview protocol, or coding scheme you
 used, so others can find, reuse, and cite it, and so studies that use it get

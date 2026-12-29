@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Julie C. Libarkin
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Data cards: how a deposit looks in the HuMeta Library, and how to pick up its description again.
+"""Data cards: how a deposit looks in the HuMeta library catalogue, and how to pick up its description again.
 
-The HuMeta Library website shows every deposit in the STEMEd+ Data collection as a *data card* (humeta-library's
+The HuMeta library catalogue website shows every deposit in the STEMEd+ Data collection as a *data card* (humeta-library's
 ``scripts/build_site.py``), built from the deposit's own public metadata files: ``humeta.json``, the data dictionary,
 and the README that Module 7 writes. This module holds what the website and the portal share:
 
@@ -267,7 +267,7 @@ font-size:.75rem;font-weight:700;background:rgba(214,140,0,.18)}
 
 
 def preview_html(record: dict, dictionary_text: str, readme: str, label, construct_label=None, flag: str = "") -> str:
-    """How the deposit will look in the HuMeta Library: its data card, from the files Module 7 made.
+    """How the deposit will look in the HuMeta library catalogue: its data card, from the files Module 7 made.
     ``label(vocabulary, term id)`` gives a term's label; ``construct_label(id)`` a shared construct's name."""
     res = (record or {}).get("resource") or {}
     study = (record or {}).get("study") or {}

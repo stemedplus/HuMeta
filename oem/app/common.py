@@ -159,7 +159,7 @@ def _switch_to_published_library() -> str:
 
 
 def use_published_library() -> None:
-    """Read the instrument library the HuMeta Library website publishes (checked at most hourly).
+    """Read the instrument library the HuMeta library catalogue website publishes (checked at most hourly).
 
     If it can't be reached, the app keeps the last good copy, or the snapshot in library/.
     """
@@ -347,7 +347,7 @@ value_propositions = [
             "Upload the data (CSV or Excel) and, if you have one, the paper or report (PDF). Nothing is stored or sent anywhere.",
             "HuMeta proposes metadata for every column, using the item wording it finds; you check each one.",
             "Download a data dictionary, README, DDI codebook, DataCite metadata, and HuMeta record.",
-            "Send new constructs, instruments, and scales to the HuMeta Library for review, with credit.",
+            "Send new constructs, instruments, and scales to the HuMeta library catalogue for review, with credit.",
         ],
     ),
 ]
@@ -356,7 +356,7 @@ ALLOWED_PR_FOLDERS = ("suggestions/frameworks/", "suggestions/instruments/", "su
                       "suggestions/analyses/", "suggestions/additions/",
                       "suggestions/contributed-instruments/",
                       "published/study_summaries/")
-#: Folders that live in the HuMeta Instrument Library's repository rather than this one
+#: Folders that live in the HuMeta library catalogue's repository rather than this one
 LIBRARY_PR_FOLDERS = ("suggestions/frameworks/", "suggestions/instruments/", "suggestions/corrections/",
                       "suggestions/additions/", "suggestions/contributed-instruments/")
 
@@ -430,7 +430,7 @@ def open_review_pull_request(
         if not files and not delete_paths:
             return "❌ Nothing to submit."
 
-        # Library recommendations go to the HuMeta Instrument Library's repository; analysis
+        # Library recommendations go to the HuMeta library catalogue's repository; analysis
         # recommendations and published study summaries and datasets go to the portal's own repository.
         paths = [*files, *delete_paths]
         to_library = all(path.startswith(LIBRARY_PR_FOLDERS) for path in paths)
@@ -614,7 +614,7 @@ def render_beta_banner() -> None:
 
 NO_CODING_ISSUES = {  # the "no coding needed" label in each repository
     "HuMeta": "https://github.com/stemedplus/HuMeta/issues?q=is%3Aopen+label%3A%22no+coding+needed%22",
-    "HuMeta Library": "https://github.com/stemedplus/humeta-library/issues?q=is%3Aopen+label%3A%22no+coding+needed%22",
+    "HuMeta library catalogue": "https://github.com/stemedplus/humeta-library/issues?q=is%3Aopen+label%3A%22no+coding+needed%22",
 }
 
 
@@ -646,8 +646,8 @@ def render_help_box() -> None:
                     "- [Check one fact against a paper](https://github.com/stemedplus/humeta-library/issues/29)\n"
                     "- [Improve the questions for education studies](https://github.com/stemedplus/HuMeta/issues/135)\n"
                     "- [Spot one design problem on a page](https://github.com/stemedplus/HuMeta/issues/138)")
-        st.markdown("All tasks: [HuMeta](" + NO_CODING_ISSUES["HuMeta"] + ") · [HuMeta Library]("
-                    + NO_CODING_ISSUES["HuMeta Library"] + "). Everyone who helps is credited, if they like, on the "
+        st.markdown("All tasks: [HuMeta](" + NO_CODING_ISSUES["HuMeta"] + ") · [HuMeta library catalogue]("
+                    + NO_CODING_ISSUES["HuMeta library catalogue"] + "). Everyone who helps is credited, if they like, on the "
                     "[Contributors page](https://stemedplus.github.io/humeta-library/contributors/).")
 
 

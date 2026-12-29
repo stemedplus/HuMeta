@@ -3,7 +3,7 @@
 """A readable PDF of a study profile, to deposit with ``humeta.json`` when registering a study.
 
 The PDF is for people (reviewers, readers of the registration); ``humeta.json`` is for machines
-(the HuMeta Library and other tools). Both come from the same record. Nothing here imports Streamlit.
+(the HuMeta library catalogue and other tools). Both come from the same record. Nothing here imports Streamlit.
 """
 from __future__ import annotations
 

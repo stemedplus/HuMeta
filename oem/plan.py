@@ -590,7 +590,7 @@ def measure_groups(lib: Library, plan: dict) -> list[dict]:
                                            f"https://doi.org/{m['doi']}" if m.get("doi") else ""] if x)
             variables = [codebook.Variable(
                 name=name, label=f"{title} (scale score)", data_type="numeric", construct_ids=shared,
-                notes=notes + f"; published instrument not in the HuMeta Library: {title}"
+                notes=notes + f"; published instrument not in the HuMeta library catalogue: {title}"
                 + (f" ({source})" if source else "") + ". Item-level variables can be added as researcher-written "
                 "questions if you record items.",
                 metadata_code=metacode.join(c_code, m_code, target),

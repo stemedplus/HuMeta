@@ -34,7 +34,7 @@ analyses without an account.
   name of the module or action and a random number made fresh for your browser
   session, so one visit is counted once. It never carries your data, file
   names, study titles, email address, sign-in details, IP address, or browser
-  details, and it uses no cookies. The HuMeta Library website counts page
+  details, and it uses no cookies. The HuMeta library catalogue website counts page
   visits with GoatCounter in the same cookie-free way.
 * **We do not use advertising or tracking tools**, and we do not sell or share
   information about you.
@@ -79,7 +79,7 @@ may remain. Do not include confidential study details or participant
 information.
 
 **Credit.** Recommendation forms and the feedback box ask whether to credit you on the
-[Contributors page](https://stemedplus.github.io/humeta-library/contributors/) of the HuMeta Library
+[Contributors page](https://stemedplus.github.io/humeta-library/contributors/) of the HuMeta library catalogue
 website. If you say yes, the page shows the name you give, your ORCID iD if you give one, and what you
 contributed (feedback is credited once it leads to a fix). If you say no, your submission keeps no
 name for credit. To be removed from the page later, open an issue or use the feedback box.
@@ -102,7 +102,7 @@ the information they handle:
 * **Google** and **ORCID** handle sign-in, whichever you choose. See the [Google Privacy Policy](https://policies.google.com/privacy) and the [ORCID Privacy Policy](https://info.orcid.org/privacy-policy/).
 * **GoatCounter** receives the anonymous counts described above. See the
   [GoatCounter privacy policy](https://www.goatcounter.com/help/privacy).
-* **GitHub** hosts submissions, the code, and the HuMeta Library website the
+* **GitHub** hosts submissions, the code, and the HuMeta library catalogue website the
   portal reads. If you ask for email updates, they are sent from the STEMEd+ email account through its
   email provider. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 

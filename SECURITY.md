@@ -34,7 +34,7 @@ Only the current `main` branch and the deployed app are supported.
 
 This policy covers the HuMeta Portal (this repository and the deployed app),
 the HuMeta profile ([humeta-profile](https://github.com/stemedplus/humeta-profile)),
-and the HuMeta Library ([humeta-library](https://github.com/stemedplus/humeta-library)
+and the HuMeta library catalogue ([humeta-library](https://github.com/stemedplus/humeta-library)
 and its website). All three are run by STEMEd+ Commons in the
 [stemedplus](https://github.com/stemedplus) GitHub organization (see
 [GOVERNANCE.md](GOVERNANCE.md)), and each accepts private vulnerability reports.

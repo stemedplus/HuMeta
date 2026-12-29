@@ -65,7 +65,7 @@ TERMS: dict[str, tuple[str, str, str]] = {
     "template": ("Measures template", "",
                  "HuMeta's Excel file for describing your measures on your own computer: a *Measures* sheet (one row "
                  "per measure) and an *Items* sheet (one row per column). Upload it back to HuMeta when it's filled in."),
-    "library": ("HuMeta Library", "",
+    "library": ("HuMeta library catalogue", "",
                 "A shared, reviewed list of constructs, instruments, and answer options. Linking to it connects your "
                 "study to others that measured the same thing."),
     "readme": ("README", "",

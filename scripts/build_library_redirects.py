@@ -8,7 +8,7 @@ The site is https://stemedplus.github.io/HuMeta/. It holds:
 * ``privacy/`` and ``terms/``: the HuMeta Portal's privacy policy and terms of
   service, from PRIVACY.md and TERMS.md (linked from the app and from its
   Google sign-in screen).
-* Forwarding for the HuMeta Library website's old address, described below.
+* Forwarding for the HuMeta library catalogue website's old address, described below.
 
 The website moved from https://stemedplus.github.io/HuMeta/ to
 https://stemedplus.github.io/humeta-library/ when the library got its own
@@ -83,14 +83,14 @@ def page(target: str) -> str:
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The HuMeta Library has moved</title>
+<title>The HuMeta library catalogue has moved</title>
 <link rel="canonical" href="{t}">
 <meta http-equiv="refresh" content="0; url={t}">
 <meta name="robots" content="noindex">
 <script>location.replace({target!r} + location.search + location.hash);</script>
 </head>
 <body>
-<p>The HuMeta Library has moved to <a href="{t}">{t}</a>.</p>
+<p>The HuMeta library catalogue has moved to <a href="{t}">{t}</a>.</p>
 </body>
 </html>
 """
@@ -102,7 +102,7 @@ def not_found_page() -> str:
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The HuMeta Library has moved</title>
+<title>The HuMeta library catalogue has moved</title>
 <meta name="robots" content="noindex">
 <script>
   var path = location.pathname;
@@ -111,7 +111,7 @@ def not_found_page() -> str:
 </script>
 </head>
 <body>
-<p>The HuMeta Library has moved to <a href="{escape(new)}">{escape(new)}</a>.</p>
+<p>The HuMeta library catalogue has moved to <a href="{escape(new)}">{escape(new)}</a>.</p>
 </body>
 </html>
 """

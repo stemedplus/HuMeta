@@ -3,7 +3,7 @@
 """Module 6: Find Related Data.
 
 Datasets deposited in the STEMEd+ Commons Library that share instruments, constructs,
-or theories with your study, from the index the HuMeta Library website
+or theories with your study, from the index the HuMeta library catalogue website
 publishes daily; plus the study summaries researchers have shared.
 """
 
@@ -65,7 +65,7 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
     with tab_related:
         record = current_record()
         if index is None:
-            st.warning("Can't reach the HuMeta Library's dataset list right now. Try again later, or "
+            st.warning("Can't reach the HuMeta library catalogue's dataset list right now. Try again later, or "
                        f"[browse the datasets]({D.DATASETS_PAGE_URL}) directly.")
         elif record is None:
             st.info("Describe your study in Module 1 and add the constructs and instruments you used (Module 3) to find "
@@ -105,7 +105,7 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
                     "Instruments": ", ".join((lib.instruments.get(i) or {}).get("name", i) for i in d.get("instruments") or []),
                     "Page": D.dataset_page(d),
                 } for d in rows]), use_container_width=True, hide_index=True,
-                    column_config={"Page": st.column_config.LinkColumn("HuMeta Library page", display_text="Open")})
+                    column_config={"Page": st.column_config.LinkColumn("HuMeta library catalogue page", display_text="Open")})
             if index.get("fetched"):
                 st.caption(f"From the STEMEd+ Commons Library, checked {index['fetched']}.")
         st.button("How to deposit your data (Module 4)", key="m6_to_m4", on_click=navigate_to_module,
@@ -152,7 +152,7 @@ def _find_variables() -> None:
                 "(say, every sense-of-belonging item, plus age) and get a **data request list**: which datasets to get, "
                 "where, which columns to take from each, how to cite them, and where studies aren't directly comparable. "
                 f"The catalog holds descriptions only; the data stay in the STEMEd+ Commons Library. Also on the "
-                f"[HuMeta Library website]({D.VARIABLES_PAGE_URL}).")
+                f"[HuMeta library catalogue website]({D.VARIABLES_PAGE_URL}).")
     cat = _catalog()
     if cat is None:
         st.warning(f"Can't reach the variable catalog right now. [Open it on the Library website]({D.VARIABLES_PAGE_URL}).")

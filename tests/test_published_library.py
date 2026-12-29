@@ -1,6 +1,6 @@
 # Copyright (C) 2026 Julie C. Libarkin
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""The portal reads the library the HuMeta Library website publishes, and falls back safely."""
+"""The portal reads the library the HuMeta library catalogue website publishes, and falls back safely."""
 from __future__ import annotations
 
 import gzip

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """The HuMeta variable catalog: every described variable in the STEMEd+ Data collection, and data request lists.
 
-The catalog holds **metadata only**: no data. The HuMeta Library website builds it every day from the public
+The catalog holds **metadata only**: no data. The HuMeta library catalogue website builds it every day from the public
 deposits in the STEMEd+ Commons Library's Data collection (``scripts/fetch_datasets.py`` there reads each deposit's
 public ``data-dictionary.csv`` or ``codebook.csv`` and its ``humeta.json``), and publishes it as
 ``data/variables.json``. The Library's *Find variables* page and Module 6 of the HuMeta Portal read it.

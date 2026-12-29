@@ -4,7 +4,7 @@ Thank you for helping build shared infrastructure for research in education, the
 You do not need to be a programmer to contribute: researchers who add or check
 instrument records are as important as people who write code. **No coding?** Start at
 [humeta.streamlit.app/?help](https://humeta.streamlit.app/?help) or pick a task labelled
-[`no coding needed`](https://github.com/stemedplus/HuMeta/issues?q=is%3Aopen+label%3A%22no+coding+needed%22) ([in the HuMeta Library too](https://github.com/stemedplus/humeta-library/issues?q=is%3Aopen+label%3A%22no+coding+needed%22)): 5–45 minutes each, most with no GitHub account.
+[`no coding needed`](https://github.com/stemedplus/HuMeta/issues?q=is%3Aopen+label%3A%22no+coding+needed%22) ([in the HuMeta library catalogue too](https://github.com/stemedplus/humeta-library/issues?q=is%3Aopen+label%3A%22no+coding+needed%22)): 5–45 minutes each, most with no GitHub account.
 
 By participating you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -18,7 +18,7 @@ By participating you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 | A user | Try the app on a real study plan and [open an issue](../../issues/new/choose) describing what got in the way |
 
 **You get credit, with or without GitHub.** Recommendations made in the portal, corrections, and feedback
-that leads to a fix are credited, if you agree, on the HuMeta Library website's
+that leads to a fix are credited, if you agree, on the HuMeta library catalogue website's
 [Contributors page](https://stemedplus.github.io/humeta-library/contributors/), with your ORCID iD if you give
 one. On GitHub, tick **List me on the HuMeta Contributors page** in your pull request or report: you are added
 automatically once it is merged or fixed, and unticking it later takes you off. Reviews, workshop testing, and
@@ -53,7 +53,7 @@ ruff check --select F,E9 openscience.py oem tests scripts
   `codebook.py`, `vocab.py`). Put new logic here and test it in `tests/`.
 * `oem/app/pages/` holds one file per app module, each with a `render()`
   function. Keep pages thin: they should collect input and call into `oem/`.
-* `library/` is a snapshot of the published [HuMeta Instrument Library](https://github.com/stemedplus/humeta-library); change the library there.
+* `library/` is a snapshot of the published [HuMeta library catalogue](https://github.com/stemedplus/humeta-library); change the library there.
 
 ## Pull request workflow
 
@@ -118,7 +118,7 @@ The easiest way is in the app: **Module 2 → Suggest to the library**, then cho
 a theory or framework, an instrument, or a correction. You sign in, fill in a
 short structured form, and the app opens a pull request for review. You don't
 need a GitHub account. The pull request opens in the
-[HuMeta Instrument Library](https://github.com/stemedplus/humeta-library) (analysis
+[HuMeta library catalogue](https://github.com/stemedplus/humeta-library) (analysis
 recommendations open here, in `suggestions/analyses/`). People who use GitHub
 can use the library's issue forms instead, from the
 [Library website's Recommend page](https://stemedplus.github.io/humeta-library/recommend/).

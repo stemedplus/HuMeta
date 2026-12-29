@@ -38,7 +38,7 @@ published openly on GitHub for review, as described in the
 privacy policy. By submitting, you agree that they may be published and
 reused under these licenses:
 
-* contributions to the HuMeta Instrument Library and the HuMeta profile:
+* contributions to the HuMeta library catalogue and the HuMeta profile:
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/);
 * study summaries, feedback, and analysis recommendations: published in the
   HuMeta repository, where anyone may view, copy, and reuse them with

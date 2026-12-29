@@ -75,7 +75,7 @@ def record_evidence(lib: Library, record: dict) -> list[str]:
 #: The STEMEd+ Commons Library files instruments as Text document > Other, which maps to DataCite Text; DataCite's own "Instrument"
 #: type is for the physical device instance, so it does not fit questionnaires, tests, or protocols.
 RESOURCE_TYPE_GENERAL = "Text"
-PUBLISHER = "HuMeta Instrument Library"
+PUBLISHER = "HuMeta library catalogue"
 INSTRUMENT_SUBJECTS = (  # (record field, HuMeta vocabulary, DataCite subject scheme)
     ("education_levels", "education_level", "HuMeta Education Levels"),
     ("settings", "learning_environment", "HuMeta Learning Environments"),

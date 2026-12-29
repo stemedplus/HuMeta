@@ -1,6 +1,6 @@
 # Copyright (C) 2026 Julie C. Libarkin
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Contribute an instrument to the HuMeta Library: the survey, protocol, or coding scheme a study used.
+"""Contribute an instrument to the HuMeta library catalogue: the survey, protocol, or coding scheme a study used.
 
 Module 7 already knows the instrument's structure from the researcher's review: its groups (questions, scales, code
 groups), the wording, the response options, and which groups come from published instruments. This module turns that

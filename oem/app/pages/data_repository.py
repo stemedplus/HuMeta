@@ -5,7 +5,7 @@
 Data are deposited in the STEMEd+ Commons Library's Data collection,
 which gives each deposit a DOI and handles access. This module gets a
 researcher ready: their HuMeta profile (humeta.json) to attach, and the HuMeta
-keywords that link the deposit to the HuMeta Library. The portal itself never
+keywords that link the deposit to the HuMeta library catalogue. The portal itself never
 receives or stores datasets.
 """
 
@@ -28,7 +28,7 @@ from oem.app.profile_form import LICENSE_URLS, LICENSES, current_record, library
 
 STEPS = [
     Step("Check your study profile", "Check",
-         "Your deposit is linked to the HuMeta Library through the surveys, ideas, and theories your profile names."),
+         "Your deposit is linked to the HuMeta library catalogue through the surveys, ideas, and theories your profile names."),
     Step("Choose a license", "License", "What others may do with your data. Choose the same license in the deposit "
          "form."),
     Step("Download your HuMeta profile", "File",
@@ -36,7 +36,7 @@ STEPS = [
     Step("Deposit your data", "Deposit",
          "Upload your files to the STEMEd+ Commons Library, which gives the data set a DOI and handles access."),
     Step("Add the HuMeta keywords", "Keywords",
-         "Keywords that link your deposit to the HuMeta Library, even if its files are restricted."),
+         "Keywords that link your deposit to the HuMeta library catalogue, even if its files are restricted."),
     Step("See it linked", "Linked", "Where your data set shows up once it's in."),
 ]
 
@@ -74,7 +74,7 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
     with flow.step(1):
         if not (links["instruments"] or links["constructs"] or links["frameworks"]):
             st.warning("Your profile doesn't name any instruments, constructs, or theories yet, so your deposit won't link "
-                       "to the HuMeta Library. Add constructs and instruments in Module 3 (and theories in Module 2).")
+                       "to the HuMeta library catalogue. Add constructs and instruments in Module 3 (and theories in Module 2).")
             st.button("Go to 3. Check, Register & Export", key="m4_to_m3", on_click=navigate_to_module,
                       args=("3. Check, Register & Export",))
         else:
@@ -129,13 +129,13 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
     with flow.step(5):
         if keywords:
             st.write("In the deposit form's **Keywords** (subjects) field, add each of these exactly. They link your deposit to "
-                     "the HuMeta Library, even if its files are restricted.")
+                     "the HuMeta library catalogue, even if its files are restricted.")
             st.code("\n".join(keywords), language=None)
         else:
             st.caption("Add instruments, constructs, or theories to your profile to get HuMeta keywords.")
 
     with flow.step(6):
-        st.write("Within a day, your dataset appears on the HuMeta Library's Datasets page and on the pages of the "
+        st.write("Within a day, your dataset appears on the HuMeta library catalogue's Datasets page and on the pages of the "
                  "instruments, constructs, and theories it used. Module 6 shows datasets related to your study.")
         _browse_link()
 
@@ -149,7 +149,7 @@ def render(*, signed_in: bool, publish_disabled: bool, publish_hint: str | None)
 
 def _notes() -> None:
     st.markdown("🔒 **The portal never receives your data.** You upload your files directly to the STEMEd+ Commons "
-                f"Library. Once deposited, they're listed on the [HuMeta Library]({D.DATASETS_PAGE_URL}) with the "
+                f"Library. Once deposited, they're listed on the [HuMeta library catalogue]({D.DATASETS_PAGE_URL}) with the "
                 "surveys, ideas, and theories they used. To analyze data you can't share, use Module 5: files are read "
                 "in memory for your session only.")
     glossary_note()
@@ -170,4 +170,4 @@ def _choose_license(record: dict) -> None:
 
 
 def _browse_link() -> None:
-    st.link_button("Browse datasets in the HuMeta Library", D.DATASETS_PAGE_URL)
+    st.link_button("Browse datasets in the HuMeta library catalogue", D.DATASETS_PAGE_URL)

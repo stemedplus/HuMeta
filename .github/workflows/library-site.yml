@@ -1,7 +1,7 @@
 name: HuMeta pages (policies and old Library address)
 
 # Publishes https://stemedplus.github.io/HuMeta/: the HuMeta Portal's privacy policy (privacy/) and terms
-# of service (terms/), from PRIVACY.md and TERMS.md, and forwarding for the HuMeta Library website's
+# of service (terms/), from PRIVACY.md and TERMS.md, and forwarding for the HuMeta library catalogue website's
 # old address. The Library moved to https://stemedplus.github.io/humeta-library/ (built in
 # stemedplus/humeta-library); every old page forwards to the same page there.
 

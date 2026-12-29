@@ -288,7 +288,7 @@ def _register_study(record: dict) -> None:
         )
     with st.expander("How to register", expanded=not doi):
         st.markdown("**1.** Download both files and attach both to the deposit: the **PDF** is the readable study "
-                    "profile for people; **humeta.json** is the same profile for the HuMeta Library and other tools.")
+                    "profile for people; **humeta.json** is the same profile for the HuMeta library catalogue and other tools.")
         c1, c2 = st.columns(2)
         c1.download_button("Download the study profile (PDF)", study_pdf.study_pdf(record, library(), profile.load()),
                            file_name="study-profile.pdf", mime="application/pdf", key="m3_dl_register_pdf",
@@ -313,7 +313,7 @@ def _register_study(record: dict) -> None:
             st.code(res["description"], language=None)
         keywords = list(dict.fromkeys([*(res.get("keywords") or []), *D.linking_keywords(record)]))
         if keywords:
-            st.markdown("Keywords (add each one; the `humeta:` keywords link the study to the HuMeta Library)")
+            st.markdown("Keywords (add each one; the `humeta:` keywords link the study to the HuMeta library catalogue)")
             st.code("\n".join(keywords), language=None)
         st.markdown("**4.** When the STEMEd+ Commons Library gives you the DOI, paste it here and save your project.")
         c1, c2 = st.columns([3, 1])

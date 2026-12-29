@@ -82,7 +82,7 @@ def test_upload_to_download():
     assert any("Read **9 columns** and **29 rows**" in s.value for s in at.success)
     assert any(s.value.startswith("Ready: metadata for") for s in at.success), [e.value for e in at.error]
     assert [h.value for h in at.header][-1].startswith("Step 6")
-    assert any("how your data set will look in the HuMeta Library" in e.label for e in at.expander)
+    assert any("how your data set will look in the HuMeta library catalogue" in e.label for e in at.expander)
 
 
 def test_updating_a_library_card_starts_from_its_humeta_json():

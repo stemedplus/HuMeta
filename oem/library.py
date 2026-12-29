@@ -1,6 +1,6 @@
 # Copyright (C) 2026 Julie C. Libarkin
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Read-only access to the HuMeta Instrument Library.
+"""Read-only access to the HuMeta library catalogue.
 
 The library is the single source of truth for instruments, items, constructs,
 frameworks (theories and lenses), response scales and standard variables. It is
@@ -37,7 +37,7 @@ from typing import Any
 
 #: The snapshot of the library kept with the app
 DEFAULT_LIBRARY_DIR = Path(__file__).resolve().parent.parent / "library"
-#: Where the HuMeta Library website publishes library.json and library.tar.gz
+#: Where the HuMeta library catalogue website publishes library.json and library.tar.gz
 PUBLISHED_DATA_URL = "https://stemedplus.github.io/humeta-library/data/"
 #: Library.load() with no folder reads this; None means the snapshot
 _default_root: Path | None = None

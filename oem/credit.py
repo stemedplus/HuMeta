@@ -4,7 +4,7 @@
 A contribution made in the portal (a recommendation, a correction, or feedback that leads to a fix)
 can carry a credit: the name to show, an optional ORCID iD, and whether the person agreed to be
 listed publicly. A recommendation keeps it in its JSON file (``"credit"``); feedback keeps it in the
-GitHub issue as a hidden marker. The HuMeta Library website reads both to build its Contributors page.
+GitHub issue as a hidden marker. The HuMeta library catalogue website reads both to build its Contributors page.
 Nobody is listed without saying yes, and an unlisted credit keeps no name.
 """
 from __future__ import annotations
@@ -16,9 +16,9 @@ MAX_NAME = 120
 ORCID = re.compile(r"(\d{4})-?(\d{4})-?(\d{4})-?(\d{3}[\dX])$", re.IGNORECASE)
 MARKER = re.compile(r"<!--\s*humeta-credit\s+(\{.*?\})\s*-->", re.DOTALL)
 
-#: The HuMeta Library website's Contributors page, where listed credits appear
+#: The HuMeta library catalogue website's Contributors page, where listed credits appear
 CONTRIBUTORS_URL = "https://stemedplus.github.io/humeta-library/contributors/"
-LISTING_NOTE = ("The Contributors page on the HuMeta Library website is public: it shows your name, your ORCID iD "
+LISTING_NOTE = ("The Contributors page on the HuMeta library catalogue website is public: it shows your name, your ORCID iD "
                 "if you give one, and what you contributed.")
 
 
