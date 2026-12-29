@@ -93,7 +93,11 @@ be invited by existing maintainers. Ask if you are interested.
 As outside contributors and partner institutions join, the project intends to
 form a **HuMeta steering committee** (including researchers from several
 institutions and at least one member focused on research ethics and data
-privacy), working within STEMEd+ Commons. The committee's charter will be
+privacy), working within STEMEd+ Commons. It will have a scientific lead (the
+profile, the library catalogue's constructs and evidence, research ethics) and
+a technical lead (code, releases, security), and seats elected by users and
+contributors. When it grows past seven members, or either area has a standing
+workload, it may form a separate scientific board and technical committee. The committee's charter will be
 drafted with the STEMEd+ governance group and proposed for public comment like
 any larger change. Once it is formed, the steering committee takes over the
 project lead's role in resolving disputes, and STEMEd+ Commons remains HuMeta's
