@@ -9,6 +9,8 @@ import pytest
 
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest  # noqa: E402
+from oem import analysis as A, plan as P  # noqa: E402
+from oem.library import Library  # noqa: E402
 
 APP = str(Path(__file__).resolve().parent.parent / "openscience.py")
 
@@ -103,6 +105,55 @@ def test_modules_3_to_5_one_step_at_a_time_with_the_example(module, prefix, last
     at.button(key=f"{prefix}go_{last}").click().run()
     assert not at.exception, [str(e.value) for e in at.exception]
     assert sum("Example walkthrough" in m.value for m in at.markdown) == last
+
+
+def test_module_5_step_3_shows_scale_histogram_captions_and_binary_prevalence():
+    at = _open("5. Descriptive & Scale Analytics")
+    lib = Library.load()
+    plan = A.sample_plan(lib)
+    plan["measures"] = [measure for measure in plan["measures"]
+                        if measure["construct"] != "sdt.relatedness"]
+    plan["measures"].append({"construct": "sdt.relatedness", "kind": "code", "label": "Mentions friends",
+                             "text": "Talks about peers."})
+    plan = P.normalize(plan, lib)
+    example_data = A.example_data(lib, plan)
+    scales, _, _ = A.match_columns(lib, plan, list(example_data.columns))
+    expected_rows = sorted(
+        int(A.histogram_data(A.score(example_data, scale))["Count"].sum())
+        for scale in scales if scale.data_type != "binary" and not A.histogram_data(A.score(example_data, scale)).empty
+    )
+
+    at.button(key="example_start_m5").click().run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    # Starting the example replaces the project with its bundled ice-cream plan.
+    # Set the test plan after that callback so the example flow generates these scales.
+    at.session_state["project"]["module2_plan"] = plan
+
+    at.button(key="m5_go_3").click().run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+
+    histogram_captions = [caption.value for caption in at.caption
+                          if "Scale score distribution" in caption.value]
+    caption_rows = sorted(int(re.search(r"(\d+) rows with a score", caption).group(1))
+                          for caption in histogram_captions)
+    assert caption_rows == expected_rows
+    assert all("rows with a score" in caption for caption in histogram_captions)
+    assert all(int(re.search(r"(\d+) rows with a score", caption).group(1)) > 0
+               for caption in histogram_captions)
+
+    captions = [caption.value for caption in at.caption]
+    assert any("Tick boxes or codes" in caption and "no scale score or reliability" in caption
+               for caption in captions)
+    headings = [markdown.value for markdown in at.markdown]
+    assert any("Relatedness: Relatedness (codes)" in heading for heading in headings)
+    prevalence_tables = [table.value for table in at.dataframe
+                         if {"Column", "Answered or coded", "Chosen or present", "Percent"}
+                         <= set(table.value.columns)]
+    assert prevalence_tables
+    assert any(table["Column"].astype(str).str.contains("code_mentions_friends").any()
+               for table in prevalence_tables)
+    assert not any("Scale score distribution" in caption and "Relatedness" in caption
+                   for caption in captions)
 
 
 def test_module_6_offers_the_example_and_explains_its_tabs():
