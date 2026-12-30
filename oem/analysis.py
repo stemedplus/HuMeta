@@ -548,12 +548,13 @@ PUBLISHING_CHECKS = [
     "No point stands out enough that someone who knows a participant could recognise them, such as an extreme "
     "score; if one does, leave it out or show the chart without it and say so.",
     "Any group shown separately is not small. A common rule of thumb is at least 10 people behind any number or "
-    "data point (Bond, Brandt &amp; de Wolf, 2015); for education records, 3 is often called the absolute minimum, "
+    "data point (Brandt et al., 2009); for education records, 3 is often called the absolute minimum, "
     "with 5 or 10 used to lower the risk further (PTAC, 2012).",
 ]
 PUBLISHING_SOURCES = [
-    "Bond, S., Brandt, M., &amp; de Wolf, P.-P. (2015). <i>Guidelines for the checking of output based on microdata "
-    "research</i>. Eurostat. https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf",
+    "Brandt, M., Franconi, L., Guerke, C., Hundepool, A., Lucarelli, M., Mol, J., Ritchie, F., Seri, G., &amp; "
+    "Welpton, R. (2009). <i>Guidelines for the checking of output based on microdata research</i>. ESSnet on "
+    "Statistical Disclosure Control. https://research.cbs.nl/casc/ESSnet/GuidelinesForOutputChecking_Dec2009.pdf",
     "Privacy Technical Assistance Center (2012). <i>Frequently asked questions: Disclosure avoidance</i>. U.S. "
     "Department of Education. https://studentprivacy.ed.gov/resources/frequently-asked-questions-disclosure-avoidance",
 ]
