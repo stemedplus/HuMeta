@@ -58,6 +58,32 @@ def test_missing_codes_scores_and_descriptives(lib, plan):
     assert desc.loc[0, "Missing"] == 1 and desc.loc[0, "N"] == 2
 
 
+def test_histogram_data_counts_numeric_scores():
+    histogram = A.histogram_data(pd.Series([0, 0, 1, 2, 2, 2]), bins=3)
+    assert list(histogram.columns) == ["Bin start", "Bin end", "Count"]
+    assert histogram["Count"].tolist() == [2, 1, 3]
+    assert histogram["Count"].sum() == 6
+
+
+def test_histogram_data_excludes_invalid_and_non_finite_scores():
+    histogram = A.histogram_data(pd.Series([1, "2", "bad", np.nan, np.inf, -np.inf]))
+    assert histogram["Count"].sum() == 2
+
+
+@pytest.mark.parametrize("scores", [pd.Series(dtype=float), pd.Series([np.nan, "bad", np.inf])])
+def test_histogram_data_empty_or_all_invalid_scores_has_stable_columns(scores):
+    histogram = A.histogram_data(scores)
+    assert histogram.empty
+    assert list(histogram.columns) == ["Bin start", "Bin end", "Count"]
+
+
+def test_histogram_data_handles_constant_scores():
+    histogram = A.histogram_data(pd.Series([4, 4, 4]))
+    assert len(histogram) == 1
+    assert histogram.loc[0, "Bin start"] < 4 < histogram.loc[0, "Bin end"]
+    assert histogram["Count"].tolist() == [3]
+
+
 def test_prevalence_for_codes(lib, plan):
     scales, _, _ = A.match_columns(lib, plan, ["code_mentions_friends_pre"])
     scale = next(s for s in scales if s.columns)
