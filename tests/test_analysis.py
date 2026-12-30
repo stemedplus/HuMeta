@@ -1,3 +1,4 @@
+import io
 import numpy as np
 import pandas as pd
 import pytest
@@ -130,6 +131,43 @@ def test_pdf_report(lib, plan):
     corr = pd.DataFrame({"Variable 1": ["a"], "Variable 2": ["b"], "n": [30], "r": [0.4], "p": [np.float64(0.03)]})
     pdf = A.pdf_report("Test report", len(data), scales, A.descriptives(scores), rel, corr, "mean")
     assert pdf.startswith(b"%PDF")
+
+
+def _pdf_text(pdf: bytes) -> str:
+    pypdf = pytest.importorskip("pypdf")
+    return "".join(page.extract_text() or "" for page in pypdf.PdfReader(io.BytesIO(pdf)).pages)
+
+
+def test_private_report_marks_every_page_and_draws_scatters(lib, plan):
+    pytest.importorskip("reportlab")
+    data = A.example_data(lib, plan, n=30)
+    scales, _, _ = A.match_columns(lib, plan, list(data.columns))
+    scores = pd.concat([A.score(data, s) for s in scales if s.data_type != "binary"], axis=1)
+    rel = {s.key: {"items": 4, "n": 30, "alpha": 0.8, "ci_low": 0.7, "ci_high": 0.9} for s in scales}
+    points = A.scatter_points(scores.iloc[:, 0], scores.iloc[:, 1])
+    scatters = [{"points": points, "x": "Score A", "y": "Score B", "trend": True}]
+    args = ("Test report", len(data), scales, A.descriptives(scores), rel, pd.DataFrame(), "mean")
+    shareable = A.pdf_report(*args, scatters=scatters)
+    private = A.pdf_report(*args, private=True, scatters=scatters)
+    assert private.startswith(b"%PDF")
+    text = _pdf_text(private)
+    assert text.count(A.PRIVATE_NOTICE) >= 2 and "Individual-level charts (private)" in text
+    assert "Score B by Score A" in text
+    plain = _pdf_text(shareable)
+    assert "PRIVATE" not in plain and "Score B by Score A" not in plain
+
+
+def test_scatter_series_and_drawing():
+    points = pd.DataFrame({"x": [1.0, 2.0, 3.0], "y": [2.0, 4.0, 6.0]})
+    series = A.scatter_series(points, trend=True)
+    assert series[0] == [(1.0, 2.0), (2.0, 4.0), (3.0, 6.0)]
+    assert series[1] == [pytest.approx((1.0, 2.0)), pytest.approx((3.0, 6.0))]
+    assert len(A.scatter_series(points)) == 1
+    assert A.scatter_series(pd.DataFrame({"x": [], "y": []})) == []
+    assert A.scatter_series(pd.DataFrame({"x": [2.0, 2.0], "y": [1.0, 3.0]}), trend=True)[1:] == []
+    pytest.importorskip("reportlab")
+    assert A.scatter_drawing(points, "x", "y", trend=True).width == 480
+    assert A.scatter_drawing(pd.DataFrame({"x": [], "y": []}), "x", "y").width == 480
 
 
 @pytest.fixture(scope="module")

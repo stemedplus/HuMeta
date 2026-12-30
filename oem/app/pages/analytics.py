@@ -198,7 +198,7 @@ def _steps(flow, lib, publish_disabled: bool, publish_hint: str | None) -> None:
 
     with flow.step(4):
         try:
-            corr_table, corr_method, tests = _relationships(df, scores, scales)
+            corr_table, corr_method, tests, scatters = _relationships(df, scores, scales)
         except RuntimeError as error:
             st.error(str(error))
             return
@@ -227,11 +227,35 @@ def _steps(flow, lib, publish_disabled: bool, publish_hint: str | None) -> None:
                            file_name="module5_analysis.R", mime="text/plain", key="m5_dl_r",
                            help="Reproduces these analyses in R on your own computer, including McDonald's omega and any "
                                 "comparisons or regressions you ran in Step 4.")
+        _private_report(df, scales, score_desc, reliabilities, corr_table, method, scatters)
 
 
-def _relationships(df: pd.DataFrame, scores: pd.DataFrame, scales: list) -> tuple[pd.DataFrame, str, list[dict]]:
+def _private_report(df, scales, score_desc, reliabilities, corr_table, method, scatters: list[dict]) -> None:
+    """A second, private PDF that adds individual-level charts. Off until the user confirms they understand."""
+    with st.expander("Private report with individual-level charts (use with caution)"):
+        st.warning("This report adds charts that show individual responses: each point in a scatter plot is one row "
+                   "of your data. Keep it on your own computer, as you would the data. Do not share, email, or "
+                   "publish it; for anything you share, use **Report (PDF)** above, which has summary statistics only.")
+        if not scatters:
+            st.caption("Draw a scatter plot in Step 4 (Correlations) to include it here.")
+        ok = st.checkbox("I understand this report shows individual responses and must not be shared.",
+                         key="m5_private_ok")
+        data = b""
+        if ok:
+            try:
+                data = A.pdf_report("HuMeta Portal: Module 5 results (private)", len(df), scales, score_desc,
+                                    reliabilities, corr_table, method, private=True, scatters=scatters)
+            except Exception as error:  # reportlab problems should not hide the results
+                st.caption(f"Private PDF unavailable: {error}")
+                return
+        st.download_button("Private report (PDF)", data, file_name="module5_report_PRIVATE.pdf",
+                           mime="application/pdf", key="m5_dl_private", disabled=not ok)
+
+
+def _relationships(df: pd.DataFrame, scores: pd.DataFrame, scales: list) -> tuple[pd.DataFrame, str, list[dict], list[dict]]:
     """Step 4: correlations, group comparisons, before/after, chi-square, and regression.
-    Returns the correlation table, the correlation method, and the tests run (for the R script)."""
+    Returns the correlation table, the correlation method, the tests run (for the R script), and the scatter
+    plots drawn (for the private report only)."""
     # Questionnaire items are summarized by their scale score; codes (0/1) stay available as categories.
     item_columns = {c for s in scales if s.data_type != "binary" for c in s.columns}
     raw_numeric = [c for c in df.columns if c not in item_columns and pd.api.types.is_numeric_dtype(df[c])
@@ -242,6 +266,7 @@ def _relationships(df: pd.DataFrame, scores: pd.DataFrame, scales: list) -> tupl
               if c not in item_columns and _values(df, scores, c).dropna().isin([0, 1]).all()
               and _values(df, scores, c).nunique(dropna=True) == 2]
     tests: list[dict] = []
+    scatters: list[dict] = []
     corr_table = pd.DataFrame()
     st.caption("Variables offered here are your scale scores, codes, and other columns in your data (not individual "
                "questionnaire items). "
@@ -298,6 +323,7 @@ def _relationships(df: pd.DataFrame, scores: pd.DataFrame, scales: list) -> tupl
                     )
                     chart = scatter + trend
                 st.altair_chart(chart.properties(height=360), use_container_width=True)
+                scatters.append({"points": points, "x": x_var, "y": y_var, "trend": bool(show_trend)})
                 omitted = len(df) - len(points)
                 note = f" ({omitted:,} row{'s' if omitted != 1 else ''} missing either value left out)" if omitted else ""
                 st.caption(f"Relationship between {x_var} and {y_var}: {len(points):,} point{'s' if len(points) != 1 else ''} shown{note}.")
@@ -376,7 +402,7 @@ def _relationships(df: pd.DataFrame, scores: pd.DataFrame, scales: list) -> tupl
                     tests.append({"type": "regression", "outcome": outcome, "predictors": predictors, "logistic": logistic})
         else:
             st.caption("Logistic regression needs a column coded 0 and 1." if logistic else "Needs a numeric outcome.")
-    return corr_table, corr_method, tests
+    return corr_table, corr_method, tests, scatters
 
 
 def _association_chart(observed: pd.DataFrame, x: str, y: str) -> None:

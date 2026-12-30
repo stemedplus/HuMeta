@@ -537,9 +537,61 @@ def results_tables(scales: list[Scale], reliabilities: dict[str, dict], correlat
     return {"reliability": rel, "correlations": correlations_table}
 
 
+PRIVATE_NOTICE = "PRIVATE: contains individual-level data. Do not share or publish."
+
+
+def scatter_series(points: pd.DataFrame, trend: bool = False) -> list[list[tuple[float, float]]]:
+    """The data for a scatter plot in the private report: one (x, y) per row, and, when asked and possible,
+    a straight least-squares trend line as a second series of two points."""
+    if points.empty:
+        return []
+    series = [list(zip(points["x"].astype(float), points["y"].astype(float)))]
+    if trend and len(points) >= 2 and points["x"].nunique() >= 2:
+        slope, intercept = np.polyfit(points["x"].astype(float), points["y"].astype(float), 1)
+        lo, hi = float(points["x"].min()), float(points["x"].max())
+        series.append([(lo, intercept + slope * lo), (hi, intercept + slope * hi)])
+    return series
+
+
+def scatter_drawing(points: pd.DataFrame, x_label: str, y_label: str, trend: bool = False,
+                    width: float = 480, height: float = 300):
+    """A scatter plot (one point per row) as a ReportLab drawing, for the private report only."""
+    from reportlab.graphics.charts.lineplots import LinePlot
+    from reportlab.graphics.shapes import Drawing, Group, String
+    from reportlab.graphics.widgets.markers import makeMarker
+    from reportlab.lib import colors
+
+    drawing = Drawing(width, height)
+    series = scatter_series(points, trend)
+    if not series:
+        drawing.add(String(10, height / 2, "No rows have values for both variables.", fontSize=9))
+        return drawing
+    plot = LinePlot()
+    plot.x, plot.y, plot.width, plot.height = 56, 40, width - 76, height - 60
+    plot.data = series
+    plot.lines[0].strokeColor = None
+    plot.lines[0].symbol = makeMarker("Circle", size=4, fillColor=colors.HexColor("#0072B2"),
+                                      strokeColor=colors.HexColor("#0072B2"))
+    if len(series) > 1:
+        plot.lines[1].strokeColor = colors.HexColor("#D55E00")
+        plot.lines[1].strokeWidth = 2
+        plot.lines[1].symbol = None
+    for axis in (plot.xValueAxis, plot.yValueAxis):
+        axis.labels.fontName, axis.labels.fontSize = "Helvetica", 7
+    drawing.add(plot)
+    drawing.add(String(plot.x + plot.width / 2, 8, x_label, textAnchor="middle", fontName="Helvetica", fontSize=8))
+    label = Group(String(0, 0, y_label, textAnchor="middle", fontName="Helvetica", fontSize=8))
+    label.transform = (0, 1, -1, 0, 14, plot.y + plot.height / 2)
+    drawing.add(label)
+    return drawing
+
+
 def pdf_report(title: str, n_rows: int, scales: list[Scale], score_desc: pd.DataFrame,
-               reliabilities: dict[str, dict], correlations_table: pd.DataFrame, method: str) -> bytes:
-    """A short PDF of the results tables (reportlab). Contains summary statistics only, no raw data."""
+               reliabilities: dict[str, dict], correlations_table: pd.DataFrame, method: str,
+               private: bool = False, scatters: list[dict] | None = None) -> bytes:
+    """A short PDF of the results tables (reportlab). By default it contains summary statistics only, no raw data,
+    and is safe to share. With private=True it also draws individual-level charts (each scatter in `scatters`, a
+    dict with points, x, y and trend), and marks every page as private."""
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import letter
     from reportlab.lib.styles import getSampleStyleSheet
@@ -569,7 +621,41 @@ def pdf_report(title: str, n_rows: int, scales: list[Scale], score_desc: pd.Data
         story += [Paragraph("Reliability (Cronbach's alpha, complete cases)", styles["Heading2"]), table(rel), Spacer(1, 10)]
     if not correlations_table.empty:
         story += [Paragraph("Correlations between scale scores", styles["Heading2"]), table(correlations_table)]
-    doc.build(story)
+    if not private:
+        doc.build(story)
+        return buffer.getvalue()
+
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.platypus import KeepTogether
+    warn = ParagraphStyle("private", parent=styles["BodyText"], textColor=colors.HexColor("#A63424"),
+                          fontName="Helvetica-Bold")
+    story[1:1] = [Paragraph(PRIVATE_NOTICE, warn),
+                  Paragraph("This report shows individual responses: each point in a scatter plot is one row of your "
+                            "data. Keep it on your own computer, as you would the data. For anything you share, use "
+                            "the standard report, which contains summary statistics only.", styles["BodyText"])]
+    shown = [c for c in (scatters or []) if not c["points"].empty]
+    if shown:
+        story += [Spacer(1, 10), Paragraph("Individual-level charts (private)", styles["Heading2"])]
+        for chart in shown:
+            n = len(chart["points"])
+            story += [KeepTogether([
+                Paragraph(f"{chart['y']} by {chart['x']}", styles["Heading3"]),
+                scatter_drawing(chart["points"], chart["x"], chart["y"], chart.get("trend", False)),
+                Paragraph(f"{n:,} point{'s' if n != 1 else ''}, one per row with both values"
+                          + ("; the line is a straight least-squares trend." if chart.get("trend") else "."),
+                          styles["BodyText"])]), Spacer(1, 10)]
+    else:
+        story += [Spacer(1, 10), Paragraph("No individual-level charts were drawn in Step 4.", styles["BodyText"])]
+
+    def mark(canvas, _doc):
+        canvas.saveState()
+        canvas.setFont("Helvetica-Bold", 8)
+        canvas.setFillColor(colors.HexColor("#A63424"))
+        canvas.drawString(40, letter[1] - 28, PRIVATE_NOTICE)
+        canvas.drawString(40, 22, PRIVATE_NOTICE)
+        canvas.restoreState()
+
+    doc.build(story, onFirstPage=mark, onLaterPages=mark)
     return buffer.getvalue()
 
 
