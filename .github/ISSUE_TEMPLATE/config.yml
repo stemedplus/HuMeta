@@ -1,8 +1,11 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Ask a question or share an idea
+  - name: Ask a question
+    url: https://github.com/stemedplus/HuMeta/discussions/categories/q-a
+    about: Stuck, or not sure it's a bug? Ask other HuMeta users and contributors in Discussions Q&A.
+  - name: Share an idea
     url: https://github.com/stemedplus/HuMeta/discussions
-    about: Not sure it's a bug, or just want to ask or suggest something? Start a conversation in Discussions.
+    about: Suggest something or start a conversation in Discussions.
   - name: Recommend an instrument or theory, or correct a library record
     url: https://github.com/stemedplus/humeta-library/issues/new/choose
     about: The HuMeta library catalogue has its own repository and website (https://stemedplus.github.io/humeta-library/).

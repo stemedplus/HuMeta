@@ -15,7 +15,7 @@ import hashlib
 import time
 import uuid
 from github import Github
-from oem import auth, feedback
+from oem import auth, community, feedback
 from oem import library as library_source
 from oem.vocab import (APP_DIR, DEFAULT_GITHUB_REPO, DEFAULT_LIBRARY_REPO, DEFAULT_PROFILE_REPO, LEGACY_PROJECT_FILE_FORMATS, PROJECT_FILE_FORMAT)
 
@@ -637,10 +637,21 @@ def render_help_box() -> None:
         st.markdown("- [Check one theory in your field](https://github.com/stemedplus/humeta-library/issues/28)\n"
                     "- [Check one fact against a paper](https://github.com/stemedplus/humeta-library/issues/29)\n"
                     "- [Improve the questions for education studies](https://github.com/stemedplus/HuMeta/issues/135)\n"
-                    "- [Spot one design problem on a page](https://github.com/stemedplus/HuMeta/issues/138)")
+                    "- [Spot one design problem on a page](https://github.com/stemedplus/HuMeta/issues/138)\n"
+                    f"- [Answer another user's question]({community.unanswered_url()})")
         st.markdown("All tasks: [HuMeta](" + NO_CODING_ISSUES["HuMeta"] + ") · [HuMeta library catalogue]("
                     + NO_CODING_ISSUES["HuMeta library catalogue"] + "). Everyone who helps is credited, if they like, on the "
                     "[Contributors page](https://stemedplus.github.io/humeta-library/contributors/).")
+
+
+def render_ask_community(page: str) -> None:
+    """Above the feedback box: ask other HuMeta users for help with this page, or look at questions already answered."""
+    st.markdown("---")
+    st.markdown(f"**Stuck?** [Ask other HuMeta users]({community.ask_url(page)}) · "
+                f"[See answered questions about this page]({community.answered_url(page)})")
+    st.caption("Researchers, students, and contributors answer each other in HuMeta's Discussions on GitHub. Anyone "
+               "can read them; asking needs a free GitHub account. Discussions are public, so leave out participant "
+               "data and unpublished study details.")
 
 
 def render_module_bar() -> None:

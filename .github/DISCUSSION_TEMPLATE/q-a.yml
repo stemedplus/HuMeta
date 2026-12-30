@@ -1,0 +1,53 @@
+# The question form for the Q&A category of HuMeta's Discussions. The file name must match the category's slug (q-a).
+# Links in the HuMeta Portal open this form with the title already tagged with the page, e.g. "[Module 5] ".
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for asking. Anyone in the HuMeta community can answer: other researchers, students, contributors, and maintainers. When someone solves it, please click **Mark as answer** on their reply so the next person finds it.
+
+        **Do not include participant data, identifiable information, or unpublished study details.** Discussions are public. For a bug, use **Send feedback about this page** in the portal; for a security or privacy problem, see [SECURITY.md](https://github.com/stemedplus/HuMeta/security/policy).
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where are you in HuMeta?
+      options:
+        - "Module 1: Describe Your Study"
+        - "Module 2: Theory and Measures"
+        - "Module 3: Check, Register & Export"
+        - "Module 4: Deposit Data in the STEMEd+ Commons Library"
+        - "Module 5: Descriptive & Scale Analytics"
+        - "Module 6: Find Related Data"
+        - "Module 7: Describe Existing Data"
+        - "The HuMeta library catalogue"
+        - "The HuMeta profile (metadata standard)"
+        - "Contributing code or documentation"
+        - "Something else"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      placeholder: e.g., Reverse-score two items before computing a scale score.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try, and what happened?
+      description: The step you were on, what you clicked or typed, and what you saw. A screenshot helps, if it shows no data.
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Your field (optional)
+      placeholder: e.g., science education, sociology, art history
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: My question contains no participant data, identifiable information, or unpublished study details.
+          required: true

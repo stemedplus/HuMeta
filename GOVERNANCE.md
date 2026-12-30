@@ -91,7 +91,7 @@ access. Ask a maintainer if you are interested in a step.
 | Role | What you do | How you get there | Access |
 | --- | --- | --- | --- |
 | User | Use the portal or the library catalogue; report problems | Nothing needed | None |
-| Contributor | Open issues and pull requests, suggest catalogue records, review others' work | One accepted issue, pull request, or catalogue suggestion | None: you work in your own copy |
+| Contributor | Open issues and pull requests, suggest catalogue records, review others' work, answer others' questions in Discussions | One accepted issue, pull request, or catalogue suggestion, or one reply marked as the answer in Discussions Q&A | None: you work in your own copy |
 | Library curator | Review and merge catalogue records, checking sources and licenses | At least 5 accepted library contributions over at least 3 months; nominated by a curator or maintainer; no objection from the others within 14 days | Write access to humeta-library, with two-factor sign-in |
 | Maintainer | Review and merge code, cut releases, handle security reports | At least 5 merged pull requests and 5 reviews over at least 3 months; nominated by a maintainer; no objection from the others within 14 days | Write access to the HuMeta repositories, with two-factor sign-in |
 | Steering committee member | Make technical and scientific decisions and set the roadmap (see Planned evolution) | Elected by contributors and users for a user or contributor seat, or chosen with the STEMEd+ governance group for the ethics and privacy seat | No extra access |

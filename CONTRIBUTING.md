@@ -16,6 +16,7 @@ By participating you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 | A developer | Fix a bug, pick up a [`good first issue`](../../issues?q=is%3Aopen+label%3A%22good+first+issue%22), add tests, improve accessibility |
 | A methodologist | Review evidence records, propose naming or codebook conventions, improve de-identification checks |
 | A user | Try the app on a real study plan and [open an issue](../../issues/new/choose) describing what got in the way |
+| Anyone with a GitHub account | [Answer another user's question](../../discussions/categories/q-a?discussions_q=is%3Aunanswered) in Discussions Q&A |
 
 **You get credit, with or without GitHub.** Recommendations made in the portal, corrections, and feedback
 that leads to a fix are credited, if you agree, on the HuMeta library catalogue website's
@@ -151,5 +152,8 @@ license. Library content contributions are CC BY-SA 4.0 as described above.
 
 ## Getting help
 
-Open a [discussion or issue](../../issues/new/choose). Maintainers aim to respond
-within a week.
+Ask in [Discussions Q&A](../../discussions/categories/q-a), where users and contributors
+answer each other; the **Stuck?** links at the bottom of each page of the portal open a question
+already tagged with that module. Anyone can answer: when a reply solves your question, click
+**Mark as answer** so the next person finds it. For a bug, [open an issue](../../issues/new/choose).
+Maintainers aim to respond within a week.

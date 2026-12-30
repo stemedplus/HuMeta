@@ -143,3 +143,12 @@ def test_invalid_csv_file(monkeypatch):
 
     details = next(e for e in at.expander if e.label == "Technical details")
     assert not details.proto.expanded
+
+def test_each_page_links_to_peer_help_tagged_with_its_module():
+    at = AppTest.from_file(APP, default_timeout=90)
+    at.run()
+    at.session_state["app_mode"] = "5. Descriptive & Scale Analytics"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    stuck = [m.value for m in at.markdown if "Ask other HuMeta users" in m.value]
+    assert stuck and "title=%5BModule+5%5D" in stuck[0] and "is%3Aanswered" in stuck[0]

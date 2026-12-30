@@ -13,7 +13,7 @@ from oem import feedback
 from oem import usage
 from oem.app import example
 from oem.datasets import PROFILE_HELPER_URL
-from oem.app.common import (ABOUT, render_stemedplus_profile_prompt, HUMETA_PAGE, PARTS, hide_closed_sidebar, improve_caption_contrast, render_beta_banner, render_help_box, render_module_bar, scroll_to_top_on_new_module, auth_is_configured, render_feedback_box, current_project, empty_project, navigate_to_module, parse_project_file, render_project_download, render_value_card, researcher_display_name, researcher_sign_in_label, sign_in_providers, STUDY_PATH, researcher_is_signed_in, use_published_library, value_propositions)
+from oem.app.common import (ABOUT, render_stemedplus_profile_prompt, HUMETA_PAGE, PARTS, hide_closed_sidebar, improve_caption_contrast, render_beta_banner, render_help_box, render_module_bar, scroll_to_top_on_new_module, auth_is_configured, render_feedback_box, render_ask_community, current_project, empty_project, navigate_to_module, parse_project_file, render_project_download, render_value_card, researcher_display_name, researcher_sign_in_label, sign_in_providers, STUDY_PATH, researcher_is_signed_in, use_published_library, value_propositions)
 from oem.app.pages import (
     analytics,
     data_repository,
@@ -203,4 +203,5 @@ if app_mode in PAGES:
     with st.expander("About this module: what it does and what you'll get", expanded=False):
         render_value_card(next(card for card in value_propositions if card[3] == app_mode))
 
+render_ask_community(app_mode)
 render_feedback_box(app_mode)
