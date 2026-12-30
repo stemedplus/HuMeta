@@ -153,6 +153,7 @@ def test_private_report_marks_every_page_and_draws_scatters(lib, plan):
     text = _pdf_text(private)
     assert text.count(A.PRIVATE_NOTICE) >= 2 and "Individual-level charts (private)" in text
     assert "Score B by Score A" in text
+    assert "Before you share or publish" in text and "Bond, S." in text and "Privacy Technical Assistance Center" in text
     plain = _pdf_text(shareable)
     assert "PRIVATE" not in plain and "Score B by Score A" not in plain
 

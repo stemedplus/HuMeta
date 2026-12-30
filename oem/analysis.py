@@ -537,7 +537,26 @@ def results_tables(scales: list[Scale], reliabilities: dict[str, dict], correlat
     return {"reliability": rel, "correlations": correlations_table}
 
 
-PRIVATE_NOTICE = "PRIVATE: contains individual-level data. Do not share or publish."
+PRIVATE_NOTICE = "PRIVATE: shows individual-level data. Check page 1 before sharing or publishing any chart."
+
+# Checks before a scatter plot from the private report is shared or published, with their sources. Each point in a
+# scatter plot is one person, so no sample size makes one safe by itself; minimum counts apply to groups.
+PUBLISHING_CHECKS = [
+    "Your consent forms and ethics (IRB) approval allow individual-level results to be shown.",
+    "No axis, label or other detail in the publication identifies a person (for example an ID, a date of birth, "
+    "an exact age, a class or school).",
+    "No point stands out enough that someone who knows a participant could recognise them, such as an extreme "
+    "score; if one does, leave it out or show the chart without it and say so.",
+    "Any group shown separately is not small. A common rule of thumb is at least 10 people behind any number or "
+    "data point (Bond, Brandt &amp; de Wolf, 2015); for education records, 3 is often called the absolute minimum, "
+    "with 5 or 10 used to lower the risk further (PTAC, 2012).",
+]
+PUBLISHING_SOURCES = [
+    "Bond, S., Brandt, M., &amp; de Wolf, P.-P. (2015). <i>Guidelines for the checking of output based on microdata "
+    "research</i>. Eurostat. https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf",
+    "Privacy Technical Assistance Center (2012). <i>Frequently asked questions: Disclosure avoidance</i>. U.S. "
+    "Department of Education. https://studentprivacy.ed.gov/resources/frequently-asked-questions-disclosure-avoidance",
+]
 
 
 def scatter_series(points: pd.DataFrame, trend: bool = False) -> list[list[tuple[float, float]]]:
@@ -629,16 +648,25 @@ def pdf_report(title: str, n_rows: int, scales: list[Scale], score_desc: pd.Data
     from reportlab.platypus import KeepTogether
     warn = ParagraphStyle("private", parent=styles["BodyText"], textColor=colors.HexColor("#A63424"),
                           fontName="Helvetica-Bold")
+    small = ParagraphStyle("sources", parent=styles["BodyText"], fontSize=8, leading=10)
     story[1:1] = [Paragraph(PRIVATE_NOTICE, warn),
                   Paragraph("This report shows individual responses: each point in a scatter plot is one row of your "
-                            "data. Keep it on your own computer, as you would the data. For anything you share, use "
-                            "the standard report, which contains summary statistics only.", styles["BodyText"])]
+                            "data. Keep it as securely as the data itself. Many studies publish scatter plots, but no "
+                            "sample size makes one safe by itself, because every point is one person. Before you "
+                            "share or publish a chart from this report, check that:", styles["BodyText"]),
+                  *[Paragraph(check, styles["BodyText"], bulletText="\u2022") for check in PUBLISHING_CHECKS],
+                  Paragraph("If you are unsure, share the standard report, which has summary statistics only.",
+                            styles["BodyText"]),
+                  *[Paragraph(source, small) for source in PUBLISHING_SOURCES],
+                  Spacer(1, 6)]
     shown = [c for c in (scatters or []) if not c["points"].empty]
     if shown:
-        story += [Spacer(1, 10), Paragraph("Individual-level charts (private)", styles["Heading2"])]
-        for chart in shown:
+        story += [Spacer(1, 10)]
+        for i, chart in enumerate(shown):
             n = len(chart["points"])
+            heading = [Paragraph("Individual-level charts (private)", styles["Heading2"])] if i == 0 else []
             story += [KeepTogether([
+                *heading,
                 Paragraph(f"{chart['y']} by {chart['x']}", styles["Heading3"]),
                 scatter_drawing(chart["points"], chart["x"], chart["y"], chart.get("trend", False)),
                 Paragraph(f"{n:,} point{'s' if n != 1 else ''}, one per row with both values"

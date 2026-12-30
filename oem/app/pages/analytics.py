@@ -234,11 +234,12 @@ def _private_report(df, scales, score_desc, reliabilities, corr_table, method, s
     """A second, private PDF that adds individual-level charts. Off until the user confirms they understand."""
     with st.expander("Private report with individual-level charts (use with caution)"):
         st.warning("This report adds charts that show individual responses: each point in a scatter plot is one row "
-                   "of your data. Keep it on your own computer, as you would the data. Do not share, email, or "
-                   "publish it; for anything you share, use **Report (PDF)** above, which has summary statistics only.")
+                   "of your data. Keep it as securely as the data itself. Before you share or publish any chart from "
+                   "it, check the list on its first page (consent, identifying details, outliers, small groups). If "
+                   "you are unsure, share **Report (PDF)** above, which has summary statistics only.")
         if not scatters:
             st.caption("Draw a scatter plot in Step 4 (Correlations) to include it here.")
-        ok = st.checkbox("I understand this report shows individual responses and must not be shared.",
+        ok = st.checkbox("I understand this report shows individual responses and I will check it before sharing or publishing.",
                          key="m5_private_ok")
         data = b""
         if ok:
