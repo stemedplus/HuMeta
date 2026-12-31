@@ -73,8 +73,12 @@ and its website). All three are run by STEMEd+ Commons in the
 * Library records must pass the library's JSON schema before they are published.
   The HuMeta profile is released as tagged versions, and the portal moves to a
   new profile release only through a reviewed update.
-* Releases are tagged from `main` with release notes. We are adding signed tags,
-  checksums, and a software bill of materials to each release.
+* Releases are tagged from `main` with release notes. The **Release files**
+  workflow attaches the source code, a software bill of materials (CycloneDX:
+  every Python package at its installed version), and SHA-256 checksums to each
+  release, and GitHub signs a build provenance attestation for every file. Check
+  a download with `gh attestation verify <file> --repo stemedplus/HuMeta`.
+  Signed tags are still to come.
 
 ## Finding and fixing vulnerabilities
 

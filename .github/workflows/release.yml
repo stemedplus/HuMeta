@@ -1,0 +1,65 @@
+name: Release files
+
+# When a release is published, attach to it: the source code as .tar.gz and .zip, a software bill of materials
+# (CycloneDX JSON: every Python package, at the exact version installed from requirements.txt that day), and
+# SHA-256 checksums. GitHub then signs a build provenance attestation for each file, saying which workflow and commit
+# made it; check one with `gh attestation verify <file> --repo stemedplus/HuMeta`. Uses only this workflow's own token
+# and GitHub's signing service: no stored secrets. Run it by hand to add the files to an earlier release.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to add the files to (for example v2026.4)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write      # attach files to the release
+      id-token: write      # sign the provenance attestation
+      attestations: write  # store it
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Source archives
+        run: |
+          case "$TAG" in *[!A-Za-z0-9._-]*|"") echo "Unexpected tag name: $TAG"; exit 1;; esac
+          name="humeta-$TAG"
+          mkdir dist
+          git archive --format=tar.gz --prefix="$name/" -o "dist/$name.tar.gz" HEAD
+          git archive --format=zip --prefix="$name/" -o "dist/$name.zip" HEAD
+      - name: Software bill of materials
+        run: |
+          python -m venv /tmp/release-env
+          /tmp/release-env/bin/pip install --quiet -r requirements.txt
+          python -m pip install --quiet "cyclonedx-bom>=4"
+          cyclonedx-py environment --of JSON -o "dist/humeta-$TAG-sbom.cdx.json" /tmp/release-env/bin/python
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum -- * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Signed build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+      - name: Attach the files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
