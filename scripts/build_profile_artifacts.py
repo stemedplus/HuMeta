@@ -8,6 +8,7 @@ Sources (edit these):   standard/humeta/profile.json, vocabularies.json,
 Generated (don't edit): schema/humeta-record.schema.json, elements.md,
                         crosswalks/datacite-4.7.csv, crosswalks/eric.csv,
                         crosswalks/alignments.csv, crosswalks/ddi.csv,
+                        crosswalks/<file> for each standard with a "crosswalk" entry,
                         examples/*.datacite.json, examples/*.datacite.xml
 
 The profile's source of truth is its own repository, https://github.com/stemedplus/humeta-profile;
@@ -63,6 +64,22 @@ def build(base: Path = BASE) -> dict[Path, str]:
             rows.append([e["id"], e["module"], e["label"], std["short"], std["name"], a["term"], a["match"],
                          a.get("status", ""), a.get("note", ""), std["url"]])
     files[base / "crosswalks" / "alignments.csv"] = csv_text(rows)
+
+    # A standard with a "crosswalk" entry gets its own two-way file: every HuMeta element, with its match in that
+    # standard or "none", then the standard's own terms that no HuMeta element matches.
+    for std_id, std in standards.items():
+        crosswalk = std.get("crosswalk")
+        if not crosswalk:
+            continue
+        rows = [["element", "module", "label", "obligation", "term", "match", "status", "note"]]
+        for e in p.definition["elements"]:
+            matches = [a for a in e.get("alignments", []) if a["standard"] == std_id]
+            for a in matches or [{"term": "", "match": "none"}]:
+                rows.append([e["id"], e["module"], e["label"], e["obligation"], a["term"], a["match"],
+                             a.get("status", ""), a.get("note", "")])
+        for t in crosswalk.get("unmatched", []):
+            rows.append(["", "", "", "", t["term"], "none", "", t.get("note", "")])
+        files[base / "crosswalks" / crosswalk["file"]] = csv_text(rows)
 
     rows = [["vocabulary", "term_id", "term_label", "ddi_vocabulary", "ddi_code", "ddi_match", "oecd_fos", "isced", "rights_statement"]]
     for vocab_id, vocab in p.vocabularies.items():
