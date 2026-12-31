@@ -1,0 +1,70 @@
+name: Put on staging
+
+# The staging app (https://humeta-staging.streamlit.app) runs whatever is on the `staging` branch. Run this workflow
+# from the Actions tab to put a pull request, a branch, or a release candidate there, and try it in a real deployment
+# before it reaches the public portal, which runs `main`. Only people with write access can run it.
+#
+# The staging app has no secrets: signing in and submitting items for review are off there, so code that hasn't been
+# reviewed yet never runs next to a credential. The `staging` branch is overwritten each time; never work on it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "What to put on staging: a pull request number (e.g. 208), a branch name, or a tag. Default: main"
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # move the staging branch
+    env:
+      WHAT: ${{ inputs.what }}
+      STAGING_URL: https://humeta-staging.streamlit.app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Find the commit
+        id: find
+        run: |
+          case "$WHAT" in
+            ""|*[!A-Za-z0-9._/-]*|-*|*..*) echo "::error::Give a pull request number, a branch name, or a tag."; exit 1;;
+          esac
+          if [ -z "${WHAT//[0-9]/}" ]; then
+            git fetch --no-tags origin "refs/pull/$WHAT/head:refs/remotes/origin/pr-$WHAT"
+            ref="origin/pr-$WHAT"; label="pull request #$WHAT"
+          elif git rev-parse --verify --quiet "refs/tags/$WHAT" >/dev/null; then
+            ref="refs/tags/$WHAT"; label="tag $WHAT"
+          else
+            ref="origin/$WHAT"; label="branch $WHAT"
+          fi
+          sha=$(git rev-parse --verify "$ref^{commit}")
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "label=$label" >> "$GITHUB_OUTPUT"
+      - name: Move the staging branch
+        env:
+          SHA: ${{ steps.find.outputs.sha }}
+        run: git push --force origin "$SHA:refs/heads/staging"
+      - name: Summary
+        env:
+          SHA: ${{ steps.find.outputs.sha }}
+          LABEL: ${{ steps.find.outputs.label }}
+        run: |
+          {
+            echo "### On staging: $LABEL"
+            echo
+            echo "Commit \`${SHA:0:7}\` is on the \`staging\` branch. The staging app updates within a few minutes:"
+            echo "$STAGING_URL"
+            echo
+            echo "Signing in and submitting are off on staging. Put \`main\` back on staging when you're done."
+          } >> "$GITHUB_STEP_SUMMARY"

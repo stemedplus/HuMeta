@@ -69,6 +69,22 @@ ruff check --select F,E9 openscience.py oem tests scripts
 
 Commits should describe *why* a change was made. We use squash merges.
 
+### Trying a change on the staging app
+
+The public portal runs `main`. A second app, **https://humeta-staging.streamlit.app**, runs the `staging` branch,
+so maintainers can try a pull request or a release candidate in a real deployment before it goes public. Use it for
+changes the tests and screenshots can't fully show: new pages, uploads, downloads, layout on phones, or a new
+release of the HuMeta profile.
+
+1. Actions tab → **Put on staging** → Run workflow, giving a pull request number, a branch name, or a tag.
+2. Wait a few minutes for the staging app to update, then try the change there. Comment on the pull request with
+   what you checked.
+3. When you're done, run **Put on staging** again with `main`.
+
+Only people with write access can run the workflow. The staging app has **no secrets**, so signing in and
+submitting items for review are off there: code that hasn't been reviewed never runs next to a credential.
+Contributors without write access can run any branch themselves in GitHub Codespaces.
+
 ## Picking up an issue
 
 We assign issues so two people don't do the same work. The rules are simple:

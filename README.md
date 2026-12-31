@@ -270,6 +270,13 @@ server_metadata_url = "https://orcid.org/.well-known/openid-configuration"
 client_kwargs = { scope = "openid", prompt = "login", token_endpoint_auth_method = "client_secret_post" }
 ```
 
+### The staging app
+
+A second app, [humeta-staging.streamlit.app](https://humeta-staging.streamlit.app), runs the `staging` branch, so
+maintainers can try a pull request or release candidate in a real deployment before it goes public (see
+CONTRIBUTING.md, "Trying a change on the staging app"). Deploy it on Streamlit Community Cloud from this repository,
+branch `staging`, main file `openscience.py`, and **add no secrets**. Sign-in and submitting stay off there.
+
 ### Sharing the app with testers
 
 1. Deploy on Streamlit Community Cloud from this repository (main file `openscience.py`) and add the secrets above.

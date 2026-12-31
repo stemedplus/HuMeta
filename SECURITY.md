@@ -68,6 +68,8 @@ and its website). All three are run by STEMEd+ Commons in the
   approving review from someone other than its author.
 * Workflows from first-time contributors run only after a maintainer approves
   them, and workflows triggered by comments always run the code on `main`.
+* The staging app, where maintainers try pull requests before merging, has no
+  secrets: code that hasn't been reviewed never runs next to a credential.
 * Workflow actions are pinned to exact commits, and Dependabot proposes updates
   as reviewed pull requests.
 * Library records must pass the library's JSON schema before they are published.
