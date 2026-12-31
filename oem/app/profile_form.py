@@ -356,8 +356,10 @@ def record_form(record: dict, flow) -> dict | None:
         if with_humanities:
             st.subheader("Arts and humanities")
             with more("Arts and humanities details (optional)"):
-                st.caption(f"Research activities come from [TaDiRAH]({TADIRAH_URL}). Sources, their time period, "
-                           "holdings, and rights are under Sources above.")
+                # Module 1 shows one step at a time, so point to the step by name, not "above".
+                st.caption(f"Research activities come from [TaDiRAH]({TADIRAH_URL}). To describe your sources, dates, "
+                           "where the sources are held and who can share them, go back to Step 4 (People and place) "
+                           "and open Sources.")
                 c1, c2 = st.columns(2)
                 with c1:
                     activities = multi("Research activities", "tadirah_activity", hum.get("research_activities"), "tadirah",
@@ -369,7 +371,14 @@ def record_form(record: dict, flow) -> dict | None:
                 with c2:
                     objects_of_study = st.text_area(lab("Works, creators, or objects studied", "humanities.objects_of_study"),
                                                     hum.get("objects_of_study") or "", key=key("objects"),
-                                                    help=tip("humanities.objects_of_study"), height=100)
+                                                    placeholder="Say which version you studied, e.g., a play's script, "
+                                                                "a rehearsal, a live performance or a recording; a text's "
+                                                                "edition or manuscript.",
+                                                    help=tip("humanities.objects_of_study",
+                                                             "Say which version you studied: for a play, the script, a "
+                                                             "rehearsal, a live performance, or a recording; for a text, "
+                                                             "the edition or manuscript. Give the date or edition if known."),
+                                                    height=100)
                 editorial = st.text_input(lab("Editorial or encoding standards", "humanities.editorial_standards"),
                                           hum.get("editorial_standards") or "", key=key("editorial"),
                                           placeholder="e.g., TEI P5, IIIF", help=tip("humanities.editorial_standards"))
