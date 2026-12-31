@@ -162,6 +162,10 @@ class Profile:
         """Term ids to offer for new answers (deprecated terms left out)."""
         return [t["id"] for t in self.vocab(vocab_id) if not t.get("deprecated")]
 
+    def element_def(self, element_id: str) -> dict | None:
+        """The element's definition, or None when this version of the profile does not have it."""
+        return next((e for e in self.definition["elements"] if e["id"] == element_id), None)
+
     def verified_eric(self) -> set[str]:
         return set(self.eric_status["verified"])
 
@@ -217,6 +221,8 @@ def json_schema(profile: Profile | None = None) -> dict:
     for path in MODULE_TEXT:
         put(path, text)
     put(("social_science", "ddi_record"), {"type": ["string", "null"], "format": "uri"})
+    if p.element_def("social_science.nationally_representative"):  # from 1.0.0-draft.6
+        put(("social_science", "nationally_representative"), {"type": ["boolean", "null"]})
     put(("humanities", "source_languages"), {"type": "array", "uniqueItems": True,
                                             "items": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"}})
     put(("study", "care", "local_contexts_project"), {"type": ["string", "null"], "format": "uri"})
@@ -239,6 +245,14 @@ def json_schema(profile: Profile | None = None) -> dict:
             },
         },
     })
+    related_item = {"identifier": {"type": "string"}, "identifier_type": {"enum": ["DOI", "URL", "Handle", "ISBN", "ISSN", "ARK"]},
+                    "relation": {"type": "string"}}
+    related_def = p.element_def("resource.related") or {}
+    if related_def.get("resource_types"):  # from 1.0.0-draft.6: what the related resource is (DataCite resourceTypeGeneral)
+        related_item["resource_type"] = {"enum": [*related_def["resource_types"], None]}
+    extra_resource = {}
+    if p.element_def("resource.alternate_titles"):  # from 1.0.0-draft.6
+        extra_resource["alternate_titles"] = {"type": "array", "items": {"type": "string", "minLength": 1}}
     for module, label in MODULES.items():
         root[module]["type"] = ["object", "null"]
         root[module]["description"] = f"{label} module. Null or absent when the record does not use it."
@@ -258,6 +272,7 @@ def json_schema(profile: Profile | None = None) -> dict:
                 "required": ["title", "creators"],
                 "properties": {
                     "title": {"type": "string", "minLength": 1},
+                    **extra_resource,
                     "creators": {
                         "type": "array", "minItems": 1,
                         "items": {"type": "object", "additionalProperties": False, "required": ["name"], "properties": {
@@ -284,9 +299,7 @@ def json_schema(profile: Profile | None = None) -> dict:
                         "countries": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{2}$"}},
                         "us_states": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{2}$"}}}},
                     "related": {"type": "array", "items": {"type": "object", "additionalProperties": False,
-                        "required": ["identifier", "identifier_type", "relation"], "properties": {
-                            "identifier": {"type": "string"}, "identifier_type": {"enum": ["DOI", "URL", "Handle", "ISBN", "ISSN", "ARK"]},
-                            "relation": {"type": "string"}}}},
+                        "required": ["identifier", "identifier_type", "relation"], "properties": related_item}},
                 },
             },
             "study": root["study"],
