@@ -649,7 +649,9 @@ def build_codebook(lib: Library, plan: dict) -> codebook.Codebook:
         for tp in timepoints:
             for v in group["variables"]:
                 copy_v = copy.deepcopy(v)
-                copy_v.name = naming.with_timepoint(v.name, tp)
+                # a long name is shortened to leave room for the timepoint (names that fit are unchanged)
+                room = naming.MAX_LENGTH - (len(tp) + 1 if tp else 0)
+                copy_v.name = naming.with_timepoint(v.name[:room].rstrip("_"), tp)
                 copy_v.timepoint = tp
                 variables.append(copy_v)
     names = naming.deduplicate([v.name for v in variables])

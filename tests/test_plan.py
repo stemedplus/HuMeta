@@ -325,3 +325,15 @@ def test_diagram_area_fits_every_box(lib):
     ys = [y for _, y in places.values()]
     assert P.diagram_height(places) >= max(ys) - min(ys) + 60  # tallest column fits, box included
     assert P.diagram_height({}) == 420 and P.diagram_height({"a": [0, 0], "b": [0, 5000]}) == 900
+
+
+def test_long_names_leave_room_for_the_timepoint(lib):
+    plan = P.empty_plan()
+    plan["constructs"] = [{"id": "own.c", "label": "Curiosity", "framework_id": None, "shared_construct_id": None,
+                           "definition": ""}]
+    plan["measures"] = [{"construct": "own.c", "kind": "published", "label": "Curiosity and Exploration Inventory",
+                         "doi": "10.1037/a0016615"}]
+    plan["timepoints"] = ["pre", "post"]
+    names = P.build_codebook(lib, P.normalize(plan, lib)).names()
+    assert names == ["curiosity_and_exploration_sc_pre", "curiosity_and_exploration_s_post"]
+    assert all(naming.is_valid(n) for n in names)

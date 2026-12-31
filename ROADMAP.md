@@ -45,10 +45,14 @@ their data with common names and metadata, and sharing data responsibly.
    researchers pick individual library items, retire
    `catalogs/measure_catalog.json`, and move
    browsing (library, published studies, datasets) into one Explore page.
-2. **Test builder.** Assemble a form from items whose license allows it
-   (respecting `requires_item_ids`), export to Qualtrics import format, a
-   printable document, and a codebook; otherwise show instrument suggestions
-   with access routes.
+2. **Survey files.** Done: Module 2's Step 6 writes the variable plan as a
+   REDCap data dictionary and a Qualtrics Advanced Format file (`oem/survey.py`),
+   one per timepoint, with each question named for its HuMeta variable. Item
+   wording is written only when an instrument's terms allow it; otherwise the
+   item is a placeholder with its answer scale. Next: confirm both imports with
+   researchers who use REDCap and Qualtrics; a Qualtrics .qsf file (export tags,
+   survey flow); XLSForm for KoboToolbox and ODK; a printable document; and
+   choosing a subset of an item bank's items (such as the GCI's subtests).
 3. **Study design templates.** Pre/post, randomized, quasi-experimental and
    correlational designs that set timepoints, plus data-sharing consent
    language to include in IRB materials.

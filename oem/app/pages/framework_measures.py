@@ -20,6 +20,7 @@ import streamlit as st
 from oem import metacode
 from oem import plan as P
 from oem import profile
+from oem import survey as SV
 from oem import evidence as EV
 from oem import recommend as R
 from oem.vocab import library_page_url
@@ -122,7 +123,8 @@ STEPS = [
          "so data sets can be combined."),
     Step("How they relate (optional)", "Relationships",
          "What you expect: which ideas affect which. Draw it on the diagram or fill in a table."),
-    Step("Review and save", "Save", "Check your plan, download its codebook, and save it for Module 3."),
+    Step("Review and save", "Save", "Check your plan, download its codebook or a survey to start from in REDCap "
+         "or Qualtrics, and save it for Module 3."),
 ]
 SUGGESTIONS = {"framework": "A theory or framework", "instrument": "An instrument", "correction": "A correction"}
 
@@ -600,6 +602,7 @@ def _plan(lib, publish_disabled: bool, publish_hint: str | None) -> None:
                 d3.download_button("Diagram (Graphviz DOT)", P.diagram_dot(lib, plan).encode("utf-8"),
                                    file_name="framework_diagram.dot", mime="text/vnd.graphviz", key="m2_dl_dot",
                                    use_container_width=True)
+            _survey_files(lib, plan)
         st.caption("**Saving moves your work into Module 3:** your framework and constructs are added to your study "
                    "profile, and your variables are used in Module 3's DDI export. You can come back and add more later.")
         dois = P.published_dois(plan)
@@ -641,6 +644,42 @@ def _plan(lib, publish_disabled: bool, publish_hint: str | None) -> None:
         _share()
     flow.finish()
     module_notes("what you'll plan, and the words HuMeta uses", _notes)
+
+
+def _survey_files(lib, plan: dict) -> None:
+    """Survey files for REDCap and Qualtrics, with each question named for its HuMeta variable."""
+    with st.expander("Survey files for REDCap or Qualtrics"):
+        st.caption("Start your survey from this plan. Each question is named for its variable, so the data you "
+                   "download later has the same column names as your codebook. Wording is included only when an "
+                   "instrument's terms allow it; otherwise the question is a placeholder for you to paste the "
+                   "wording into. Answer keys are never included.")
+        timepoint = None
+        if plan["timepoints"]:
+            timepoint = st.radio("Survey for", plan["timepoints"], horizontal=True, key="m2_survey_tp",
+                                 help="Each timepoint is its own survey, with its own variable names (for example "
+                                      "_pre and _post).")
+        try:
+            survey = SV.build(lib, plan, timepoint)
+        except (ValueError, KeyError) as error:
+            st.warning(f"HuMeta couldn't build the survey: {error}")
+            return
+        if not survey.questions:
+            st.info("Nothing to ask yet: add measures or other variables first.")
+            return
+        st.markdown(f"**{SV.summary(survey)}.**")
+        for note in survey.notes:
+            st.markdown(f"- {note}")
+        suffix = f"_{survey.timepoint}" if survey.timepoint else ""
+        c1, c2 = st.columns(2)
+        c1.download_button("REDCap data dictionary (CSV)", SV.to_redcap(survey).encode("utf-8"),
+                           file_name=f"redcap_data_dictionary{suffix}.csv", mime="text/csv", key="m2_dl_redcap",
+                           use_container_width=True)
+        c2.download_button("Qualtrics survey (TXT)", SV.to_qualtrics(survey).encode("utf-8"),
+                           file_name=f"qualtrics_survey{suffix}.txt", mime="text/plain", key="m2_dl_qualtrics",
+                           use_container_width=True)
+        st.caption("**REDCap:** Project Setup → Data Dictionary → upload the file. **Qualtrics:** in a new survey, "
+                   "Tools → Import/Export → Import Survey → choose the file. Check every question afterwards, add "
+                   "the wording for placeholders, and test the survey before you send it.")
 
 
 def _notes() -> None:

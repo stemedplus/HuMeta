@@ -49,6 +49,7 @@ def test_the_example_runs_through_module_2_and_back():
     assert any("2 construct(s)" in m.value for m in at.markdown), [m.value for m in at.markdown if "plan" in m.value]
     at.button(key="m2_go_6").click().run()
     assert not at.exception, [str(e.value) for e in at.exception]
+    assert any("question(s) in" in m.value for m in at.markdown)  # the survey files for REDCap and Qualtrics
     at.button(key="example_stop").click().run()
     assert not at.exception, [str(e.value) for e in at.exception]
     assert "humeta_example" not in at.session_state
