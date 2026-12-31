@@ -955,7 +955,7 @@ def _contribute_instrument(rows, study, lib, publish_disabled, publish_hint) -> 
             (st.error if "❌" in message else st.success)(message)
             if "❌" not in message:
                 st.info(f"Next: deposit the instrument file itself in the [HuMeta Instrument Library collection]"
-                        f"({CI.INSTRUMENT_COLLECTION_URL}) on Knowledge Commons, with the license {CI.LICENSE}. That "
+                        f"({CI.INSTRUMENT_COLLECTION_URL}) of the STEMEd+ Commons Library, with the license {CI.LICENSE}. That "
                         "gives it a DOI to cite; maintainers add the link to its Library page.")
 
 

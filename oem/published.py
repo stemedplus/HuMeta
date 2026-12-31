@@ -116,7 +116,7 @@ WHAT_YOU_GET = [
     ("START-HERE.md", "What to do with these files, step by step."),
     ("variable-plan.json", "Constructs and measures, ready to open in Module 2."),
     ("datacite.json / datacite.xml", "Dataset metadata in the DataCite format behind DOIs, for repositories that take "
-                                     "it. Knowledge Commons makes its own from the record's form."),
+                                     "it. The STEMEd+ Commons Library makes its own from the record's form."),
     ("schema.json", "Dataset metadata as schema.org JSON-LD, for the data set's web page so search engines and "
                     "catalogs can read it."),
 ]
@@ -1259,8 +1259,8 @@ def next_steps(rec: dict) -> list[tuple[str, str]]:
         ("The other files",
          "`codebook.csv`/`.json` and `crosswalk.csv` help anyone re-analyzing the data: upload them too if you like. "
          "Keep the rest for yourself: `variable-plan.json` opens in Module 2 (to plan a follow-up study), and "
-         "`datacite.json`/`.xml` are for repositories that take DataCite metadata (Knowledge Commons makes its own from "
-         "the form), and `schema.json` is schema.org JSON-LD for the data set's web page. Other archives (ICPSR, "
+         "`datacite.json`/`.xml` are for repositories that take DataCite metadata (the STEMEd+ Commons Library makes its "
+         "own from the form), and `schema.json` is schema.org JSON-LD for the data set's web page. Other archives (ICPSR, "
          "Dataverse, OSF) accept `ddi-codebook.xml` as documentation."),
     ]
 

@@ -43,7 +43,7 @@ DATASET_INDEX_URL = LIBRARY_SITE_URL + "data/datasets.json"
 #: Shown by Module 4 and in Module 7's START-HERE.md: how to restrict data and still keep the description public
 RESTRICTED_DATA_TITLE = "Restricting your data? Keep the description public"
 RESTRICTED_DATA_STEPS = (
-    "Knowledge Commons restricts all of a record's files together, so the description needs a public record of its own:",
+    "The STEMEd+ Commons Library restricts all of a record's files together, so the description needs a public record of its own:",
     "Deposit the data in the STEMEd+ Data collection with its **files restricted**.",
     "Make a second, **public** deposit in the same collection, titled \u201cDocumentation for: <your dataset's title>\u201d, "
     "with the description files and no data: `README.md`, the data dictionary or `codebook.csv`, `ddi-codebook.xml`, and "
