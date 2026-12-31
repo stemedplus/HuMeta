@@ -45,6 +45,7 @@ Before opening a pull request, run the same checks CI runs:
 
 ```bash
 python -m pytest -v                       # unit tests + opens every app page headlessly
+python -m pytest --cov=oem --cov-report=term   # the same, with test coverage (needs pytest-cov)
 ruff check --select F,E9 openscience.py oem tests scripts
 ```
 
