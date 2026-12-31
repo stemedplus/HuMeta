@@ -1,0 +1,35 @@
+name: Uptime check
+
+# Every three hours: is the HuMeta Portal answering? If not (after three tries a minute apart), open an issue
+# labeled "portal down" that mentions the maintainer, so GitHub emails them; close it when the portal answers again.
+# See scripts/uptime_check.py. Uses only this workflow's own token: no stored secrets.
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Check the portal
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPTIME_TO: JLib271
+        run: python scripts/uptime_check.py --report
