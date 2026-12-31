@@ -1,0 +1,15 @@
+# Kept out of the image: history, local settings and secrets, caches, and things the app doesn't need to run
+.git
+.github
+.devcontainer
+.streamlit/secrets.toml
+**/secrets.toml
+.env
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.coverage
+coverage.xml
+tests
+docs/images

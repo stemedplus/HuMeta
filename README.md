@@ -61,7 +61,7 @@ see [GOVERNANCE.md](GOVERNANCE.md) for how decisions are made and [SECURITY.md](
 To cite the project, use [CITATION.cff](CITATION.cff).
 
 ## 🔗 Live Application Access
-The platform is deployed on Streamlit Community Cloud.
+The platform is deployed on Streamlit Community Cloud. It also runs anywhere Docker runs (a university server or another cloud host): see the [Dockerfile](Dockerfile).
 👉 **HuMeta Portal (beta):** https://humeta.streamlit.app/ · free, no account needed to use it. About HuMeta and how to take part: https://stemedplus.org/humeta/
 
 ---
