@@ -1,0 +1,86 @@
+element,module,label,obligation,term,match,status,note
+resource.title,core,Title,M,Title,exact,,
+resource.alternate_titles,core,Alternate titles,O,Alternate Titles,exact,,
+resource.creators,core,Creators,M,Principal Investigators,close,,ICPSR ranks principal investigators with an Order subfield.
+resource.publisher,core,Publisher,O,Distributors,related,,
+resource.publication_year,core,Publication year,O,,none,,
+resource.resource_type,core,Resource type,O,,none,,
+resource.identifier,core,Identifier,O,Digital Object Identifier (DOI),exact,,
+resource.description,core,Description,R,Summary,exact,,
+resource.keywords,core,Keywords,O,ICPSR Subject Terms,related,,ICPSR Subject Terms must come from the ICPSR Subject Thesaurus; HuMeta keywords are free text.
+resource.language,core,Language,R,,none,,
+resource.license,core,License,R,License,exact,,
+resource.funding,core,Funding,O,Funding Sources,exact,,
+resource.collection_dates,core,Data collection dates,R,Collection Dates,exact,,
+resource.geography,core,Geographic coverage,R,Geographic Coverage Areas,close,,ICPSR records places with GeoNames.
+resource.related,core,Related resources,O,Preregistration,close,,A related resource whose resource_type is StudyRegistration.
+resource.related,core,Related resources,O,Data Management Plan,close,,A related resource whose resource_type is OutputManagementPlan.
+resource.related,core,Related resources,O,External Data Sources,related,,
+study.fields,core,Research field,M,ICPSR Subject Terms,related,,
+study.design.topic,core,Topic / content domain,R,Summary,related,,
+study.design.research_questions,core,Research questions and aims,R,Study Purpose,close,,
+study.design.frameworks,core,Theoretical framework,R,,none,,
+study.design.framework_description,core,Framework description,O,,none,,
+study.design.unit_of_analysis,core,Unit of analysis,O,Units of Analysis,exact,,Both use the DDI Alliance AnalysisUnit vocabulary.
+study.design.sampling_procedure,core,Sampling procedure,O,Sampling Procedures,exact,,Both use the DDI Alliance SamplingProcedure vocabulary.
+study.constructs,core,Constructs measured,MA,Scales,related,,"ICPSR's Scales is a free-text list of scales, measures or inventories; it has no link to constructs, theory or validity evidence."
+study.discipline,core,Discipline or subject area,R,,none,,
+study.population.human_participants,core,Human participants,M,,none,,
+study.population.participant_roles,core,Participant population,MA,,none,,
+education.education_levels,education,Education level,M,,none,,
+education.undergraduate_levels,education,Undergraduate course level,O,,none,,
+study.population.description,core,Population description,R,Universe,close,,
+study.population.sample_size,core,Sample size,R,,none,,
+education.institution_types,education,Institution type,R,,none,,
+study.context.locale,core,Locale,R,,none,,
+education.modality,education,Instructional modality,R,,none,,
+education.learning_environments,education,Learning environment,R,,none,,
+education.pedagogy,education,Instructional approach,O,,none,,
+study.evidence.study_designs,core,Study design,M,Time Methods,related,,
+study.evidence.study_designs,core,Study design,M,Study Design,related,,ICPSR's Study Design is free text about contacting participants and gathering data.
+study.evidence.measurement_evidence,core,Measurement evidence,O,,none,,
+study.evidence.data_collection_methods,core,Data collection method,R,Collection Modes,close,,
+study.evidence.analysis_methods,core,Analysis method,R,,none,,
+study.sources.types,core,Source type,MA,Data Source Types,close,,
+study.sources.description,core,Sources description,R,External Data Sources,related,,
+study.sources.holdings,core,Holding institutions or platforms,O,,none,,
+study.sources.time_period,core,Time period of sources,O,Time Periods,close,,
+study.sources.rights,core,Rights status of sources,R,,none,,
+study.ethics.human_subjects_review,core,Human-subjects review,M,,none,,
+study.ethics.consent,core,Participation consent,R,,none,,
+study.ethics.consent_for_sharing,core,Consent for data sharing,M,,none,,
+study.ethics.identifiability,core,Identifiability,M,,none,,
+study.ethics.sensitivity_flags,core,Sensitivity flags,R,,none,,
+study.ethics.online_data,core,Online data practices,MA,,none,,
+study.ethics.access_level,core,Access level,M,License,related,,ICPSR's schema has no access-level element; ICPSR handles restricted access through its own agreements.
+study.ethics.governance_notes,core,Governance notes,O,,none,,
+study.care.indigenous_data,core,Indigenous data,M,,none,,
+study.care.governance,core,Indigenous data governance,MA,,none,,
+study.care.statement,core,CARE statement,MA,,none,,
+study.care.local_contexts_project,core,Local Contexts project,O,,none,,
+study.care.local_contexts_labels,core,Local Contexts Labels and Notices,O,,none,,
+social_science.kind_of_data,social_science,Kind of data,O,Data Source Types,related,,
+social_science.universe,social_science,Universe,O,Universe,exact,,
+social_science.geographic_unit,social_science,Smallest geographic unit,O,Smallest Geographic Unit,exact,,
+social_science.nationally_representative,social_science,Nationally representative sample,O,Nationally Representative Sample,exact,,
+social_science.response_rate,social_science,Response rate,O,Response Rates,exact,,
+social_science.weighting,social_science,Weighting,O,Weights,exact,,
+social_science.ddi_record,social_science,Full DDI documentation,O,,none,,
+humanities.research_activities,humanities,Research activities,O,,none,,
+humanities.objects_of_study,humanities,"Works, creators, or objects studied",O,,none,,
+humanities.source_languages,humanities,Languages of the sources,O,,none,,
+humanities.editorial_standards,humanities,Editorial or encoding standards,O,,none,,
+,,,,JEL Classification Codes,none,,Economics subject codes; out of scope for HuMeta.
+,,,,MeSH Terms,none,,Medical subject headings; out of scope for HuMeta.
+,,,,Sampling Note,none,,Free-text sampling detail; belongs in the study's full DDI record (social_science.ddi_record).
+,,,,Variable Description,none,,Free-text list of key variables; HuMeta links variables to instruments and constructs in the study's measures and data dictionary instead.
+,,,,Software Applications,none,,Describes the deposited files; set in the repository record.
+,,,,General Data Formats,none,,Describes the deposited files; set in the repository record.
+,,,,Notes,none,,Free-text catch-all.
+,,,,Manuscript Number,none,,Journal submission identifier; set at deposit.
+,,,,ADA Accessibility,none,,Accessibility review of the deposited files; set by the repository.
+,,,,Version History,none,,Set by the repository.
+,,,,Study Number,none,,ICPSR's own identifier; assigned at deposit.
+,,,,Citation,none,,Generated by the repository from the citation elements.
+,,,,Person,none,,"A structure reused within Principal Investigators; HuMeta creators carry the same details (name, ORCID iD)."
+,,,,Organization,none,,A structure reused within Principal Investigators and Funding Sources; HuMeta records organizations within creators and funding.

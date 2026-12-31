@@ -31,7 +31,15 @@ def test_a_standard_with_a_crosswalk_entry_gets_a_two_way_file(tmp_path):
                         "match": "none", "status": "", "note": "Set by the archive."}
 
 
-def test_no_crosswalk_entry_no_extra_file():
+def test_only_standards_with_a_crosswalk_entry_get_a_file():
     files = build_profile_artifacts.build()
     names = {path.name for path in files if path.parent.name == "crosswalks"}
-    assert names == {"datacite-4.7.csv", "alignments.csv", "ddi.csv", "eric.csv"}
+    assert names == {"datacite-4.7.csv", "alignments.csv", "ddi.csv", "eric.csv", "icpsr.csv"}
+
+
+def test_icpsr_crosswalk_lists_both_directions():
+    files = build_profile_artifacts.build()
+    rows = list(csv.DictReader(io.StringIO(next(v for k, v in files.items() if k.name == "icpsr.csv"))))
+    assert {"element": "resource.title", "term": "Title", "match": "exact"}.items() <= rows[0].items()
+    assert any(r["element"] == "study.design.frameworks" and r["match"] == "none" for r in rows)
+    assert any(r["element"] == "" and r["term"] == "Study Number" for r in rows)

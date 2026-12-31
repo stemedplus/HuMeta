@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+## 1.0.0-draft.6 (2026-12-30)
+
+* **New optional elements, from the ICPSR alignment.**
+  `resource.alternate_titles` (acronyms or short names; DataCite
+  AlternativeTitle, Dublin Core alternative, ICPSR Alternate Titles) and
+  `social_science.nationally_representative` (true or false; ICPSR
+  Nationally Representative Sample).
+* **Related resources can say what they are.** Each related resource may now
+  carry a `resource_type` (a DataCite resourceTypeGeneral), so a
+  preregistration (StudyRegistration) and a data management plan
+  (OutputManagementPlan) are named, not just linked. ICPSR's Preregistration
+  and Data Management Plan are now close matches.
+* **ICPSR Metadata Schema.** ICPSR (updated 2026-12-14) is a new aligned
+  standard: 31 elements align with it (14 exact, 8 close, 9 related), shown
+  in `elements.md` and `crosswalks/alignments.csv`. New generated file
+  `crosswalks/icpsr.csv` is a two-way crosswalk: every element's ICPSR match
+  or none, then the 14 ICPSR elements no HuMeta element matches, each with a
+  note.
+* **DDI-Lifecycle 3.3.** A new aligned standard for 23 elements, including
+  `study.constructs` with `c:Concept`. All DDI-Lifecycle alignments are marked
+  `seeking_input` pending review by people who work with DDI-Lifecycle.
+* **README:** the DDI-Codebook 2.5 export is described as it is (the HuMeta
+  Portal already has it), not as planned.
+* All additions are optional and no rules changed, so every draft.5 record
+  stays valid.
+
 ## 1.0.0-draft.5 (2026-12-11)
 
 * **Everything on stemedplus.** The profile, the HuMeta Portal, and the HuMeta

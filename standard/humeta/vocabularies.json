@@ -1,6 +1,6 @@
 {
   "profile": "humeta",
-  "profile_version": "1.0.0-draft.5",
+  "profile_version": "1.0.0-draft.6",
   "note": "Controlled vocabularies of the HuMeta profile. 'eric' lists ERIC Thesaurus descriptors for the term (see crosswalks/eric_descriptor_status.json for verification). Term codes are permanent: never change or reuse a code; deprecate it instead. 'ddi' maps a term to a DDI Alliance controlled vocabulary (cv, code, match). 'fos' is the OECD Fields of Science and Technology code. 'isced' is the ISCED 2011 level. 'rs' is a RightsStatements.org statement. 'tadirah' is a TaDiRAH 2.0.3 concept identifier.",
   "vocabularies": {
     "research_field": {

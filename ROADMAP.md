@@ -31,9 +31,11 @@ their data with common names and metadata, and sharing data responsibly.
    [humeta-profile](https://github.com/stemedplus/humeta-profile), with tagged releases; comment happens
    in its issues, and the portal moves to each release with `scripts/update_profile.py`.
 0b. **Field modules and a broader core.** Working groups for the Social Science module (done: DDI-based
-   fields, a link to the study's DDI record, and DDI-Codebook 2.5 export; next: ELSST topics, and a
-   DDI-Lifecycle export so construct-to-question links travel as DDI concepts, ideally with the DDI
-   Alliance) and the Arts and Humanities module. Broaden core
+   fields, a link to the study's DDI record, DDI-Codebook 2.5 export, and alignment with the ICPSR Metadata
+   Schema and DDI-Lifecycle 3.3 in profile 1.0.0-draft.6; next: ELSST topics, review of the DDI-Lifecycle
+   alignments, and a DDI-Lifecycle export of a study's instrument, item, variable, and construct links, so
+   each variable points to the question and instrument it came from and the construct it measures as DDI
+   references, ideally with the DDI Alliance) and the Arts and Humanities module. Broaden core
    vocabularies (disciplines, data collection methods such as archival research, ethnography, content and
    discourse analysis), add a section for non-human sources (texts, artworks, media, platform data), and
    revisit rules that assume measured constructs or human participants.

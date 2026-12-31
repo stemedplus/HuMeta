@@ -3,19 +3,32 @@ resource.title,core,Title,DataCite,DataCite Metadata Schema 4.7,titles.title,exa
 resource.title,core,Title,DC,Dublin Core (DCMI Metadata Terms),title,exact,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.title,core,Title,schema.org,schema.org Dataset,name,exact,,,https://schema.org/Dataset
 resource.title,core,Title,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),titl,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+resource.title,core,Title,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:Citation/r:Title,exact,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.title,core,Title,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Title,exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
+resource.alternate_titles,core,Alternate titles,DataCite,DataCite Metadata Schema 4.7,titles.title (titleType AlternativeTitle),exact,,,https://schema.datacite.org/
+resource.alternate_titles,core,Alternate titles,DC,Dublin Core (DCMI Metadata Terms),alternative,exact,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
+resource.alternate_titles,core,Alternate titles,schema.org,schema.org Dataset,alternateName,exact,,,https://schema.org/Dataset
+resource.alternate_titles,core,Alternate titles,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),altTitl,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+resource.alternate_titles,core,Alternate titles,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:Citation/r:AlternateTitle,exact,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.alternate_titles,core,Alternate titles,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Alternate Titles,exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 resource.creators,core,Creators,DataCite,DataCite Metadata Schema 4.7,creators,exact,,,https://schema.datacite.org/
 resource.creators,core,Creators,DC,Dublin Core (DCMI Metadata Terms),creator,exact,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.creators,core,Creators,schema.org,schema.org Dataset,creator,exact,,,https://schema.org/Dataset
 resource.creators,core,Creators,ORCID,ORCID iD,ORCID iD (nameIdentifier),exact,,,https://orcid.org/
 resource.creators,core,Creators,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),AuthEnty,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+resource.creators,core,Creators,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:Citation/r:Creator,exact,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.creators,core,Creators,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Principal Investigators,close,,ICPSR ranks principal investigators with an Order subfield.,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 resource.publisher,core,Publisher,DataCite,DataCite Metadata Schema 4.7,publisher,exact,,,https://schema.datacite.org/
 resource.publisher,core,Publisher,DC,Dublin Core (DCMI Metadata Terms),publisher,exact,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.publisher,core,Publisher,schema.org,schema.org Dataset,publisher,exact,,,https://schema.org/Dataset
 resource.publisher,core,Publisher,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),distrbtr,close,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+resource.publisher,core,Publisher,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:Citation/r:Publisher,exact,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.publisher,core,Publisher,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Distributors,related,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 resource.publication_year,core,Publication year,DataCite,DataCite Metadata Schema 4.7,publicationYear,exact,,,https://schema.datacite.org/
 resource.publication_year,core,Publication year,DC,Dublin Core (DCMI Metadata Terms),issued,close,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.publication_year,core,Publication year,schema.org,schema.org Dataset,datePublished,close,,,https://schema.org/Dataset
 resource.publication_year,core,Publication year,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),distDate,close,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+resource.publication_year,core,Publication year,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:Citation/r:PublicationDate,close,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
 resource.resource_type,core,Resource type,DataCite,DataCite Metadata Schema 4.7,resourceTypeGeneral,exact,,,https://schema.datacite.org/
 resource.resource_type,core,Resource type,DC,Dublin Core (DCMI Metadata Terms),type,close,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.resource_type,core,Resource type,schema.org,schema.org Dataset,@type,close,,,https://schema.org/Dataset
@@ -23,49 +36,72 @@ resource.identifier,core,Identifier,DataCite,DataCite Metadata Schema 4.7,identi
 resource.identifier,core,Identifier,DC,Dublin Core (DCMI Metadata Terms),identifier,exact,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.identifier,core,Identifier,schema.org,schema.org Dataset,identifier,exact,,,https://schema.org/Dataset
 resource.identifier,core,Identifier,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),IDNo,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+resource.identifier,core,Identifier,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:Citation/r:InternationalIdentifier,close,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.identifier,core,Identifier,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Digital Object Identifier (DOI),exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 resource.description,core,Description,DataCite,DataCite Metadata Schema 4.7,description (Abstract),exact,,,https://schema.datacite.org/
 resource.description,core,Description,DC,Dublin Core (DCMI Metadata Terms),abstract,exact,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.description,core,Description,schema.org,schema.org Dataset,description,exact,,,https://schema.org/Dataset
 resource.description,core,Description,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),abstract,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+resource.description,core,Description,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),s:StudyUnit/r:Abstract,exact,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.description,core,Description,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Summary,exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 resource.keywords,core,Keywords,DataCite,DataCite Metadata Schema 4.7,subject (no scheme),exact,,,https://schema.datacite.org/
 resource.keywords,core,Keywords,DC,Dublin Core (DCMI Metadata Terms),subject,close,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.keywords,core,Keywords,schema.org,schema.org Dataset,keywords,exact,,,https://schema.org/Dataset
 resource.keywords,core,Keywords,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),keyword,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+resource.keywords,core,Keywords,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:Coverage/r:TopicalCoverage/r:Keyword,exact,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.keywords,core,Keywords,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),ICPSR Subject Terms,related,,ICPSR Subject Terms must come from the ICPSR Subject Thesaurus; HuMeta keywords are free text.,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 resource.language,core,Language,DataCite,DataCite Metadata Schema 4.7,language,exact,,,https://schema.datacite.org/
 resource.language,core,Language,DC,Dublin Core (DCMI Metadata Terms),language,exact,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.language,core,Language,schema.org,schema.org Dataset,inLanguage,exact,,,https://schema.org/Dataset
 resource.language,core,Language,BCP 47,IETF BCP 47 language tags,language tag,exact,,,https://www.rfc-editor.org/info/bcp47
+resource.language,core,Language,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:Citation/r:Language,close,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
 resource.license,core,License,DataCite,DataCite Metadata Schema 4.7,rightsList,exact,,,https://schema.datacite.org/
 resource.license,core,License,DC,Dublin Core (DCMI Metadata Terms),license,exact,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.license,core,License,schema.org,schema.org Dataset,license,exact,,,https://schema.org/Dataset
 resource.license,core,License,SPDX,SPDX License List,license identifier,exact,,,https://spdx.org/licenses/
+resource.license,core,License,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:Citation/r:Copyright,related,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.license,core,License,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),License,exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 resource.funding,core,Funding,DataCite,DataCite Metadata Schema 4.7,fundingReferences,exact,,,https://schema.datacite.org/
 resource.funding,core,Funding,schema.org,schema.org Dataset,funder,close,,,https://schema.org/Dataset
 resource.funding,core,Funding,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),fundAg / grantNo,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+resource.funding,core,Funding,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:FundingInformation,exact,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.funding,core,Funding,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Funding Sources,exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 resource.collection_dates,core,Data collection dates,DataCite,DataCite Metadata Schema 4.7,date (Collected),exact,,,https://schema.datacite.org/
 resource.collection_dates,core,Data collection dates,ISO 8601,ISO 8601 dates,date,exact,,,https://www.iso.org/iso-8601-date-and-time-format.html
 resource.collection_dates,core,Data collection dates,DC,Dublin Core (DCMI Metadata Terms),temporal,related,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.collection_dates,core,Data collection dates,schema.org,schema.org Dataset,temporalCoverage,related,,,https://schema.org/Dataset
 resource.collection_dates,core,Data collection dates,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),collDate,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+resource.collection_dates,core,Data collection dates,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),d:CollectionEvent/d:DataCollectionDate,exact,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.collection_dates,core,Data collection dates,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Collection Dates,exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 resource.geography,core,Geographic coverage,DataCite,DataCite Metadata Schema 4.7,geoLocationPlace,exact,,,https://schema.datacite.org/
 resource.geography,core,Geographic coverage,ISO 3166,ISO 3166-1 alpha-2 country codes,country code,exact,,,https://www.iso.org/iso-3166-country-codes.html
 resource.geography,core,Geographic coverage,DC,Dublin Core (DCMI Metadata Terms),spatial,close,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.geography,core,Geographic coverage,schema.org,schema.org Dataset,spatialCoverage,close,,,https://schema.org/Dataset
 resource.geography,core,Geographic coverage,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),nation / geogCover,close,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+resource.geography,core,Geographic coverage,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:Coverage/r:SpatialCoverage,close,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.geography,core,Geographic coverage,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Geographic Coverage Areas,close,,ICPSR records places with GeoNames.,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 resource.related,core,Related resources,DataCite,DataCite Metadata Schema 4.7,relatedIdentifiers,exact,,,https://schema.datacite.org/
 resource.related,core,Related resources,DC,Dublin Core (DCMI Metadata Terms),relation,close,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 resource.related,core,Related resources,schema.org,schema.org Dataset,citation,related,,,https://schema.org/Dataset
+resource.related,core,Related resources,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:OtherMaterial,related,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+resource.related,core,Related resources,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Preregistration,close,,A related resource whose resource_type is StudyRegistration.,https://icpsr.github.io/metadata/icpsr_metadata_schema/
+resource.related,core,Related resources,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Data Management Plan,close,,A related resource whose resource_type is OutputManagementPlan.,https://icpsr.github.io/metadata/icpsr_metadata_schema/
+resource.related,core,Related resources,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),External Data Sources,related,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.fields,core,Research field,HuMeta,HuMeta profile (element or vocabulary defined by this profile),research_field vocabulary,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.fields,core,Research field,OECD FOS,"OECD Fields of Science and Technology (FOS), as used by DataCite",category,exact,,,http://www.oecd.org/science/inno/38235147.pdf
 study.fields,core,Research field,DataCite,DataCite Metadata Schema 4.7,subject (FOS scheme),exact,,,https://schema.datacite.org/
 study.fields,core,Research field,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),topcClas,close,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+study.fields,core,Research field,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),ICPSR Subject Terms,related,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.design.topic,core,Topic / content domain,HuMeta,HuMeta profile (element or vocabulary defined by this profile),design.topic,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.design.topic,core,Topic / content domain,DataCite,DataCite Metadata Schema 4.7,subject,close,,,https://schema.datacite.org/
 study.design.topic,core,Topic / content domain,DC,Dublin Core (DCMI Metadata Terms),subject,close,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 study.design.topic,core,Topic / content domain,schema.org,schema.org Dataset,about,close,,,https://schema.org/Dataset
+study.design.topic,core,Topic / content domain,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Summary,related,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.design.research_questions,core,Research questions and aims,HuMeta,HuMeta profile (element or vocabulary defined by this profile),design.research_questions,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.design.research_questions,core,Research questions and aims,DataCite,DataCite Metadata Schema 4.7,description (Methods),close,,,https://schema.datacite.org/
 study.design.research_questions,core,Research questions and aims,DC,Dublin Core (DCMI Metadata Terms),description,related,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
+study.design.research_questions,core,Research questions and aims,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),s:StudyUnit/r:Purpose,close,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+study.design.research_questions,core,Research questions and aims,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Study Purpose,close,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.design.frameworks,core,Theoretical framework,HuMeta,HuMeta profile (element or vocabulary defined by this profile),framework list,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.design.frameworks,core,Theoretical framework,DataCite,DataCite Metadata Schema 4.7,subject (scheme),close,,,https://schema.datacite.org/
 study.design.frameworks,core,Theoretical framework,schema.org,schema.org Dataset,about,related,,,https://schema.org/Dataset
@@ -75,14 +111,20 @@ study.design.unit_of_analysis,core,Unit of analysis,HuMeta,HuMeta profile (eleme
 study.design.unit_of_analysis,core,Unit of analysis,DDI CV,DDI Alliance Controlled Vocabularies (CC BY 4.0),AnalysisUnit 2.1.3,exact,,,https://rdf-vocabulary.ddialliance.org/
 study.design.unit_of_analysis,core,Unit of analysis,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),anlyUnit,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
 study.design.unit_of_analysis,core,Unit of analysis,DataCite,DataCite Metadata Schema 4.7,subject (scheme),close,,,https://schema.datacite.org/
+study.design.unit_of_analysis,core,Unit of analysis,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:AnalysisUnit,exact,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+study.design.unit_of_analysis,core,Unit of analysis,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Units of Analysis,exact,,Both use the DDI Alliance AnalysisUnit vocabulary.,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.design.sampling_procedure,core,Sampling procedure,HuMeta,HuMeta profile (element or vocabulary defined by this profile),sampling_procedure vocabulary,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.design.sampling_procedure,core,Sampling procedure,DDI CV,DDI Alliance Controlled Vocabularies (CC BY 4.0),SamplingProcedure 2.0.2,exact,,,https://rdf-vocabulary.ddialliance.org/
 study.design.sampling_procedure,core,Sampling procedure,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),sampProc,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
 study.design.sampling_procedure,core,Sampling procedure,DataCite,DataCite Metadata Schema 4.7,subject (scheme),close,,,https://schema.datacite.org/
+study.design.sampling_procedure,core,Sampling procedure,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),d:SamplingProcedure,close,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+study.design.sampling_procedure,core,Sampling procedure,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Sampling Procedures,exact,,Both use the DDI Alliance SamplingProcedure vocabulary.,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.constructs,core,Constructs measured,HuMeta,HuMeta profile (element or vocabulary defined by this profile),construct vocabulary,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.constructs,core,Constructs measured,ERIC,ERIC Thesaurus,descriptors,close,,,https://eric.ed.gov/?ti=all
 study.constructs,core,Constructs measured,schema.org,schema.org Dataset,variableMeasured,close,,,https://schema.org/Dataset
 study.constructs,core,Constructs measured,DataCite,DataCite Metadata Schema 4.7,subject (scheme),close,,,https://schema.datacite.org/
+study.constructs,core,Constructs measured,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),c:Concept,close,seeking_input,"DDI concepts carry no theory or validity evidence; HuMeta construct ids can serve as the concepts' identifiers, so variables and questions in DDI-Lifecycle can point to them.",https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+study.constructs,core,Constructs measured,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Scales,related,,"ICPSR's Scales is a free-text list of scales, measures or inventories; it has no link to constructs, theory or validity evidence.",https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.discipline,core,Discipline or subject area,ANZSRC FoR,Australian and New Zealand Standard Research Classification 2020: Fields of Research (ABS and Stats NZ),Fields of Research 2020 (divisions and groups),exact,,,https://linked.data.gov.au/def/anzsrc-for/2020
 study.discipline,core,Discipline or subject area,OECD FOS,"OECD Fields of Science and Technology (FOS), as used by DataCite",subcategory (per term),close,,,http://www.oecd.org/science/inno/38235147.pdf
 study.discipline,core,Discipline or subject area,ERIC,ERIC Thesaurus,descriptors,close,,,https://eric.ed.gov/?ti=all
@@ -102,6 +144,8 @@ education.undergraduate_levels,education,Undergraduate course level,DataCite,Dat
 study.population.description,core,Population description,HuMeta,HuMeta profile (element or vocabulary defined by this profile),population.description,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.population.description,core,Population description,DataCite,DataCite Metadata Schema 4.7,description (Methods),close,,,https://schema.datacite.org/
 study.population.description,core,Population description,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),universe,close,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+study.population.description,core,Population description,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),c:Universe,close,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+study.population.description,core,Population description,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Universe,close,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.population.sample_size,core,Sample size,HuMeta,HuMeta profile (element or vocabulary defined by this profile),population.sample_size,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.population.sample_size,core,Sample size,DataCite,DataCite Metadata Schema 4.7,sizes,close,,,https://schema.datacite.org/
 education.institution_types,education,Institution type,HuMeta,HuMeta profile (element or vocabulary defined by this profile),institution_type vocabulary,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
@@ -121,6 +165,8 @@ study.evidence.study_designs,core,Study design,ERIC,ERIC Thesaurus,descriptors,c
 study.evidence.study_designs,core,Study design,DataCite,DataCite Metadata Schema 4.7,description (Methods),close,,,https://schema.datacite.org/
 study.evidence.study_designs,core,Study design,DDI CV,DDI Alliance Controlled Vocabularies (CC BY 4.0),TimeMethod 1.2.3 (time-related designs),related,,,https://rdf-vocabulary.ddialliance.org/
 study.evidence.study_designs,core,Study design,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),timeMeth,related,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+study.evidence.study_designs,core,Study design,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Time Methods,related,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
+study.evidence.study_designs,core,Study design,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Study Design,related,,ICPSR's Study Design is free text about contacting participants and gathering data.,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.evidence.measurement_evidence,core,Measurement evidence,HuMeta,HuMeta profile (element or vocabulary defined by this profile),measurement_evidence vocabulary,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.evidence.measurement_evidence,core,Measurement evidence,AERA/APA/NCME,Standards for Educational and Psychological Testing (2014),sources of validity evidence,close,,,https://www.testingstandards.net/
 study.evidence.measurement_evidence,core,Measurement evidence,ERIC,ERIC Thesaurus,descriptors,close,,,https://eric.ed.gov/?ti=all
@@ -129,6 +175,8 @@ study.evidence.data_collection_methods,core,Data collection method,DDI CV,DDI Al
 study.evidence.data_collection_methods,core,Data collection method,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),collMode,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
 study.evidence.data_collection_methods,core,Data collection method,ERIC,ERIC Thesaurus,descriptors,close,,,https://eric.ed.gov/?ti=all
 study.evidence.data_collection_methods,core,Data collection method,schema.org,schema.org Dataset,measurementTechnique,close,,,https://schema.org/Dataset
+study.evidence.data_collection_methods,core,Data collection method,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),d:ModeOfCollection,close,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+study.evidence.data_collection_methods,core,Data collection method,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Collection Modes,close,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.evidence.analysis_methods,core,Analysis method,HuMeta,HuMeta profile (element or vocabulary defined by this profile),analysis_method vocabulary,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.evidence.analysis_methods,core,Analysis method,DataCite,DataCite Metadata Schema 4.7,description (Methods),close,,,https://schema.datacite.org/
 study.evidence.analysis_methods,core,Analysis method,ERIC,ERIC Thesaurus,descriptors,close,,,https://eric.ed.gov/?ti=all
@@ -136,10 +184,12 @@ study.sources.types,core,Source type,HuMeta,HuMeta profile (element or vocabular
 study.sources.types,core,Source type,DDI CV,DDI Alliance Controlled Vocabularies (CC BY 4.0),GeneralDataFormat 2.0.3 / DataSourceType 1.0.2,close,,,https://rdf-vocabulary.ddialliance.org/
 study.sources.types,core,Source type,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),dataKind,related,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
 study.sources.types,core,Source type,DC,Dublin Core (DCMI Metadata Terms),type,close,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
+study.sources.types,core,Source type,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Data Source Types,close,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.sources.description,core,Sources description,HuMeta,HuMeta profile (element or vocabulary defined by this profile),sources.description,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.sources.description,core,Sources description,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),dataSrc,close,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
 study.sources.description,core,Sources description,DC,Dublin Core (DCMI Metadata Terms),source,related,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 study.sources.description,core,Sources description,DataCite,DataCite Metadata Schema 4.7,description (Methods),close,,,https://schema.datacite.org/
+study.sources.description,core,Sources description,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),External Data Sources,related,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.sources.holdings,core,Holding institutions or platforms,HuMeta,HuMeta profile (element or vocabulary defined by this profile),sources.holdings,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.sources.holdings,core,Holding institutions or platforms,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),srcOrig,related,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
 study.sources.time_period,core,Time period of sources,HuMeta,HuMeta profile (element or vocabulary defined by this profile),sources.time_period,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
@@ -147,6 +197,7 @@ study.sources.time_period,core,Time period of sources,DC,Dublin Core (DCMI Metad
 study.sources.time_period,core,Time period of sources,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),timePrd,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
 study.sources.time_period,core,Time period of sources,schema.org,schema.org Dataset,temporalCoverage,exact,,,https://schema.org/Dataset
 study.sources.time_period,core,Time period of sources,DataCite,DataCite Metadata Schema 4.7,date (Coverage),exact,,,https://schema.datacite.org/
+study.sources.time_period,core,Time period of sources,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Time Periods,close,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.sources.rights,core,Rights status of sources,HuMeta,HuMeta profile (element or vocabulary defined by this profile),source_rights vocabulary,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.sources.rights,core,Rights status of sources,RightsStatements,RightsStatements.org rights statements,rights statement,related,,,https://rightsstatements.org/
 study.sources.rights,core,Rights status of sources,DC,Dublin Core (DCMI Metadata Terms),rights,close,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
@@ -170,6 +221,7 @@ study.ethics.access_level,core,Access level,DC,Dublin Core (DCMI Metadata Terms)
 study.ethics.access_level,core,Access level,schema.org,schema.org Dataset,conditionsOfAccess,close,,,https://schema.org/Dataset
 study.ethics.access_level,core,Access level,DataCite,DataCite Metadata Schema 4.7,rightsList,close,,,https://schema.datacite.org/
 study.ethics.access_level,core,Access level,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),restrctn,close,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+study.ethics.access_level,core,Access level,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),License,related,,ICPSR's schema has no access-level element; ICPSR handles restricted access through its own agreements.,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 study.ethics.governance_notes,core,Governance notes,HuMeta,HuMeta profile (element or vocabulary defined by this profile),ethics.governance_notes,exact,,,https://github.com/stemedplus/humeta-profile/blob/main/README.md
 study.ethics.governance_notes,core,Governance notes,DC,Dublin Core (DCMI Metadata Terms),accessRights,related,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 study.ethics.governance_notes,core,Governance notes,DataCite,DataCite Metadata Schema 4.7,description (Other),close,,,https://schema.datacite.org/
@@ -185,12 +237,21 @@ study.care.local_contexts_project,core,Local Contexts project,DataCite,DataCite 
 study.care.local_contexts_labels,core,Local Contexts Labels and Notices,Local Contexts,Local Contexts Traditional Knowledge and Biocultural Labels and Notices,TK/BC Labels and Notices,exact,,,https://localcontexts.org/
 social_science.kind_of_data,social_science,Kind of data,DDI CV,DDI Alliance Controlled Vocabularies (CC BY 4.0),KindOfData 1.0.0,exact,,,https://rdf-vocabulary.ddialliance.org/
 social_science.kind_of_data,social_science,Kind of data,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),dataKind,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+social_science.kind_of_data,social_science,Kind of data,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),r:KindOfData,exact,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+social_science.kind_of_data,social_science,Kind of data,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Data Source Types,related,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 social_science.universe,social_science,Universe,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),universe,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+social_science.universe,social_science,Universe,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),c:Universe,exact,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
+social_science.universe,social_science,Universe,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Universe,exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 social_science.geographic_unit,social_science,Smallest geographic unit,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),geogUnit,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+social_science.geographic_unit,social_science,Smallest geographic unit,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Smallest Geographic Unit,exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
+social_science.nationally_representative,social_science,Nationally representative sample,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Nationally Representative Sample,exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 social_science.response_rate,social_science,Response rate,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),respRate,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+social_science.response_rate,social_science,Response rate,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Response Rates,exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 social_science.weighting,social_science,Weighting,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),weight,exact,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
+social_science.weighting,social_science,Weighting,ICPSR,ICPSR Metadata Schema (updated 2026-12-14),Weights,exact,,,https://icpsr.github.io/metadata/icpsr_metadata_schema/
 social_science.ddi_record,social_science,Full DDI documentation,DDI-C,DDI-Codebook 2.5 (Data Documentation Initiative),codeBook (the study's DDI record),related,,,https://ddialliance.org/Specification/DDI-Codebook/2.5/
 social_science.ddi_record,social_science,Full DDI documentation,DataCite,DataCite Metadata Schema 4.7,relatedIdentifier,close,,,https://schema.datacite.org/
+social_science.ddi_record,social_science,Full DDI documentation,DDI-L,DDI-Lifecycle 3.3 (Data Documentation Initiative),s:StudyUnit (the study's DDI-Lifecycle record),related,seeking_input,,https://ddialliance.org/Specification/DDI-Lifecycle/3.3/
 humanities.research_activities,humanities,Research activities,TaDiRAH,"TaDiRAH 2.0.3: Taxonomy of Digital Research Activities in the Humanities (DARIAH, CC0)",concepts (version 2.0.3),exact,,,https://vocabs.dariah.eu/tadirah/
 humanities.research_activities,humanities,Research activities,DataCite,DataCite Metadata Schema 4.7,subject (scheme),close,,,https://schema.datacite.org/
 humanities.objects_of_study,humanities,"Works, creators, or objects studied",DC,Dublin Core (DCMI Metadata Terms),subject,close,,,https://www.dublincore.org/specifications/dublin-core/dcmi-terms/

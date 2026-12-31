@@ -99,6 +99,8 @@ def to_ddi_codebook_xml(record: dict, plan: dict | None = None, lib: Library | N
     cit = b.el(study, "citation")
     titl = b.el(cit, "titlStmt")
     b.el(titl, "titl", res["title"])
+    for alt in res.get("alternate_titles") or []:
+        b.el(titl, "altTitl", alt)
     ident = res.get("identifier") or {}
     if ident.get("value"):
         b.el(titl, "IDNo", ident["value"], agency=ident.get("type"))
@@ -187,6 +189,8 @@ def to_ddi_codebook_xml(record: dict, plan: dict | None = None, lib: Library | N
     frameworks = [lib.frameworks[f]["label"] for f in s["design"].get("frameworks") or [] if f in lib.frameworks]
     if frameworks:
         b.el(method, "notes", "Theoretical framework: " + "; ".join(frameworks))
+    if social.get("nationally_representative") is not None:
+        b.el(method, "notes", "Nationally representative sample: " + ("yes" if social["nationally_representative"] else "no"))
     if (social.get("response_rate") or "").strip():
         b.el(b.el(method, "anlyInfo"), "respRate", social["response_rate"].strip())
     if not len(method):

@@ -1,6 +1,6 @@
 # HuMeta: The Social Science, Humanities, and Education Study Metadata Profile
 
-**Version:** 1.0.0-draft.5 · **Status:** Draft for community comment · **Namespace prefix:** `humeta`
+**Version:** 1.0.0-draft.6 · **Status:** Draft for community comment · **Namespace prefix:** `humeta`
 
 The HuMeta profile is a shared way to describe research studies
 and the data, instruments, and records they produce across the social
@@ -52,9 +52,9 @@ collection modes, designs, and source types map to them, so the same terms
 work in education, social science, and humanities records.
 
 Every record also carries standard citation metadata, and the profile defines
-crosswalks to **DataCite Metadata Schema 4.7**, **DDI-Codebook**, and the
-**ERIC Thesaurus**, with alignments to Dublin Core, schema.org, and other
-standards, so records work
+crosswalks to **DataCite Metadata Schema 4.7**, **DDI-Codebook**, the
+**ICPSR Metadata Schema**, and the **ERIC Thesaurus**, with alignments to
+DDI-Lifecycle, Dublin Core, schema.org, and other standards, so records work
 with DOI registration, repositories, and indexes that people already use.
 
 The profile began as the STEMEd+ Metadata Application Profile for STEM
@@ -89,11 +89,12 @@ and public comment.
 |---|---|
 | `profile.json` | **Source.** Element definitions, obligations, DataCite mappings, rules |
 | `vocabularies.json` | **Source.** Controlled vocabularies with permanent term codes and ERIC mappings |
-| [`constructs.json`](https://github.com/stemedplus/humeta-library/blob/main/constructs.json) in the [HuMeta Instrument Library](https://github.com/stemedplus/humeta-library) | **Source.** The construct vocabulary (shared with the instrument library) |
+| [`constructs.json`](https://github.com/stemedplus/humeta-library/blob/main/constructs.json) in the [HuMeta library catalogue](https://github.com/stemedplus/humeta-library) | **Source.** The construct vocabulary (shared with the instrument library) |
 | [`elements.md`](elements.md) | Readable reference for every element, rule, and vocabulary (generated) |
 | `schema/humeta-record.schema.json` | JSON Schema for records (generated) |
 | `crosswalks/datacite-4.7.csv` | Element-to-DataCite crosswalk (generated) |
 | `crosswalks/alignments.csv` | Every element's alignment to DataCite, Dublin Core, schema.org, ERIC and other standards, with match type (generated) |
+| `crosswalks/icpsr.csv` | Two-way crosswalk with the ICPSR Metadata Schema: every element's ICPSR match or none, then ICPSR elements with no HuMeta match (generated) |
 | `crosswalks/ddi.csv` | Vocabulary terms mapped to DDI controlled vocabularies, OECD Fields of Science, ISCED, and RightsStatements.org (generated) |
 | `crosswalks/eric.csv` | Vocabulary-to-ERIC descriptor crosswalk with verification status (generated) |
 | `crosswalks/eric_descriptor_status.json` | Which ERIC descriptors have been verified, and how |
@@ -245,7 +246,7 @@ to these elements should be made with Indigenous data governance experts.
 ## 5. Vocabularies
 
 Vocabularies are in `vocabularies.json` and the construct vocabulary is in the
-HuMeta Instrument Library's
+HuMeta library catalogue's
 [`constructs.json`](https://github.com/stemedplus/humeta-library/blob/main/constructs.json). Rules for maintaining them:
 
 * Term codes are **permanent**. A code is never renamed or reused; a term that
@@ -273,8 +274,9 @@ alignments beside each field, `elements.md` shows them per element, and
 
 Alignments marked `seeking_input` are ones we are not yet sure of, and we
 would welcome comment from people who know those standards. At present these
-are the Dublin Core and schema.org alignments for education level, and the
-Dublin Core alignment for instructional approach. In those standards the
+are the Dublin Core and schema.org alignments for education level, the
+Dublin Core alignment for instructional approach, and every DDI-Lifecycle
+alignment. In those standards the
 terms describe the audience or method a resource is *designed for*. In this
 profile they describe the participants or approach *studied*. Please comment
 through a GitHub issue.
@@ -309,8 +311,45 @@ SamplingProcedure (2.0.2) directly. Data collection methods map to DDI
 ModeOfCollection (5.0.1), time-related study designs to DDI TimeMethod
 (1.2.3), and source types to DDI GeneralDataFormat (2.0.3) and DataSourceType
 (1.0.2). The DDI vocabularies are published by the DDI Alliance under CC BY
-4.0. A DDI-Codebook export, for deposit at ICPSR, Dataverse and CESSDA
-archives, is planned for the Social Science module.
+4.0. The HuMeta Portal exports a study as DDI-Codebook 2.5, for deposit at
+ICPSR, Dataverse and CESSDA archives, and validates the output against the
+official schema. At the variable level each variable names the construct it
+measures as a `concept` from the HuMeta construct list, its ICPSR Subject
+Term where one applies, and a metadata code that is the same in every study
+using that construct, measure, item and target.
+
+### ICPSR Metadata Schema
+
+The ICPSR Metadata Schema (updated 2026-12-14) describes study-level
+metadata for data collections at ICPSR. 31 HuMeta elements align with it
+(14 exact, 8 close, 9 related), including five of ICPSR's eight required
+elements: Title, Principal Investigators, Summary, Time Periods, and
+Geographic Coverage Areas. Of the other three, ICPSR assigns the Study Number
+and DOI, and Subject Terms come from ICPSR's own thesaurus; HuMeta keywords
+and research fields relate to them, and the
+construct vocabulary uses ICPSR Subject Terms to name constructs when no ERIC
+descriptor fits. Units of analysis and sampling use the same DDI
+vocabularies in both.
+
+`crosswalks/icpsr.csv` lists the match for every HuMeta element, or `none`,
+and then the ICPSR elements that no HuMeta element matches, with a note on
+each. HuMeta elements with no ICPSR match cover theory and constructs,
+education context, ethics, consent and Indigenous data governance, and
+humanities sources. ICPSR elements with no HuMeta match are mostly set by the
+repository (Study Number, Version History, Citation, ADA Accessibility) or
+describe deposited files.
+
+### DDI-Lifecycle
+
+Elements also align with DDI-Lifecycle 3.3 where it has an equivalent, for
+example `r:Citation/r:Title`, `s:StudyUnit/r:Abstract`, `r:AnalysisUnit`,
+`d:ModeOfCollection`, `c:Universe`, and `c:Concept`. DDI-Lifecycle can link
+variables to the questions and instruments they came from and to concepts,
+which is how HuMeta links variables, instrument items, and constructs; HuMeta
+construct identifiers can serve as the identifiers of DDI concepts. These
+alignments are marked `seeking_input` until they are reviewed by people who
+work with DDI-Lifecycle. A DDI-Lifecycle export of a study's instrument, item,
+variable, and construct links is on the HuMeta Portal's roadmap.
 
 ### ANZSRC Fields of Research and OECD Fields of Science
 
@@ -384,13 +423,13 @@ endorsement; see [`endorsement/`](endorsement/).
 
 ## 9. License and citation
 
-The profile (this repository, and the construct vocabulary in the [HuMeta Instrument Library](https://github.com/stemedplus/humeta-library)'s `constructs.json`) is licensed under
+The profile (this repository, and the construct vocabulary in the [HuMeta library catalogue](https://github.com/stemedplus/humeta-library)'s `constructs.json`) is licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ([LICENSE.md](LICENSE.md)), like the rest
 of the HuMeta library. Code implementing it, such as the [HuMeta Portal](https://github.com/stemedplus/HuMeta), is AGPL-3.0-or-later. Cite as:
 
 > Libarkin, J. C., & HuMeta contributors. (2026). *HuMeta: The
 > Social Science, Humanities, and Education Study Metadata Profile* (Version
-> 1.0.0-draft.5). https://github.com/stemedplus/humeta-profile
+> 1.0.0-draft.6). https://github.com/stemedplus/humeta-profile
 
 A DOI will be registered for version 1.0.0 (DataCite resourceTypeGeneral
 `Standard`).

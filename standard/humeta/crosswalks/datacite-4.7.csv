@@ -1,5 +1,6 @@
 element,module,label,obligation,cardinality,vocabulary,datacite_4_7
 resource.title,core,Title,M,1,,titles.title
+resource.alternate_titles,core,Alternate titles,O,0..n,,titles.title (titleType AlternativeTitle)
 resource.creators,core,Creators,M,1..n,,creators (nameIdentifier with nameIdentifierScheme ORCID; affiliation)
 resource.publisher,core,Publisher,O,1,,publisher
 resource.publication_year,core,Publication year,O,1,,publicationYear
@@ -58,6 +59,7 @@ study.care.local_contexts_labels,core,Local Contexts Labels and Notices,O,0..n,,
 social_science.kind_of_data,social_science,Kind of data,O,0..1,kind_of_data,descriptions (descriptionType Methods)
 social_science.universe,social_science,Universe,O,0..1,,descriptions (descriptionType Methods)
 social_science.geographic_unit,social_science,Smallest geographic unit,O,0..1,,descriptions (descriptionType Methods)
+social_science.nationally_representative,social_science,Nationally representative sample,O,0..1,,descriptions (descriptionType Methods)
 social_science.response_rate,social_science,Response rate,O,0..1,,descriptions (descriptionType Methods)
 social_science.weighting,social_science,Weighting,O,0..1,,descriptions (descriptionType Methods)
 social_science.ddi_record,social_science,Full DDI documentation,O,0..1,,"relatedIdentifiers (relatedIdentifierType URL, relationType IsDocumentedBy)"

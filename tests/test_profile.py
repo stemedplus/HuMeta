@@ -283,8 +283,10 @@ def test_every_element_has_alignments_to_known_standards(p):
 
 
 def test_alignment_badges(p):
-    assert profile.alignment_badges("resource.title", p) == "`DataCite: titles.title` `DC: title` `schema.org: name` `DDI-C: titl`"
-    assert profile.alignment_badges("resource.publication_year", p).count("≈") == 3
+    assert profile.alignment_badges("resource.title", p) == (
+        "`DataCite: titles.title` `DC: title` `schema.org: name` `DDI-C: titl` "
+        f"`DDI-L: r:Citation/r:Title` {profile.SEEKING_INPUT_BADGE} `ICPSR: Title`")
+    assert profile.alignment_badges("resource.publication_year", p).count("≈") == 4
     assert profile.alignment_badges("study.constructs", p).startswith("`HuMeta`")
     assert "Close match: Dublin Core" in profile.alignment_help("resource.publication_year", p)
 
@@ -425,7 +427,8 @@ def test_social_science_module_uses_ddi_and_links_the_ddi_record(lib, p):
     methods = next(d["description"] for d in data["descriptions"] if d["descriptionType"] == "Methods")
     assert "Kind of data (DDI): Mixed." in methods and "Universe: Public English-language posts" in methods
     for e in p.definition["elements"]:
-        if e["module"] == "social_science" and e["id"] != "social_science.ddi_record":
+        # nationally_representative comes from ICPSR's schema; DDI-Codebook has no element for it (it goes in a method note)
+        if e["module"] == "social_science" and e["id"] not in ("social_science.ddi_record", "social_science.nationally_representative"):
             assert any(a["standard"] in ("ddi", "ddi_cv") and a["match"] == "exact" for a in e["alignments"]), e["id"]
 
 
@@ -540,3 +543,28 @@ def test_schema_org_project_uses_member_and_accepted_properties(lib, p):
         assert key not in data
     assert data["funding"][0]["@type"] == "Grant"
     assert data["funding"][0]["funder"]["name"]
+
+
+def test_draft6_fields_export_to_datacite_and_ddi(lib, p):
+    from oem import ddi
+    record = copy.deepcopy(ONLINE)
+    record["resource"]["alternate_titles"] = ["ODD"]
+    record["resource"]["related"] = profile.with_related_link([], "StudyRegistration", "https://doi.org/10.17605/OSF.IO/ABCDE")
+    record["resource"]["related"] = profile.with_related_link(record["resource"]["related"], "OutputManagementPlan", "https://dmp.example.org/plan/1")
+    record["social_science"]["nationally_representative"] = False
+    assert profile.is_valid(record, lib, p)
+    assert profile.related_link(record["resource"], "StudyRegistration") == "10.17605/OSF.IO/ABCDE"
+    data = profile.to_datacite_json(record, lib, p)
+    assert {"title": "ODD", "titleType": "AlternativeTitle"} in data["titles"]
+    assert {"relatedIdentifier": "10.17605/OSF.IO/ABCDE", "relatedIdentifierType": "DOI", "relationType": "IsDocumentedBy",
+            "resourceTypeGeneral": "StudyRegistration"} in data["relatedIdentifiers"]
+    assert any(r.get("resourceTypeGeneral") == "OutputManagementPlan" and r["relatedIdentifierType"] == "URL"
+               for r in data["relatedIdentifiers"])
+    methods = next(d["description"] for d in data["descriptions"] if d["descriptionType"] == "Methods")
+    assert "Nationally representative sample: no." in methods
+    xml = profile.to_datacite_xml(record, lib, p)
+    assert 'titleType="AlternativeTitle"' in xml and 'resourceTypeGeneral="StudyRegistration"' in xml
+    codebook_xml = ddi.to_ddi_codebook_xml(record, lib=lib, p=p)
+    assert "<altTitl>ODD</altTitl>" in codebook_xml and "Nationally representative sample: no" in codebook_xml
+    record["resource"]["related"] = profile.with_related_link(record["resource"]["related"], "StudyRegistration", "")
+    assert profile.related_link(record["resource"], "StudyRegistration") == ""
