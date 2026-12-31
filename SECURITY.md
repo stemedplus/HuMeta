@@ -105,6 +105,34 @@ We aim to deploy fixes within these times of confirming a problem:
 4. Tell the people affected, and the reporter, what happened and what changed.
 5. Record what we learned and update this policy if needed.
 
+## Backups and continuity
+
+HuMeta keeps almost nothing that exists in only one place, so recovering from a lost account, host or service
+means redeploying, not restoring.
+
+| What | Where it lives | If it's lost |
+| --- | --- | --- |
+| Code, library records, the HuMeta profile, documentation | The three public GitHub repositories, with full history | Restore from any clone, a release archive, or Software Heritage |
+| Each release | Its GitHub release (source archives, SBOM, checksums, signed provenance) and a deposit with its own DOI in the STEMEd+ Commons Library | Download it from either |
+| The running portal | Streamlit Community Cloud, built from `main`; it stores no user data | Redeploy from `main`, or run the Dockerfile on another host |
+| The library catalogue website | GitHub Pages, rebuilt daily from humeta-library | Rebuild with the Site workflow |
+| Researchers' studies and data | Their own deposits, with DOIs, in the STEMEd+ Commons Library; project files kept by the researchers | Not held by HuMeta |
+| The app's credentials | The hosting service's secrets only | Issue new ones (see "Access"); none are needed to recover the code |
+
+* **Archived copies.** [Software Heritage](https://www.softwareheritage.org/) archives public GitHub repositories.
+  Maintainers ask it to save the three repositories ("Save code now") after each release.
+* **Releases with DOIs.** After each tagged release, a maintainer deposits the release's source archive, SBOM and
+  checksums in the STEMEd+ Commons Library as a new version of the HuMeta software record. Each release then has its
+  own DOI, and every version is listed under one record. This is done by hand, so no repository holds a credential for
+  the Library.
+* **Accounts.** The `stemedplus` GitHub organization keeps at least two owners, so losing one account doesn't lock
+  the project out. Hosting and analytics accounts are tied to a project address, not a personal one.
+* **Monitoring.** The uptime check opens an issue when the portal stops answering and closes it when it's back.
+  Weekly checks confirm that the Docker image still builds and starts.
+* **Moving hosts.** If Streamlit Community Cloud is unavailable or no longer suitable, the portal runs from the
+  Dockerfile on any server, such as a university or cloud host, with the same secrets file. Sign-in needs only its
+  redirect address updated.
+
 ## Privacy practices
 
 * Private study plans and datasets are never stored by the app: plans live in

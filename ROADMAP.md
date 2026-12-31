@@ -77,9 +77,12 @@ their data with common names and metadata, and sharing data responsibly.
 9. **Working groups.** Keep the Social Science and Arts and Humanities module
    groups going (see 0b), and form new groups when a task needs one, such as
    accessibility or training; each closes when its work is done.
-10. **Archived releases.** Archive every tagged release with its own DOI in the
-    STEMEd+ Commons Library, ideally through a GitHub connection built with
-    Knowledge Commons.
+10. **Archived releases.** Every tagged release gets its own DOI as a new
+    version of the HuMeta software record in the STEMEd+ Commons Library,
+    deposited by hand for now (see `SECURITY.md`, "Backups and continuity"), and
+    is saved to Software Heritage. Later: a GitHub connection, built with the
+    STEMEd+ Commons Library's hosts, that deposits releases without a stored
+    credential.
 11. **Yearly review.** Review this roadmap and HuMeta's governance once a year,
     share the results with the STEMEd+ governance group, and publish what
     changed.
