@@ -160,6 +160,38 @@ helpers in the app or write obviously artificial values.
 If you find sensitive information anywhere in the repository, do not open a
 public issue; follow [SECURITY.md](SECURITY.md).
 
+## Security for contributors
+
+HuMeta is used to describe studies about people, so a careless change can expose
+someone. Three habits keep contributions safe:
+
+* **Never commit credentials.** No passwords, API keys, tokens, `secrets.toml`
+  files or private keys, in code, tests, examples, screenshots or issue text.
+  The app runs without secrets in development and in GitHub Codespaces; if a
+  change seems to need one, say so in the pull request and a maintainer will
+  help. If you commit a credential by mistake, tell a maintainer privately
+  ([SECURITY.md](SECURITY.md)) right away: deleting it in a later commit is not
+  enough, because it stays in the history. GitHub's push protection also blocks
+  many credentials before they're pushed.
+* **Keep participant data out of examples,** as the section above says. Use the
+  synthetic data helpers or obviously made-up values, and check screenshots and
+  uploaded files, not only code.
+* **Check a new dependency before adding it.** Every package you add runs
+  inside HuMeta, so:
+  * prefer the standard library or a package HuMeta already uses;
+  * check that the package is actively maintained, widely used, and licensed
+    compatibly with AGPL-3.0;
+  * copy its exact name from its official page on PyPI: look-alike names
+    (`reqeusts` for `requests`) are a common way to slip in malicious code;
+  * add it to `requirements.txt` with a minimum version, and say in the pull
+    request why it's needed.
+
+  Dependabot and CodeQL check dependencies and code on every pull request, but
+  they can't judge whether a new package is trustworthy: reviewers will ask.
+
+Report anything that looks like a vulnerability privately, as
+[SECURITY.md](SECURITY.md) describes, never in a public issue.
+
 ## Licensing of contributions
 
 Code contributions are licensed under the project's
