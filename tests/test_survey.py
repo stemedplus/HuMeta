@@ -146,3 +146,19 @@ def test_the_example_plan_builds(lib):
 def test_unknown_timepoint(lib):
     with pytest.raises(ValueError):
         SV.build(lib, mixed_plan(), "fu")
+
+
+def test_qualtrics_text_is_safe_and_codes_keep_their_values():
+    survey = SV.Survey([
+        SV.Question("q_zero", SV.SINGLE, "Line one\n\nline [[two]]", "Block [[A]]",
+                    choices=[("0", "None"), ("4", "All"), (True, "Yes")], note="A note\nover lines"),
+        SV.Question("q_text", SV.TEXT, "Why?", "Block [[A]]"),
+        SV.Question("q_next", SV.TEXT, "And?", "Second block"),
+    ])
+    text = SV.to_qualtrics(survey)
+    assert "[[Choice:0]]" in text and "[[Choice:4]]" in text  # numeric strings keep their codes
+    assert "[[Choice:3]]" in text  # True is not a code: its position instead
+    assert "[[two]]" not in text and "[[A]]" not in text  # brackets can't be read as tags
+    assert "Line one line [ [two] ]<br><i>A note over lines</i>" in text  # one line, no blank line inside
+    assert "[[PageBreak]]" not in text  # blocks already start new pages
+    assert text.count("[[Block:") == 2

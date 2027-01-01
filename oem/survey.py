@@ -366,6 +366,22 @@ def _redcap_row(q: Question, form: str, header: str, record_id: bool = False, in
 
 
 # ------------------------------------------------------------------ Qualtrics
+def _qualtrics_text(text: str) -> str:
+    """One line of plain text for the Advanced Format: no blank lines (they end a question's wording) and no
+    double brackets (Qualtrics reads them as tags)."""
+    return _flat(text).replace("[[", "[ [").replace("]]", "] ]")
+
+
+def _recode(code, number: int) -> int:
+    """The choice's own code when it is a whole number (5, or "5"), else its position. True/False never count."""
+    if isinstance(code, bool):
+        return number
+    if isinstance(code, int):
+        return code
+    text = str(code).strip()
+    return int(text) if text.lstrip("-").isdigit() else number
+
+
 def to_qualtrics(survey: Survey) -> str:
     """A Qualtrics Advanced Format text file: one block per section, each question's ID set to its HuMeta name."""
     lines = ["[[AdvancedFormat]]", ""]
@@ -374,10 +390,10 @@ def to_qualtrics(survey: Survey) -> str:
             lines.append(f"[[ED:{q.name}:{q.default}]]" if q.default else f"[[ED:{q.name}]]")
     if lines[-1] != "":
         lines.append("")
-    for block in survey.blocks():
-        lines += [f"[[Block:{block[:100]}]]", ""]
+    for block in survey.blocks():  # each block starts a new page in Qualtrics, so no page breaks are needed
+        lines += [f"[[Block:{_qualtrics_text(block)[:100]}]]", ""]
         for q in (x for x in survey.questions if x.block == block and x.kind != HIDDEN):
-            text = q.text + (f"<br><i>{q.note}</i>" if q.note else "")
+            text = _qualtrics_text(q.text) + (f"<br><i>{_qualtrics_text(q.note)}</i>" if q.note else "")
             if q.kind == INFO:
                 lines += ["[[Question:DB]]", f"[[ID:{q.name}]]", text, ""]
             elif q.kind in (SINGLE, MULTI):
@@ -385,13 +401,11 @@ def to_qualtrics(survey: Survey) -> str:
                 layout = "Horizontal" if q.horizontal else "Vertical"
                 lines += [f"[[Question:MC:{kind}:{layout}]]", f"[[ID:{q.name}]]", text, "", "[[AdvancedChoices]]"]
                 for number, (code, label) in enumerate(q.choices, start=1):
-                    recode = code if isinstance(code, int) else number
-                    lines += [f"[[Choice:{recode}]]", _flat(str(label))]
+                    lines += [f"[[Choice:{_recode(code, number)}]]", _qualtrics_text(str(label))]
                 lines.append("")
             else:
                 lines += ["[[Question:TE:SingleLine]]", f"[[ID:{q.name}]]", text, ""]
-        lines += ["[[PageBreak]]", ""]
-    while lines and lines[-1] in ("", "[[PageBreak]]"):
+    while lines and lines[-1] == "":
         lines.pop()
     return "\n".join(lines) + "\n"
 
