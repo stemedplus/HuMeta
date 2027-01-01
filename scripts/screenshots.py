@@ -23,9 +23,8 @@ MAIN_HEADING = "[data-testid=stMain] [data-testid=stHeading], [data-testid=stMai
 SIZES = {"laptop": (1280, 2000), "phone": (390, 2400)}
 IMPACTS = ("critical", "serious", "moderate", "minor", "unknown")
 
-# Keep these three in step with the download step in .github/workflows/screenshots.yml. The tarball is the
-# axe core release published by Deque on the npm registry, and the workflow refuses to use it if the
-# downloaded bytes do not match this integrity hash.
+# Update these together with AXE_VERSION and AXE_INTEGRITY in .github/workflows/screenshots.yml.
+# The tarball URL must use the workflow's version and the integrity hashes must match.
 AXE_VERSION = "4.14.1"
 AXE_TARBALL_URL = "https://registry.npmjs.org/axe-core/-/axe-core-4.14.1.tgz"
 AXE_INTEGRITY = "sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ=="
@@ -110,32 +109,35 @@ def render_summary(results: list, axe_error: str = "") -> str:
         )
         lines.append("")
         for impact in IMPACTS:
-            found = [
-                (result, violation)
-                for result in results
-                for violation in result.get("violations") or []
-                if impact_of(violation) == impact
-            ]
-            if not found:
+            by_rule = {}
+            for result in results:
+                for violation in result.get("violations") or []:
+                    if impact_of(violation) == impact:
+                        rule = violation.get("id", "unknown rule")
+                        by_rule.setdefault(rule, []).append((result, violation))
+            if not by_rule:
                 continue
             lines += [f"### {impact.capitalize()} impact", ""]
-            for result, violation in found:
-                nodes = violation.get("nodes") or []
-                rule = _cell(violation.get("id", "unknown rule"))
-                help_url = violation.get("helpUrl") or ""
-                rule_text = f"[{rule}]({help_url})" if help_url.startswith("https://") else rule
-                line = (
-                    f"* {_cell(result.get('page', ''))} ({_cell(result.get('size', ''))}): {rule_text}, "
-                    f"{_cell(violation.get('help', ''))} ({len(nodes)} "
-                    f"{'element' if len(nodes) == 1 else 'elements'})"
-                )
-                if nodes:
-                    examples = ", ".join(f"`{_target(node)}`" for node in nodes[:3])
-                    line += f". Example targets: {examples}"
-                    if len(nodes) > 3:
-                        line += f", and {len(nodes) - 3} more in accessibility.json"
-                lines.append(line + ".")
-            lines.append("")
+            for rule, occurrences in by_rule.items():
+                first = occurrences[0][1]
+                help_url = first.get("helpUrl") or ""
+                label = _cell(rule)
+                if help_url.startswith("https://"):
+                    label = f"[{label}]({help_url})"
+                lines += [f"#### {label}", "", _cell(first.get("help", "")), ""]
+                for result, violation in occurrences:
+                    nodes = violation.get("nodes") or []
+                    line = (
+                        f"* {_cell(result.get('page', ''))} ({_cell(result.get('size', ''))}): "
+                        f"{len(nodes)} {'element' if len(nodes) == 1 else 'elements'}"
+                    )
+                    if nodes:
+                        examples = ", ".join(f"`{_target(node)}`" for node in nodes[:3])
+                        line += f". Example targets: {examples}"
+                        if len(nodes) > 3:
+                            line += f", and {len(nodes) - 3} more in accessibility.json"
+                    lines.append(line + ".")
+                lines.append("")
         errors = [result for result in results if result.get("error")]
         if errors:
             lines += ["### Pages the check could not finish", ""]

@@ -48,6 +48,25 @@ def test_summary_reports_by_impact_per_page_and_overall():
     assert "report only" in summary
 
 
+def test_summary_groups_each_rule_across_pages_and_sizes():
+    contrast = RESULTS[0]["violations"][0]
+    results = [
+        RESULTS[0],
+        {"page": "about", "size": "phone", "violations": [{**contrast, "nodes": ["#phone"]}]},
+        {"page": "module-1", "size": "phone", "violations": [{**contrast, "nodes": ["#title"]}]},
+    ]
+    summary = S.render_summary(results)
+    assert summary.count("[color-contrast](") == 1
+    assert summary.count("Text \\| must contrast") == 1
+    assert summary.count("[image-alt](") == 1
+    section = summary.split("[color-contrast](")[1]
+    assert "about (laptop): 4 elements" in section
+    assert "about (phone): 1 element" in section
+    assert "module-1 (phone): 1 element" in section
+    assert "`#phone`" in section and "`#title`" in section
+    assert "| about | phone | 0 | 1 | 0 | 0 | 0 | 1 | 1 |" in summary
+
+
 def test_summary_when_nothing_is_found_or_the_check_did_not_run():
     clean = S.render_summary([{"page": "about", "size": "laptop", "violations": []}])
     assert "**0 rule violations**" in clean and "none found" in clean
