@@ -954,7 +954,7 @@ def _contribute_instrument(rows, study, lib, publish_disabled, publish_hint) -> 
                                                    description=R.pr_description(rec))
             (st.error if "❌" in message else st.success)(message)
             if "❌" not in message:
-                st.info(f"Next: deposit the instrument file itself in the [HuMeta Instrument Library collection]"
+                st.info(f"Next: deposit the instrument file itself in the [STEMEd+ Instruments collection]"
                         f"({CI.INSTRUMENT_COLLECTION_URL}) of the STEMEd+ Commons Library, with the license {CI.LICENSE}. That "
                         "gives it a DOI to cite; maintainers add the link to its Library page.")
 
@@ -1604,7 +1604,7 @@ def _instrument_file(rows: list[dict]) -> list[dict]:
     if given:
         st.markdown("**Your instrument file:** " + ", ".join(f"`{f.name}`" for f in given) + " (from Step 2). "
                     "HuMeta used it for the item wording below. **The file itself isn't sent**: what is sent is listed "
-                    "under *What would be sent*. Deposit the file in the HuMeta Instrument Library collection after "
+                    "under *What would be sent*. Deposit the file in the STEMEd+ Instruments collection after "
                     "you send this (the link appears then).")
         return rows
     upload = st.file_uploader("Your survey, interview protocol, or coding scheme (optional: PDF, Word, or text). "

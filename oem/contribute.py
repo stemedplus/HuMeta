@@ -17,7 +17,7 @@ schemas, with every unknown listed under ``review.needs_check``. Instrument type
 collection methods, the list Module 1 uses.
 
 Only metadata and the team's own wording are sent: no data, and not the uploaded file itself (the researcher
-deposits that in the HuMeta Instrument Library collection, which gives it a DOI).
+deposits that in the STEMEd+ Instruments collection, which gives it a DOI).
 """
 
 from __future__ import annotations
@@ -214,7 +214,7 @@ def contribution(rows: list[dict], study: dict, info: dict, ownership: dict[str,
     doi = study.get("dataset_doi") or next(iter(study.get("paper_dois") or []), "")
     flags = privacy_flags([i.get("stem", "") for i in own_items] + [o["label"] for i in own_items for o in i.get("options", [])])
     needs += ["Confirm settings, disciplines, and education levels.",
-              "Deposit the instrument file in the HuMeta Instrument Library collection and add it under commons_records."]
+              "Deposit the instrument file in the STEMEd+ Instruments collection and add it under commons_records."]
     draft = {
         "id": iid, "name": name, **({"acronym": info["acronym"]} if info.get("acronym") else {}),
         "developers": [{"name": c["name"], **({"orcid": c["orcid"]} if c.get("orcid") else {})} for c in creators] or
