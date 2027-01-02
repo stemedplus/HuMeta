@@ -162,3 +162,12 @@ def test_qualtrics_text_is_safe_and_codes_keep_their_values():
     assert "Line one line [ [two] ]<br><i>A note over lines</i>" in text  # one line, no blank line inside
     assert "[[PageBreak]]" not in text  # blocks already start new pages
     assert text.count("[[Block:") == 2
+
+
+def test_qualtrics_helpers_handle_odd_input():
+    assert SV._recode("--1", 3) == 3 and SV._recode("\u00b2", 4) == 4  # malformed or non-ASCII: position, no error
+    assert SV._recode("-2", 1) == -2 and SV._recode(" 7 ", 1) == 7
+    for text in ("[[[note]]]", "[[[[x]]]]", "a [[b]] c"):
+        assert "[[" not in SV._qualtrics_text(text) and "]]" not in SV._qualtrics_text(text)
+    survey = SV.Survey([SV.Question("tp", SV.HIDDEN, "Timepoint", "About you", default="1\n[[x]]")])
+    assert "[[ED:tp:1 x]]" in SV.to_qualtrics(survey)  # the default is one line, with no brackets inside the tag
