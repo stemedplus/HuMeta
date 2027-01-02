@@ -51,7 +51,7 @@
     "access_type": "unclear",
     "item_text_shareable": true,
     "answer_key_shareable": false,
-    "terms_summary": "Lead developer has approved storing question text in the HuMeta Instrument Library. The answer key is not stored unless separately approved.",
+    "terms_summary": "Lead developer has approved storing question text in the HuMeta library catalogue. The answer key is not stored unless separately approved.",
     "terms_url": "https://geocognitionresearchlaboratory.com/2018/11/20/the-geoscience-concept-inventory/",
     "item_text_basis": {
       "basis": "written_permission",
