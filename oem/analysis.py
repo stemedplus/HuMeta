@@ -128,6 +128,19 @@ def score(df: pd.DataFrame, scale: Scale, method: str = "mean") -> pd.Series:
     return value.rename(scale.label)
 
 
+def histogram_data(scores: pd.Series, bins: int | str = "auto") -> pd.DataFrame:
+    """Histogram counts and bin boundaries for finite numeric scale scores."""
+    values = pd.to_numeric(scores, errors="coerce").to_numpy(dtype=float)
+    values = values[np.isfinite(values)]
+    columns = ["Bin start", "Bin end", "Count"]
+    if not len(values):
+        return pd.DataFrame(columns=columns)
+
+    edges = np.histogram_bin_edges(values, bins=bins)
+    counts, edges = np.histogram(values, bins=edges)
+    return pd.DataFrame({"Bin start": edges[:-1], "Bin end": edges[1:], "Count": counts})
+
+
 def descriptives(data: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for col in data.columns:

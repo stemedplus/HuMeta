@@ -168,33 +168,57 @@ def _steps(flow, lib, publish_disabled: bool, publish_hint: str | None) -> None:
         method = st.radio("Scale score", list(A.SCORE_METHODS), format_func=A.SCORE_METHODS.get, horizontal=True, key="m5_method")
         scores = pd.DataFrame(index=df.index)
         reliabilities: dict[str, dict] = {}
-        try:
-            for s in scales:
-                st.markdown(f"#### {s.label}")
-                data = A.items(df, s)
-                if s.data_type == "binary":
-                    st.caption("Tick boxes or codes: how often each one is chosen or present. They're counted, not "
-                               "averaged, so there's no scale score or reliability.")
-                    st.dataframe(A.prevalence(df, s).round(1), use_container_width=True, hide_index=True)
-                    continue
-                scores[s.label] = A.score(df, s, method)
+        for s in scales:
+            st.markdown(f"#### {s.label}")
+            if s.data_type == "binary":
+                st.caption("Tick boxes or codes: how often each one is chosen or present. They're counted, not "
+                           "averaged, so there's no scale score or reliability.")
+                st.dataframe(A.prevalence(df, s).round(1), use_container_width=True, hide_index=True)
+                continue
+
+            scores[s.label] = A.score(df, s, method)
+            data = A.items(df, s)
+            try:
                 rel = A.reliability(data)
+            except RuntimeError as error:
+                rel = None
+                st.error(f"Reliability unavailable for {s.label}: {error}")
+            else:
                 reliabilities[s.key] = rel
-                c1, c2, c3 = st.columns(3)
-                c1.metric("Average scale score", f"{scores[s.label].mean():.2f}", help=f"SD {scores[s.label].std():.2f}; "
-                          f"{int(scores[s.label].notna().sum())} rows with a score")
-                c2.metric("Items", rel["items"])
-                if rel["alpha"] is not None:
-                    c3.metric("Cronbach's alpha", f"{rel['alpha']:.2f}", help=f"95% CI {rel['ci_low']:.2f} to {rel['ci_high']:.2f}; "
-                              f"{rel['n']} complete cases. Interpret in light of the instrument, sample, and context.")
-                else:
-                    c3.metric("Cronbach's alpha", "—", help="Needs at least two items and three complete cases.")
-                with st.expander("Item statistics"):
-                    st.dataframe((rel["item_stats"] if not rel["item_stats"].empty else A.descriptives(data)).round(3),
-                                 use_container_width=True, hide_index=True)
-        except RuntimeError as error:
-            st.error(str(error))
-            return
+
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Average scale score", f"{scores[s.label].mean():.2f}", help=f"SD {scores[s.label].std():.2f}; "
+                      f"{int(scores[s.label].notna().sum())} rows with a score")
+            c2.metric("Items", rel["items"] if rel is not None else data.shape[1])
+            if rel is not None and rel["alpha"] is not None:
+                c3.metric("Cronbach's alpha", f"{rel['alpha']:.2f}", help=f"95% CI {rel['ci_low']:.2f} to {rel['ci_high']:.2f}; "
+                          f"{rel['n']} complete cases. Interpret in light of the instrument, sample, and context.")
+            else:
+                c3.metric("Cronbach's alpha", "—", help=("Needs at least two items and three complete cases."
+                          if rel is not None else "Reliability could not be calculated for this scale."))
+            with st.expander("Item statistics"):
+                item_stats = rel["item_stats"] if rel is not None and not rel["item_stats"].empty else A.descriptives(data)
+                st.dataframe(item_stats.round(3), use_container_width=True, hide_index=True)
+
+            histogram = A.histogram_data(scores[s.label])
+            if histogram.empty:
+                st.caption("No valid scale scores are available for a histogram.")
+            else:
+                scored_rows = int(histogram["Count"].sum())
+                st.caption(f"Scale score distribution · {scored_rows:,} rows with a score")
+                chart = (
+                    alt.Chart(histogram)
+                    .mark_bar(color="#0072B2")
+                    .encode(
+                        x=alt.X("Bin start:Q", bin="binned", title="Scale score"),
+                        x2="Bin end:Q",
+                        y=alt.Y("Count:Q", title="Rows"),
+                        tooltip=[alt.Tooltip("Bin start:Q", title="From", format=".2f"),
+                                 alt.Tooltip("Bin end:Q", title="To", format=".2f"),
+                                 alt.Tooltip("Count:Q", title="Rows")],
+                    )
+                )
+                st.altair_chart(chart.properties(height=240), use_container_width=True)
 
     with flow.step(4):
         try:
