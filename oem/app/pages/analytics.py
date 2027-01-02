@@ -28,7 +28,7 @@ from oem.app.profile_form import library
 from oem.app.steps import (Choice, Step, StepFlow, glossary_note, glossary_sidebar, module_intro, module_notes,
                             start_choices)
 
-PRIVATE = "Upload my dataset (.csv): analyzed in this session only, never stored"
+PRIVATE = "Upload my dataset: analyzed in this session only, never stored"
 EXAMPLE = "Use example data (synthetic, not research data)"
 TOOLS = [
     ("R", "https://www.r-project.org/", "free statistics software; the downloadable script uses it"),
@@ -102,16 +102,22 @@ def _steps(flow, lib, publish_disabled: bool, publish_hint: str | None) -> None:
         if source == PRIVATE:
             st.caption("🔒 Your file is read into memory for this browser session only. It is not saved, uploaded to "
                        "GitHub, or shared, and it is discarded when you reload or leave the page.")
-            upload = st.file_uploader("Your dataset (.csv)", type=["csv"], key="m5_upload")
+            upload = st.file_uploader(
+                "Your dataset (CSV, TSV or Excel)",
+                type=["csv", "tsv", "xlsx", "xlsm"],
+                key="m5_upload"
+            )
+
             if upload is not None:
                 try:
-                    df = pd.read_csv(upload)
-                except (UnicodeDecodeError, pd.errors.EmptyDataError, pd.errors.ParserError) as error:
-                    st.error(
-                        "We couldn't read this CSV file. "
-                        "Open it in a spreadsheet app, save it as a UTF-8 CSV file, "
-                        "and try uploading it again."
-                    )
+                    df, sheet = A.read_dataset(upload.name, upload.getvalue())
+
+                    if upload.name.lower().endswith((".xlsx", ".xlsm")):
+                        st.caption(f"Using the first Excel sheet: {sheet}")
+
+                except ValueError as error:
+                    st.error("We couldn't read this file. Check that it opens in your spreadsheet app and try again.")
+
                     with st.expander("Technical details"):
                         st.text(str(error))
         else:

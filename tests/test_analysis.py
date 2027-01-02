@@ -285,3 +285,31 @@ def test_sample_plan_gives_example_data_without_a_plan_of_your_own():
     scales, standard, _ = A.match_columns(lib, plan, list(data.columns))
     assert len(scales) == 6 and all(not s.missing for s in scales)  # 3 constructs x pre/post, every item found
     assert standard == ["participant_id"] and "example_group" in data.columns and len(data) == 120
+def test_read_tsv_dataset():
+    data = b"score\tgroup\n1\tA\n2\tB\n3\tA\n"
+
+    df, _ = A.read_dataset("data.tsv", data)
+
+    assert df["score"].tolist() == [1, 2, 3]
+    assert df["group"].tolist() == ["A", "B", "A"]
+
+
+def test_excel_matches_csv(lib, plan):
+    data = A.example_data(lib, plan, n=50)
+
+    csv, _ = A.read_dataset(
+        "data.csv", data.to_csv(index=False).encode("utf-8")
+    )
+
+    buffer = io.BytesIO()
+
+    with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
+        data.to_excel(writer, sheet_name="Data", index=False)
+        pd.DataFrame({"unused": [1]}).to_excel(
+            writer, sheet_name="Other", index=False
+        )
+
+    excel, sheet = A.read_dataset("data.xlsx", buffer.getvalue())
+
+    assert sheet == "Data"
+    pd.testing.assert_frame_equal(csv, excel, check_dtype=False)

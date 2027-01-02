@@ -15,8 +15,9 @@ analyses can be rerun in R with the script from :func:`r_script`.
 Nothing here imports Streamlit. Data passed in are never written anywhere.
 """
 
-from __future__ import annotations
 
+from __future__ import annotations
+from oem.published import read_table
 import io
 import re
 from dataclasses import dataclass, field
@@ -113,6 +114,20 @@ def manual_scale(name: str, columns: list[str]) -> Scale:
 
 
 # ------------------------------------------------------------------ data prep
+def read_dataset(filename: str, data: bytes):
+    sheets = read_table(filename, data)
+    sheet, df = next(iter(sheets.items()))
+
+    for col in df.columns:
+        values = df[col].replace("", np.nan)
+        numbers = pd.to_numeric(values, errors="coerce")
+
+        if numbers.notna().sum() == values.notna().sum():
+            df[col] = numbers
+        else:
+            df[col] = values
+
+    return df, sheet
 def items(df: pd.DataFrame, scale: Scale) -> pd.DataFrame:
     """The scale's columns as numbers, with missing-data codes (e.g., -99) set to missing."""
     out = df[scale.columns].apply(pd.to_numeric, errors="coerce")

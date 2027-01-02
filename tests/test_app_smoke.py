@@ -123,10 +123,13 @@ def test_invalid_csv_file(monkeypatch):
     import streamlit as st
     from oem.app.pages.analytics import PRIVATE
 
+    upload = io.BytesIO(b"")
+    upload.name = "invalid.csv"
+
     monkeypatch.setattr(
         st, "file_uploader",
         lambda *args, **kwargs: (
-            io.BytesIO(b"")
+            upload
             if kwargs.get("key") == "m5_upload"
             else None
         ),
@@ -139,7 +142,7 @@ def test_invalid_csv_file(monkeypatch):
     at.run()
 
     assert not at.exception
-    assert any("We couldn't read this CSV file" in e.value for e in at.error)
+    assert any("We couldn't read this file" in e.value for e in at.error)
 
     details = next(e for e in at.expander if e.label == "Technical details")
     assert not details.proto.expanded
