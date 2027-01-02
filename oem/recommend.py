@@ -358,7 +358,7 @@ def pr_description(rec: dict) -> str:
                      "No personal information in the items",
                      "Published sections linked to Library instruments (or those instruments added first)",
                      "Governance committee decided the constructs",
-                     "Instrument file deposited in the HuMeta Instrument Library collection; commons_records added",
+                     "Instrument file deposited in the STEMEd+ Instruments collection; commons_records added",
                      "validate_library.py passes"]
     elif rec["recommendation"] == "additions":
         doi = rec.get("dataset_doi")

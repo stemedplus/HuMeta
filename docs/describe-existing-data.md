@@ -183,7 +183,7 @@ the same metadata.
 * Contact details (emails, phone numbers) in the wording stop the contribution
   until they're removed.
 * Maintainers review it with a draft Library record. Then deposit the
-  instrument file in the HuMeta Instrument Library collection on Knowledge
+  instrument file in the STEMEd+ Instruments collection on Knowledge
   Commons for a DOI.
 
 Published items are also found by their wording: if your items match a
