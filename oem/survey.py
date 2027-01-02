@@ -369,7 +369,8 @@ def _redcap_row(q: Question, form: str, header: str, record_id: bool = False, in
 def _qualtrics_text(text: str) -> str:
     """One line of plain text for the Advanced Format: no blank lines (they end a question's wording) and no
     double brackets (Qualtrics reads them as tags)."""
-    return _flat(text).replace("[[", "[ [").replace("]]", "] ]")
+    text = re.sub(r"\[(?=\[)", "[ ", _flat(text))  # every bracket followed by another, so runs of any length
+    return re.sub(r"\](?=\])", "] ", text)
 
 
 def _recode(code, number: int) -> int:
@@ -379,7 +380,7 @@ def _recode(code, number: int) -> int:
     if isinstance(code, int):
         return code
     text = str(code).strip()
-    return int(text) if text.lstrip("-").isdigit() else number
+    return int(text) if re.fullmatch(r"-?[0-9]+", text) else number  # ASCII digits only: "²" and "--1" are not codes
 
 
 def to_qualtrics(survey: Survey) -> str:
@@ -387,7 +388,8 @@ def to_qualtrics(survey: Survey) -> str:
     lines = ["[[AdvancedFormat]]", ""]
     for q in survey.questions:
         if q.kind == HIDDEN:  # set in the survey flow, not asked
-            lines.append(f"[[ED:{q.name}:{q.default}]]" if q.default else f"[[ED:{q.name}]]")
+            default = re.sub(r"[\[\]]", "", _flat(q.default))  # inside a tag: no brackets at all
+            lines.append(f"[[ED:{q.name}:{default}]]" if default else f"[[ED:{q.name}]]")
     if lines[-1] != "":
         lines.append("")
     for block in survey.blocks():  # each block starts a new page in Qualtrics, so no page breaks are needed
